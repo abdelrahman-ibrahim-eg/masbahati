@@ -224,6 +224,600 @@ input[type=search],#dtext,#dn{background:var(--bg);color:var(--ink);border:1px s
 .srow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 2px;border-top:1px solid var(--line)}.srow:first-of-type{border-top:0}.srow>span:first-child{font-size:14.5px}.srow input[type=range]{width:50%}
 .pvw{margin:6px 0 2px;padding:12px;border:1px dashed var(--line);border-radius:14px;text-align:center;line-height:2;background:var(--bg);color:var(--ink)}
 #qmd{display:none!important}</style>
+<style id="v7">
+/* IBM Plex Sans Arabic — SIL Open Font License 1.1 — self-hosted for offline use */
+@font-face{font-family:'MasbUI';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/plex-ar-400-arabic.woff2') format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'MasbUI';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/plex-ar-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'MasbUI';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/plex-ar-600-arabic.woff2') format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'MasbUI';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/plex-ar-600-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'MasbUI';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/plex-ar-700-arabic.woff2') format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'MasbUI';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/plex-ar-700-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+
+/* ============================================================
+   مسبحتي — طبقة التصميم 7.0
+   الهوية كما هي: نفس الألوان واللوغو والطابع.
+   ما تغيّر: الشبكة، التسلسل البصري، المسافات، أهداف اللمس،
+   الحركة والانتقالات، وحالات الفراغ. لا ألوان جديدة.
+   ============================================================ */
+
+:root{
+  --sp1:4px; --sp2:8px; --sp3:12px; --sp4:16px; --sp5:20px; --sp6:24px; --sp7:32px; --sp8:40px;
+  --r1:10px; --r2:14px; --r3:18px; --r4:22px; --r5:28px; --rf:999px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --ease-out:cubic-bezier(.16,.84,.44,1);
+  --spring:cubic-bezier(.2,.9,.24,1.06);
+  --d1:120ms; --d2:200ms; --d3:320ms; --d4:520ms;
+  --tap:46px;
+  --font-ui:"MasbUI","SF Arabic","Noto Sans Arabic","Segoe UI",system-ui,Tahoma,"Noto Naskh Arabic",sans-serif;
+  --hair:color-mix(in srgb,var(--line) 72%,transparent);
+  --elev1:0 1px 2px #0000000a,0 10px 24px -18px #00000066;
+  --elev2:0 2px 6px #00000010,0 18px 40px -22px #00000080;
+  --glass:color-mix(in srgb,var(--bg) 84%,transparent);
+}
+[data-theme=light]{
+  --elev1:0 1px 2px #6b55240a,0 10px 24px -18px #6b552433;
+  --elev2:0 2px 8px #6b55240f,0 18px 40px -22px #6b552440;
+}
+
+/* ---------- أساسيات ---------- */
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font-ui);
+  line-height:1.6;
+  padding-bottom:calc(92px + env(safe-area-inset-bottom));
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,b,strong{font-weight:800}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer;transition:transform var(--d1) var(--ease),background var(--d2) var(--ease),color var(--d2) var(--ease),border-color var(--d2) var(--ease),box-shadow var(--d2) var(--ease)}
+button:active{transform:scale(.972)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:8px}
+::selection{background:color-mix(in srgb,var(--gold) 35%,transparent)}
+main{max-width:560px;padding:0 18px}
+*::-webkit-scrollbar{width:0;height:0}
+
+/* ---------- الترويسة ---------- */
+header{
+  position:sticky;top:0;z-index:12;
+  padding:10px 18px 10px;
+  background:var(--glass);
+  backdrop-filter:blur(16px) saturate(1.15);
+  -webkit-backdrop-filter:blur(16px) saturate(1.15);
+  border-bottom:1px solid transparent;
+  transition:border-color var(--d2) var(--ease),background var(--d2) var(--ease);
+}
+body.scrolled header{border-bottom-color:var(--hair)}
+.brand{gap:2px}
+h1{font-size:19px;letter-spacing:.1px;line-height:1.2}
+#date{font-size:11.5px;letter-spacing:.2px;margin-top:1px}
+.hr{gap:8px}
+#menu,#theme{
+  width:40px;height:40px;border-radius:var(--r2);
+  border:1px solid var(--hair);background:var(--card);
+  color:var(--gold);font-size:17px;line-height:1;
+  display:grid;place-items:center;box-shadow:var(--elev1);
+}
+#menu{font-size:19px}
+#menu:active,#theme:active{background:var(--card2)}
+#net{
+  font-size:11px;padding:5px 11px;border-radius:var(--rf);
+  background:var(--card);border:1px solid var(--hair);color:var(--mut);
+  letter-spacing:.2px;transition:background var(--d3) var(--ease),color var(--d3) var(--ease)
+}
+#net.off{background:#5a3d1c;color:#ffd9a0;border-color:#8a5c2a}
+
+/* ---------- عنوان الصفحة ---------- */
+.phead{padding:18px 2px 2px;animation:rise var(--d3) var(--ease) both}
+.phead h2{margin:0;font-size:26px;line-height:1.25;letter-spacing:-.3px;color:var(--ink)}
+.phead p{margin:5px 0 0;color:var(--mut);font-size:12.5px;line-height:1.6}
+
+/* ---------- الأقسام والحركة ---------- */
+section{display:none}
+section.on{display:block}
+section.on>*{animation:rise var(--d3) var(--ease) both}
+section.on>*:nth-child(2){animation-delay:35ms}
+section.on>*:nth-child(3){animation-delay:70ms}
+section.on>*:nth-child(4){animation-delay:100ms}
+section.on>*:nth-child(5){animation-delay:125ms}
+section.on>*:nth-child(n+6){animation-delay:145ms}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* ---------- البطاقات ---------- */
+.card{
+  background:var(--card);
+  border:1px solid var(--hair);
+  border-radius:var(--r4);
+  padding:18px;
+  margin:12px 0;
+  box-shadow:var(--elev1);
+}
+.card>b:first-child,.card>h3:first-child{font-size:15.5px;letter-spacing:-.1px}
+.mut{font-size:12.5px;line-height:1.65;color:var(--mut)}
+.big{font-size:34px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+
+/* صف عنوان داخلي */
+.sech{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+.sech b{font-size:15.5px}
+.sech .mut{font-size:11.5px}
+
+/* ---------- أزرار ---------- */
+.btn{
+  min-height:var(--tap);
+  padding:0 16px;
+  border-radius:var(--r2);
+  border:1px solid var(--hair);
+  background:var(--card2);
+  color:var(--ink);
+  font-size:14px;font-weight:600;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:0 1px 0 #ffffff08 inset;
+}
+.btn:active{background:color-mix(in srgb,var(--card2) 80%,var(--line))}
+.btn.gold{
+  background:linear-gradient(135deg,var(--gold),#efd38a);
+  color:#1b1608;border-color:transparent;font-weight:800;
+  box-shadow:0 6px 18px -10px color-mix(in srgb,var(--gold) 80%,transparent),0 1px 0 #fff6 inset;
+}
+[data-theme=dark] .btn.gold{background:linear-gradient(135deg,var(--gold),#c9a24a);color:#1b1608}
+.btn.danger{background:transparent;color:#d9705f;border-color:color-mix(in srgb,#d9705f 45%,var(--line))}
+.btn.danger:active{background:color-mix(in srgb,#d9705f 14%,transparent)}
+.btn.wide{width:100%}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 2px}
+.btns>.btn{flex:1 1 auto}
+.row{gap:10px}
+.link{
+  color:var(--teal);font-size:12.5px;font-weight:700;
+  padding:6px 12px;border-radius:var(--rf);
+  background:color-mix(in srgb,var(--teal) 10%,transparent);
+  display:inline-flex;align-items:center;gap:4px;min-height:32px
+}
+.link:active{background:color-mix(in srgb,var(--teal) 18%,transparent)}
+.arrow{
+  width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--hair);background:var(--card2);
+  color:var(--gold);font-size:22px;line-height:1;
+  display:grid;place-items:center;padding:0 0 2px;
+}
+.arrow:disabled{opacity:.35}
+.arrow:active{background:color-mix(in srgb,var(--gold) 14%,var(--card2))}
+
+/* شرائح */
+.chip{
+  min-height:38px;padding:0 15px;border-radius:var(--rf);
+  border:1px solid var(--hair);background:var(--card2);color:var(--ink);
+  font-size:13.5px;font-weight:600;
+}
+.chip.on{
+  background:linear-gradient(135deg,var(--gold),#f0d58f);
+  color:#1b1608;border-color:transparent;font-weight:800;
+  box-shadow:0 6px 16px -10px color-mix(in srgb,var(--gold) 90%,transparent)
+}
+.chips{gap:8px;padding:12px 0 4px}
+.seg{border-radius:var(--r2);padding:3px;border-color:var(--hair);background:var(--bg)}
+.seg .chip{min-height:34px;border-radius:10px;font-size:12.5px;padding:0 12px;color:var(--mut);font-weight:700}
+.seg .chip.on{background:var(--card);color:var(--gold);box-shadow:var(--elev1)}
+
+/* حقول */
+input[type=number],input[type=time],input[type=search],input[type=text],textarea,select{
+  background:var(--bg);color:var(--ink);
+  border:1px solid var(--hair);border-radius:var(--r2);
+  padding:11px 13px;font-size:16px;min-height:var(--tap);
+  transition:border-color var(--d2) var(--ease),box-shadow var(--d2) var(--ease)
+}
+input:focus,textarea:focus,select:focus{
+  outline:none;border-color:var(--gold);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 18%,transparent)
+}
+textarea{width:100%;min-height:88px;line-height:1.7;resize:vertical}
+.lbl{display:block;margin:12px 0 5px;font-size:12px;color:var(--mut);font-weight:700}
+input[type=range]{-webkit-appearance:none;appearance:none;height:4px;border-radius:9px;background:var(--ringtrack)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--gold);border:2px solid var(--card);box-shadow:var(--elev1)}
+
+/* ---------- شريط التنقل ---------- */
+nav{
+  padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+  background:var(--glass);
+  border-top:1px solid var(--hair);
+  backdrop-filter:blur(18px) saturate(1.2);
+  -webkit-backdrop-filter:blur(18px) saturate(1.2);
+}
+nav button{
+  position:relative;z-index:1;
+  min-height:52px;gap:4px;font-size:11px;font-weight:700;
+  letter-spacing:.1px;color:var(--mut);
+  transition:color var(--d2) var(--ease),transform var(--d1) var(--ease)
+}
+nav button svg{
+  width:23px;height:23px;padding:6px 16px;box-sizing:content-box;
+  border-radius:var(--rf);background:transparent;
+  transition:background var(--d2) var(--ease),color var(--d2) var(--ease),transform var(--d2) var(--spring)
+}
+nav button.on{color:var(--gold)}
+nav button.on svg{background:transparent;transform:translateY(-1px)}
+#navind{
+  position:absolute;left:0;top:8px;height:36px;width:56px;border-radius:var(--rf);
+  background:color-mix(in srgb,var(--gold) 13%,transparent);
+  border:1px solid color-mix(in srgb,var(--gold) 22%,transparent);
+  pointer-events:none;z-index:0;
+  transition:transform var(--d3) var(--spring),width var(--d3) var(--spring),opacity var(--d2) var(--ease)
+}
+
+/* ---------- الشاشة الرئيسية: العدّاد ---------- */
+.dcard{
+  border-radius:var(--r5);padding:10px 12px;margin:14px 0 0;
+  border-color:var(--hair);box-shadow:var(--elev1);
+  background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 88%,var(--card2)))
+}
+.phrase{
+  font-size:26px;line-height:1.45;font-weight:800;letter-spacing:-.2px;
+  padding:4px 2px;min-height:1.5em;color:var(--ink)
+}
+.dmid{gap:2px;display:flex;flex-direction:column;align-items:center}
+
+.ringwrap{
+  width:min(304px,76vw,42vh);
+  margin:22px auto 6px;
+  filter:drop-shadow(0 18px 34px color-mix(in srgb,var(--gold) 14%,transparent));
+  transition:transform var(--d3) var(--spring)
+}
+.ringwrap.done{transform:scale(1.012)}
+#tap{
+  inset:18px;font-size:clamp(56px,17vw,78px);font-weight:800;
+  letter-spacing:-2px;font-variant-numeric:tabular-nums;
+  background:radial-gradient(circle at 34% 26%,var(--tapa),var(--card) 74%);
+  box-shadow:inset 0 0 0 1px var(--hair),inset 0 -14px 30px #00000026,0 18px 40px -16px #00000066;
+  transition:transform 90ms var(--ease),box-shadow var(--d2) var(--ease);
+  overflow:hidden;position:absolute
+}
+#tap:active{transform:scale(.955);box-shadow:inset 0 0 0 2px var(--teal),0 8px 18px -10px #00000066}
+#tap.pop{animation:numPop 260ms var(--spring)}
+@keyframes numPop{0%{transform:scale(.94)}55%{transform:scale(1.045)}100%{transform:scale(1)}}
+#tap .rip{
+  position:absolute;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,color-mix(in srgb,var(--gold) 32%,transparent),transparent 70%);
+  transform:translate(-50%,-50%) scale(0);animation:rip 520ms var(--ease-out) forwards
+}
+@keyframes rip{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+.ringwrap.done #arc{stroke-width:4.4}
+.ringwrap.done::after{
+  content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 55%,transparent);
+  animation:halo 700ms var(--ease-out) 1
+}
+@keyframes halo{from{opacity:.9;transform:scale(.98)}to{opacity:0;transform:scale(1.06)}}
+#meta,#pd{gap:8px;justify-content:center;margin-top:2px;font-size:12px}
+#meta{color:var(--ink);font-weight:700}
+#pd{color:var(--mut);font-size:11.5px;margin-top:6px}
+
+/* أدوات العدّاد */
+.toolbar{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;margin:20px 0 0}
+.toolbar .btn{font-size:13.5px;min-height:50px;padding:0 8px}
+.toolbar .primary{font-size:15px;letter-spacing:-.2px}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 0}
+.tools .btn{
+  min-height:50px;font-size:11.5px;font-weight:700;line-height:1.3;
+  padding:6px 4px;text-align:center;
+  border-radius:var(--r2);background:var(--card);color:var(--mut)
+}
+.tools .btn.on{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 40%,var(--hair));background:color-mix(in srgb,var(--gold) 8%,var(--card))}
+.exitf{display:none;width:100%;margin:14px 0 0}
+
+/* بطاقة اليوم */
+.card .bar{margin:12px 0 8px}
+.bar{height:8px;border-radius:var(--rf);background:var(--ringtrack);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:var(--rf);background:linear-gradient(90deg,var(--teal),var(--gold));transition:width var(--d4) var(--ease)}
+
+/* ---------- إنجازي ---------- */
+.hero{
+  border-color:color-mix(in srgb,var(--gold) 34%,var(--hair));
+  background:
+    radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--gold) 12%,transparent),transparent 62%),
+    linear-gradient(180deg,var(--card),var(--card2));
+  padding:22px 18px;text-align:center
+}
+.hero .hn{font-size:60px;letter-spacing:-2px;font-variant-numeric:tabular-nums;line-height:1}
+.hero .ht{font-size:13.5px;font-weight:700;color:var(--mut);letter-spacing:.2px}
+.dots{gap:6px;margin:16px 0 6px}
+.dots div{font-size:10px;font-weight:700;gap:5px;max-width:34px}
+.dots i{width:100%;aspect-ratio:1;border-radius:50%;border:1.5px solid var(--hair);background:var(--bg);transition:background var(--d3) var(--ease),border-color var(--d3) var(--ease)}
+.dots i.y{background:linear-gradient(135deg,var(--teal),var(--gold));border-color:transparent}
+.bdg{gap:7px;margin-top:14px}
+.bdg span{font-size:11.5px;font-weight:700;padding:6px 12px;border-radius:var(--rf);border:1px solid var(--hair);background:var(--bg);color:var(--mut)}
+.bdg span.y{background:linear-gradient(135deg,var(--gold),#efd38a);color:#1b1608;border-color:transparent}
+.rule{font-size:11.5px;line-height:1.8;color:var(--mut);margin-top:14px;padding-top:12px;border-top:1px dashed var(--hair)}
+.act{padding:16px 18px}
+.ah{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.ah b{font-size:16px;letter-spacing:-.2px}
+.as{font-size:11px;font-weight:700;color:var(--mut);background:var(--bg);border:1px solid var(--hair);border-radius:var(--rf);padding:4px 10px}
+.kv{gap:8px;margin-top:12px}
+.kv div{background:var(--bg);border:1px solid var(--hair);border-radius:var(--r2);padding:10px 6px;font-size:11px;line-height:1.4;color:var(--mut)}
+.kv b{font-size:19px;font-variant-numeric:tabular-nums;margin-bottom:3px;letter-spacing:-.3px}
+.act details{margin-top:12px;border-top:1px solid var(--hair);padding-top:10px}
+.act summary{font-size:12.5px;font-weight:700;color:var(--teal);padding:6px 0;cursor:pointer;list-style:none}
+.act summary::-webkit-details-marker{display:none}
+.act summary::after{content:"›";display:inline-block;margin-inline-start:6px;transition:transform var(--d2) var(--ease)}
+.act details[open] summary::after{transform:rotate(90deg)}
+.list div{font-size:12.5px;padding:9px 2px;border-bottom:1px solid var(--hair)}
+.list div:last-child{border-bottom:0}
+.cols{gap:5px;height:96px;margin:12px 0 6px}
+.cols div{border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,var(--gold),var(--teal));opacity:.9}
+.adg{display:flex;gap:6px;margin:10px 0 0}
+
+/* ---------- الورد ---------- */
+.qcard{padding:20px 18px;background:linear-gradient(160deg,var(--card),color-mix(in srgb,var(--teal) 8%,var(--card)))}
+.qcard b{font-size:16px}
+.qcard .qs{font-size:13px;line-height:1.8;margin:6px 0 14px;color:var(--mut)}
+.qcard .row{justify-content:stretch}
+.qcard .row .btn{flex:1}
+
+/* ---------- الأذكار ---------- */
+.sched{display:flex;flex-direction:column;gap:14px}
+.schedh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.schedh b{font-size:16.5px;letter-spacing:-.2px}
+.schedh .badge{font-size:10.5px;font-weight:800;color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent);border:1px solid color-mix(in srgb,var(--gold) 26%,transparent);border-radius:var(--rf);padding:4px 9px}
+.schedrow{display:flex;gap:10px;align-items:stretch}
+.schedrow input[type=time]{flex:1;min-width:0;font-variant-numeric:tabular-nums;text-align:center;font-size:15px}
+.schedrow .btn{flex:none;min-width:142px}
+.readbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.readbtn{
+  min-height:96px;border-radius:var(--r3);border:1px solid var(--hair);
+  background:linear-gradient(160deg,var(--card2),var(--card));
+  color:var(--ink);font-size:13.5px;font-weight:800;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  box-shadow:var(--elev1)
+}
+.readbtn .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--gold) 30%,var(--hair));color:var(--gold);background:color-mix(in srgb,var(--gold) 9%,transparent)}
+.readbtn .ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.readbtn:active{transform:scale(.98)}
+
+/* ---------- التلاوة ---------- */
+.banner{
+  border-radius:var(--r3);border:1px solid color-mix(in srgb,var(--gold) 30%,var(--hair));
+  padding:12px 14px;margin:10px 0;font-size:12.5px;line-height:1.75;
+  background:color-mix(in srgb,var(--gold) 10%,var(--card));color:var(--ink)
+}
+.rpanel{padding:16px 18px;border-radius:var(--r4);border:1px solid var(--hair);background:var(--card);margin:12px 0;box-shadow:var(--elev1)}
+.rcl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.rcl .chip{min-height:38px;font-size:12.5px}
+.qrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--hair);margin-top:8px}
+.qrow b{font-size:13px;font-weight:700}
+.qrow .chip{min-height:32px;font-size:12px;padding:0 10px}
+.pl{border-radius:var(--r4);padding:14px;border:1px solid var(--hair);box-shadow:var(--elev1)}
+.nowl{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.npic{width:44px;height:44px;border-radius:var(--r2);display:grid;place-items:center;font-size:20px;color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--bg));border:1px solid color-mix(in srgb,var(--gold) 22%,var(--hair))}
+.nt{flex:1;min-width:0}
+.pl audio{width:100%;margin-top:6px;height:40px}
+.sqw{padding:10px 0 6px;background:var(--glass);backdrop-filter:blur(12px)}
+.sq{margin:0;border-radius:var(--r2);padding:12px 14px;min-height:var(--tap)}
+.sl{padding:6px 10px;border-radius:var(--r4);border:1px solid var(--hair);background:var(--card);box-shadow:var(--elev1)}
+.sl .sr{gap:6px;border-bottom:1px solid var(--hair)}
+.sl .sr:last-child{border-bottom:0}
+.sl .sr .sn{padding:12px 6px;border-radius:var(--r1);transition:background var(--d2) var(--ease)}
+.sl .sr .sn:active{background:color-mix(in srgb,var(--gold) 10%,transparent)}
+.sl .sr .sn.on{background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.sl .sr .dl{border-radius:var(--rf);min-height:34px;font-size:11.5px;font-weight:700;padding:6px 12px}
+.rg{padding:16px 18px}
+.rgrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.rgrow label{flex:1 1 30%;display:flex;flex-direction:column;gap:5px;font-size:11px;color:var(--mut);font-weight:700}
+.rgrow select{min-height:40px;padding:8px 10px;font-size:14px}
+.rgt{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.rgt span{font-size:11.5px;padding:5px 10px;border-radius:var(--rf);border:1px solid var(--hair);color:var(--mut);background:var(--bg)}
+.rgt span.cur{color:#1b1608;background:var(--gold);border-color:transparent;font-weight:800}
+
+/* ---------- درج الإعدادات ---------- */
+#drawer{
+  width:min(90vw,400px);border-radius:0;box-shadow:var(--elev2);
+  transition:transform var(--d3) var(--ease-out),visibility var(--d3);
+  background:linear-gradient(180deg,var(--bg),color-mix(in srgb,var(--bg) 94%,var(--card)))
+}
+.dhead{padding:16px 18px;border-bottom:1px solid var(--hair);font-size:17px;letter-spacing:-.2px;font-weight:800}
+#dclose{width:38px;height:38px;border-radius:var(--r2);border:1px solid var(--hair);background:var(--card);color:var(--mut);font-size:15px}
+.dbody{padding:14px 16px 32px}
+.dsec{font-size:11px;font-weight:800;letter-spacing:.6px;color:var(--gold);margin:20px 4px 8px;text-transform:uppercase}
+.dsec:first-child{margin-top:6px}
+#dscrim{background:#000a;backdrop-filter:blur(2px);transition:opacity var(--d3) var(--ease)}
+#drawer .card{padding:16px;border-radius:var(--r3)}
+#drawer .card b{font-size:14px}
+#drawer .card p.mut{font-size:12px;line-height:1.75}
+#drawer textarea#box{font-size:12px;min-height:74px}
+.srow{padding:12px 0;border-top:1px solid var(--hair);gap:12px}
+.srow:first-of-type{border-top:0}
+.srow>span:first-child{font-size:13px;font-weight:600}
+.sw i{width:28px;height:28px;border-radius:50%;border:2px solid var(--hair)}
+.srow input[type=range]{width:48%}
+
+/* ---------- الألواح السفلية ---------- */
+.sheet{align-items:flex-end;background:#0009;backdrop-filter:blur(3px)}
+.sheet.open{animation:fade var(--d2) var(--ease)}
+.sheetbox{
+  border-radius:var(--r5) var(--r5) 0 0;
+  padding:10px 16px calc(24px + env(safe-area-inset-bottom));
+  border:1px solid var(--hair);border-bottom:0;
+  max-height:80vh;box-shadow:0 -18px 40px -20px #00000080;
+  animation:sheetUp var(--d3) var(--spring)
+}
+.sheetbox::before{
+  content:"";display:block;width:38px;height:4px;border-radius:9px;
+  background:var(--line);margin:0 auto 12px;opacity:.8
+}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+#qsheet .sheetbox::before{display:none}
+
+/* ---------- النوافذ ---------- */
+.wn{background:#000a;backdrop-filter:blur(3px);padding:18px}
+.wn.open{animation:fade var(--d2) var(--ease)}
+.wnbox{
+  border-radius:var(--r5);border-color:var(--hair);
+  padding:20px 18px;box-shadow:var(--elev2);
+  animation:dlgIn var(--d3) var(--spring)
+}
+@keyframes dlgIn{from{transform:scale(.96) translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.wnbox h2{font-size:19px;letter-spacing:-.2px;margin-bottom:2px}
+.wnbox .wv{font-size:11.5px;letter-spacing:.3px;text-transform:none;color:var(--mut)}
+.wnbox ul{font-size:14px;line-height:1.85}
+.wnbox .btn{width:100%;margin-top:8px}
+.wnbox h3{font-size:13px;letter-spacing:.2px}
+
+/* ---------- قارئ الأذكار ---------- */
+#ak{background:var(--bg)}
+.akh{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:12px 14px;border-bottom:1px solid var(--hair);
+  background:var(--glass);backdrop-filter:blur(14px);z-index:2
+}
+.akh b{font-size:16px;letter-spacing:-.2px}
+.akh button{
+  min-height:38px;padding:0 14px;border-radius:var(--rf);
+  border:1px solid var(--hair);background:var(--card);color:var(--gold);
+  font-size:12.5px;font-weight:700
+}
+#akb2{padding:14px 16px 40px}
+.akp{font-size:12px;color:var(--mut);margin:10px 2px;font-weight:600}
+.akc{gap:0}
+.akt{padding:18px 6px}
+.akt .ar{line-height:2.15;letter-spacing:.2px;font-weight:600}
+.akt .q{border-right:0;padding:6px 0}
+.akn{border-top:1px solid color-mix(in srgb,var(--gold) 30%,var(--hair));margin-top:18px;padding-top:12px;font-size:12px;line-height:1.9}
+.akr{gap:12px;align-items:center;margin-top:6px}
+.akr button{
+  min-height:44px;padding:0 16px;border-radius:var(--rf);
+  border:1px solid var(--hair);background:var(--card2);color:var(--gold);
+  font-size:13px;font-weight:700
+}
+.akr button:disabled{opacity:.35}
+.akrg{width:104px;height:104px;transition:transform var(--d1) var(--ease)}
+.akrg:active{transform:scale(.96)}
+.akrg b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.akrg .c2{stroke:var(--gold);stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset var(--d3) var(--ease)}
+.akc1{font-size:11.5px;font-weight:700;color:var(--mut)}
+.akf{gap:8px;margin-top:16px}
+.akf button{
+  flex:1;min-height:46px;border-radius:var(--r2);border:1px solid var(--hair);
+  background:var(--card2);color:var(--ink);font-size:13.5px;font-weight:700
+}
+.akf button.gold{background:linear-gradient(135deg,var(--gold),#efd38a);color:#1b1608;border-color:transparent;font-weight:800}
+.ali{
+  border-radius:var(--r3);border:1px solid var(--hair);background:var(--card);
+  padding:14px 14px;margin:10px 0;gap:12px;box-shadow:var(--elev1);
+  transition:transform var(--d1) var(--ease),border-color var(--d2) var(--ease)
+}
+.ali:active{transform:scale(.985);border-color:color-mix(in srgb,var(--gold) 40%,var(--hair))}
+.ali .nb{
+  flex:none;width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;font-size:13px;font-weight:800;
+  color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--bg));
+  border:1px solid color-mix(in srgb,var(--gold) 24%,var(--hair))
+}
+.ali .tx{font-size:14.5px;line-height:1.9;text-align:right}
+.ali .cn{flex:none;font-size:11.5px;font-weight:800;color:var(--mut);min-width:34px;text-align:center}
+.ali.dn .nb{background:linear-gradient(135deg,var(--teal),var(--gold));color:#0b1a21;border-color:transparent}
+.ali.dn .cn{color:var(--teal)}
+.aksh>div{border-radius:var(--r5) var(--r5) 0 0;padding:18px 18px 32px;animation:sheetUp var(--d3) var(--spring)}
+.aksh h4{font-size:14px;margin:16px 0 6px}
+.aksh p{font-size:15px;line-height:2.05}
+.akset label{padding:13px 0;border-bottom:1px solid var(--hair);font-size:13px}
+
+/* ---------- المصحف ---------- */
+.qtop{
+  display:flex;align-items:center;gap:6px;padding:10px 12px;
+  border-bottom:1px solid var(--hair);background:var(--glass);
+  backdrop-filter:blur(14px)
+}
+.qib{
+  min-width:38px;height:38px;border-radius:var(--r2);
+  border:1px solid var(--hair);background:var(--card);color:var(--gold);
+  font-size:13px;font-weight:700;display:grid;place-items:center;padding:0 10px
+}
+.qtop .tt{flex:1;text-align:center;min-width:0}
+.qtop .tt b{font-size:14.5px}
+.qtop .tt span{font-size:11px;color:var(--mut)}
+.qfoot{
+  gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--hair);background:var(--glass);backdrop-filter:blur(14px)
+}
+.qfoot .btn{flex:1;min-height:46px;font-size:12.5px}
+#qact{border-radius:var(--r4) var(--r4) 0 0;border:1px solid var(--hair);box-shadow:var(--elev2)}
+#qact .row .btn{min-height:44px;font-size:12.5px}
+.ixl button{padding:13px 6px;font-size:15px;border-bottom:1px solid var(--hair)}
+.ixl button b{font-size:12px}
+
+/* ---------- وضع الخرزات ---------- */
+.bmt{padding:calc(12px + env(safe-area-inset-top)) 14px 6px}
+.bmt .qib{min-width:40px;height:40px}
+.bmd{gap:14px;padding:4px 14px}
+.bmd .arrow{width:40px;height:40px}
+#bmph{font-size:27px;line-height:1.5;letter-spacing:-.2px}
+#bmbox{
+  font-size:50px;letter-spacing:-1.5px;border-radius:var(--r4);
+  padding:8px 26px;font-variant-numeric:tabular-nums;
+  box-shadow:0 0 26px color-mix(in srgb,var(--gold) 22%,transparent),inset 0 0 14px color-mix(in srgb,var(--gold) 12%,transparent)
+}
+#bmmeta{font-size:12px;margin:6px 0}
+#bmbar{height:5px;width:140px;margin:6px auto}
+#bmhint{font-size:13px;line-height:1.7;padding:0 24px;margin:10px 0 0;color:var(--mut);font-weight:600}
+
+/* ---------- أخرى ---------- */
+.toast{
+  position:fixed;inset-inline:0;bottom:calc(96px + env(safe-area-inset-bottom));
+  margin:0 auto;width:max-content;max-width:86vw;
+  padding:11px 18px;border-radius:var(--rf);
+  background:var(--card2);color:var(--ink);border:1px solid var(--hair);
+  font-size:13px;font-weight:600;box-shadow:var(--elev2);z-index:60;
+  animation:toastIn var(--d3) var(--spring)
+}
+@keyframes toastIn{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.ver{font-size:11px;letter-spacing:.3px;margin:26px 0 12px;opacity:.8}
+.empty,.list:empty{padding:18px 4px;text-align:center;color:var(--mut);font-size:12.5px}
+.list:empty::after{content:"لسه مفيش بيانات هنا"}
+#mlist:empty::after{content:"لسه مضفتش أذكار من عندك"}
+.banner:empty{display:none}
+#banners:empty,#updbox:empty{display:none}
+.upd{border-radius:var(--r3);border:1px solid color-mix(in srgb,var(--teal) 35%,var(--hair));background:color-mix(in srgb,var(--teal) 10%,var(--card));padding:12px 14px;margin:10px 0;font-size:12.5px;display:flex;gap:10px;align-items:center}
+.upd button{min-height:38px;padding:0 14px;border-radius:var(--rf);border:1px solid color-mix(in srgb,var(--teal) 40%,var(--hair));background:var(--card);color:var(--teal);font-weight:800;font-size:12px}
+
+/* وضع التركيز */
+.focus main{padding-top:34px}
+.focus .ringwrap{width:min(340px,88vw,54vh);filter:drop-shadow(0 24px 50px color-mix(in srgb,var(--gold) 20%,transparent))}
+.focus #tap{font-size:clamp(64px,20vw,92px)}
+.focus .dcard{background:none;border:0;box-shadow:none}
+.focus .phrase{font-size:30px}
+.focus nav,.focus header{display:none}
+.focus .exitf{display:inline-flex}
+.focus body{padding-bottom:24px}
+
+/* ---------- تقليل الحركة ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  section.on>*{animation:none}
+}
+
+/* ---------- إصلاحات دقيقة ---------- */
+.rcl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 4px}
+.rc{
+  min-height:66px;align-items:center;gap:10px;padding:10px 12px;
+  border-radius:var(--r3);border:1px solid var(--hair);background:var(--card);
+  transition:transform var(--d1) var(--ease),border-color var(--d2) var(--ease),box-shadow var(--d2) var(--ease)
+}
+.rc:active{transform:scale(.985)}
+.rc .nm{font-size:13px;font-weight:700;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.rc small{font-size:10.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc .av{width:36px;height:36px;font-size:16px;box-shadow:0 4px 12px -6px #0006}
+.rc.on{border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 16%,transparent),var(--elev1)}
+.ali .tx{
+  flex:1;font-size:14.5px;line-height:1.95;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+  -webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 72%,transparent 100%)
+}
+.ali.dn .tx{opacity:.72}
+.ali{padding:14px;border-radius:var(--r3);margin:10px 0}
+.ali .nb{width:32px;height:32px;border-radius:10px;font-size:12px}
+.sn .t b{font-size:15px}
+.sl .sr .sn{min-height:56px}
+
+</style>
 </head><body><div id="boot" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="d" style="animation-delay:0.00s,0.25s" cx="50.0" cy="21.5" r="5.1" fill="var(--gold)"/><circle class="d" style="animation-delay:0.04s,0.29s" cx="68.3" cy="28.2" r="5.1" fill="var(--gold)"/><circle class="d" style="animation-delay:0.08s,0.33s" cx="78.1" cy="45.1" r="5.1" fill="var(--gold)"/><circle class="d" style="animation-delay:0.12s,0.37s" cx="74.7" cy="64.2" r="5.1" fill="var(--gold)"/><circle class="d" style="animation-delay:0.16s,0.41s" cx="59.7" cy="76.8" r="5.1" fill="var(--gold)"/><circle class="d" style="animation-delay:0.20s,0.45s" cx="40.3" cy="76.8" r="5.1" fill="var(--gold)"/><circle class="d" style="animation-delay:0.24s,0.49s" cx="25.3" cy="64.3" r="5.1" fill="var(--gold)"/><circle class="d" style="animation-delay:0.28s,0.53s" cx="21.9" cy="45.1" r="5.1" fill="var(--gold)"/><circle class="d" style="animation-delay:0.32s,0.57s" cx="31.7" cy="28.2" r="5.1" fill="var(--gold)"/><circle class="r" cx="50" cy="50" r="11.7" fill="none" stroke="var(--teal)" stroke-width="2"/></svg><b>مسبحتي</b></div>
 <header><div class="brand"><h1>مسبحتي</h1><span id="date"></span></div><div class="hr"><button id="menu" type="button" aria-label="الإعدادات" aria-expanded="false">☰</button><span id="net">متصل</span><button id="theme" type="button" aria-label="تغيير المظهر">☾</button></div></header>
 <div class="sheet" id="sheet"><div class="sheetbox"><div class="mut" style="text-align:center">اختر الذكر</div><input type="search" id="q" placeholder="ابحث في الأذكار" autocomplete="off" style="margin-top:10px"><div class="chips" id="chips"></div></div></div>
@@ -243,7 +837,7 @@ input[type=search],#dtext,#dn{background:var(--bg);color:var(--ink);border:1px s
  <button class="btn" id="shtog" type="button" style="margin-top:10px">إيقاف العدّاد</button>
  <p class="mut" style="font-size:11.5px;line-height:1.7">الخصوصية: العدّاد يرسل رمزًا عشوائيًا مجهولًا فقط عندما يفتح شخص جديد التطبيق من رابطك. لا اسم ولا رقم ولا موقع. يُستخدم تجزئة يومية لعنوان الشبكة لمنع التلاعب ولا يُحفظ العنوان نفسه. الرقم تقريبي ويعدّ الأجهزة لا الأشخاص. باقي التطبيق يعمل أوفلاين كما هو. لو أوقفت العدّاد يصبح رابطك رابطًا عاديًا بلا رمز.</p></div>
 <div class="dsec">عن التطبيق</div><div class="card"><b>تثبيت التطبيق</b><p class="mut">ثبّت مسبحتي على الشاشة الرئيسية لتفتحها كأي تطبيق وتعمل بدون إنترنت.</p><button class="btn gold" id="igopen" type="button" style="width:100%">طريقة التثبيت بالصور</button></div>
-<div class="card"><b>عن التطبيق · المصادر</b><details style="margin-top:8px"><summary class="mut" style="cursor:pointer">عرض المصادر والتراخيص</summary><div class="mut" style="font-size:12.5px;line-height:1.9;margin-top:6px"><p style="margin:4px 0">نص القرآن: مشروع تنزيل (tanzil.net)، النص العثماني، الإصدار 1.1، رخصة CC BY 3.0، بدون تعديل. الخط: Amiri Quran (رخصة OFL).</p><p style="margin:4px 0">التلاوة وتوقيت الآيات: mp3quran.net.</p><p style="margin:4px 0">أذكار الصباح والمساء: حصن المسلم للشيخ سعيد بن علي بن وهف القحطاني، عبر مجموعة OpenDua (الإصدار 0.0.4، رخصة CC BY 4.0، إعداد Ihsan Labs التابعة لـ Human Development Fund، opendua.org).</p><p style="margin:4px 0">التخريج والفضل ونص الحديث وشرح المفردات: مشروع Morning-And-Evening-Adhkar-DB (رخصة MIT، حقوق Seen Arabic)، المبني على حصن المسلم للقحطاني وشرحه وكتابين للشيخ وليد المقدّم.</p><p style="margin:4px 0">يحتاج النص إلى مراجعة بشرية، فراجعه مع نسخة مطبوعة موثوقة قبل الاعتماد عليه.</p></div></details></div>
+<div class="card"><b>عن التطبيق · المصادر</b><details style="margin-top:8px"><summary class="mut" style="cursor:pointer">عرض المصادر والتراخيص</summary><div class="mut" style="font-size:12.5px;line-height:1.9;margin-top:6px"><p style="margin:4px 0">خط الواجهة: IBM Plex Sans Arabic، رخصة SIL Open Font License 1.1، مستضاف داخل التطبيق ليعمل أوفلاين.</p><p style="margin:4px 0">نص القرآن: مشروع تنزيل (tanzil.net)، النص العثماني، الإصدار 1.1، رخصة CC BY 3.0، بدون تعديل. الخط: Amiri Quran (رخصة OFL).</p><p style="margin:4px 0">التلاوة وتوقيت الآيات: mp3quran.net.</p><p style="margin:4px 0">أذكار الصباح والمساء: حصن المسلم للشيخ سعيد بن علي بن وهف القحطاني، عبر مجموعة OpenDua (الإصدار 0.0.4، رخصة CC BY 4.0، إعداد Ihsan Labs التابعة لـ Human Development Fund، opendua.org).</p><p style="margin:4px 0">التخريج والفضل ونص الحديث وشرح المفردات: مشروع Morning-And-Evening-Adhkar-DB (رخصة MIT، حقوق Seen Arabic)، المبني على حصن المسلم للقحطاني وشرحه وكتابين للشيخ وليد المقدّم.</p><p style="margin:4px 0">يحتاج النص إلى مراجعة بشرية، فراجعه مع نسخة مطبوعة موثوقة قبل الاعتماد عليه.</p></div></details></div>
 <div class="dsec">تواصل معنا</div><div class="card"><b>رأيك يهمني</b><p class="mut">عندك اقتراح أو مشكلة أو فكرة لتحسين مسبحتي؟ راسلني مباشرة على واتساب، أو اكتب رأيك في صفحة GitHub (يلزم حساب مجاني).</p><div class="btns"><a class="btn gold" id="fb" href="https://github.com/abdelrahman-ibrahim-eg/masbahati/issues/new?title=%D8%B1%D8%A3%D9%8A%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%B3%D8%A8%D8%AD%D8%AA%D9%8A" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">اكتب رأيك على GitHub</a><a class="btn gold" id="fbw" href="https://wa.me/201092904828" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">راسلني على واتساب</a></div></div></div></aside>
 <main>
 <div class="wn" id="wn" role="dialog" aria-modal="true" aria-labelledby="wnt"><div class="wnbox"><h2 id="wnt">ما الجديد</h2><div class="wv" id="wnv"></div><div id="wnl"></div><button class="btn gold" id="wnok" type="button">تمام، فهمت</button></div></div>
@@ -258,12 +852,14 @@ input[type=search],#dtext,#dn{background:var(--bg);color:var(--ink);border:1px s
  <div class="dcard"><button class="arrow" id="prev" type="button" aria-label="السابق">›</button><div class="dmid"><div class="phrase" id="phrase"></div><button class="link" id="pick" type="button">كل الأذكار ▾</button></div><button class="arrow" id="next" type="button" aria-label="التالي">‹</button></div>
  <div class="ringwrap"><svg class="ring" viewBox="0 0 100 100"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#47c2aa"/><stop offset="1" stop-color="#e3bd62"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="none" stroke="var(--ringtrack)" stroke-width="3.2"/><circle id="arc" cx="50" cy="50" r="46" fill="none" stroke="url(#gr)" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289" style="transition:stroke-dashoffset .25s"/></svg><button id="tap" type="button">0</button></div>
  <div class="row mut" id="meta"></div><div class="row mut" id="pd"></div>
- <div class="row ctl"><button class="btn" id="undo" type="button">تراجع</button><button class="btn" id="newround" type="button">جولة جديدة</button><button class="btn" id="vib" type="button">اهتزاز: تشغيل</button><button class="btn" id="auto" type="button">تتابع: إيقاف</button><button class="btn" id="focus" type="button">وضع التركيز</button><button class="btn" id="bmopen" type="button">وضع الخرزات</button></div>
+ <div class="toolbar"><button class="btn" id="undo" type="button">تراجع</button><button class="btn gold primary" id="newround" type="button">جولة جديدة</button><button class="btn" id="bmopen" type="button">الخرزات</button></div>
+ <div class="tools"><button class="btn" id="vib" type="button">اهتزاز: تشغيل</button><button class="btn" id="auto" type="button">تتابع: إيقاف</button><button class="btn" id="focus" type="button">وضع التركيز</button></div>
  <button class="btn exitf" id="exitf" type="button">خروج من وضع التركيز</button>
  <div class="card"><div class="mut">اليوم</div><div class="big" id="today">0</div><div class="mut">الإجمالي الكلي: <span id="all">0</span></div>
  <div class="bar"><i id="dbar" style="width:0"></i></div><div class="mut" id="dgtxt"></div></div>
 </section>
 <section id="s-stats">
+ <div class="phead"><h2>إنجازي</h2><p>سلسلتك اليومية، وكل ما جمعته من تسبيح وورد وأذكار.</p></div>
  <div class="card hero"><div class="ht">الملتزم</div><div class="hn" id="hn">0</div><div class="ht" id="hu">يوم متتالٍ</div><div class="mut" id="hb"></div>
   <div class="dots" id="hd"></div><div class="bar"><i id="hbar" style="width:0"></i></div><div class="mut" id="hnext"></div><div class="bdg" id="hbadges"></div>
   <div class="rule">يُحسب اليوم لو حققت هدفًا واحدًا على الأقل: هدف التسبيح، أو أتممت أذكار الصباح أو المساء، أو قرأت عدد صفحات وردك، أو استمعت 10 دقائق للتلاوة.</div></div>
@@ -286,6 +882,7 @@ input[type=search],#dtext,#dn{background:var(--bg);color:var(--ink);border:1px s
   <div class="card"><b>ابدأ من جديد</b><p class="mut">لو تريد مسح إنجازاتك وبدء صفحة جديدة، ستظهر لك رسالة تأكيد توضّح ما سيُمسح.</p><button class="btn danger" id="rzopen" type="button" style="width:100%">مسح الإنجازات وبدء من جديد</button></div>
  </section>
 <section id="s-wird">
+ <div class="phead"><h2>الورد</h2><p>مصحفك، وردك اليومي، ومكان وقوفك.</p></div>
  <div class="card qcard"><b>المصحف الشريف</b><div class="qs" id="qs"></div><div class="row"><button class="btn gold" id="qcont" type="button">تابع القراءة</button><button class="btn" id="qidx" type="button">فهرس المصحف</button></div><div class="mut" id="qoff" style="margin-top:8px"></div></div>
  <div class="card"><div class="mut">وردك اليوم (صفحات)</div><div class="big" id="wp" dir="ltr" style="text-align:right">0 / 0</div><div class="bar"><i id="wbar" style="width:0"></i></div>
  <div class="row"><button class="btn gold" id="wplus" type="button">+ صفحة</button><button class="btn" id="wminus" type="button">- صفحة</button></div></div>
@@ -294,13 +891,15 @@ input[type=search],#dtext,#dn{background:var(--bg);color:var(--ink);border:1px s
  <div class="card"><div class="mut">آخر 7 أيام</div><div class="list" id="wweek"></div></div>
 </section>
 <section id="s-adhkar">
- <div class="card"><b>أذكار الصباح</b><div class="row" style="margin:8px 0"><input type="time" id="tm"><button class="btn gold" id="dm" type="button">تمّت اليوم</button></div></div>
- <div class="card"><b>أذكار المساء</b><div class="row" style="margin:8px 0"><input type="time" id="te"><button class="btn gold" id="de" type="button">تمّت اليوم</button></div></div>
- <div class="card"><b>قراءة الأذكار</b><div class="row" style="margin:8px 0"><button class="btn gold" id="rm" type="button">اقرأ أذكار الصباح</button><button class="btn gold" id="re" type="button">اقرأ أذكار المساء</button></div><div id="reader"></div></div>
+ <div class="phead"><h2>الأذكار</h2><p>أذكار الصباح والمساء من حصن المسلم.</p></div>
+ <div class="card sched"><div class="schedh"><b>أذكار الصباح</b><span class="mut">وقت التذكير</span></div><div class="schedrow"><input type="time" id="tm"><button class="btn gold" id="dm" type="button">تمّت اليوم</button></div></div>
+ <div class="card sched"><div class="schedh"><b>أذكار المساء</b><span class="mut">وقت التذكير</span></div><div class="schedrow"><input type="time" id="te"><button class="btn gold" id="de" type="button">تمّت اليوم</button></div></div>
+ <div class="card"><div class="schedh"><b>قراءة الأذكار</b><span class="mut">بالتتابع والعدّ</span></div><div class="readbtns"><button class="readbtn" id="rm" type="button"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></span>أذكار الصباح</button><button class="readbtn" id="re" type="button"><span class="ic"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span>أذكار المساء</button></div><div id="reader"></div></div>
  <div class="card"><button class="btn" id="notif" type="button">اسمح بالإشعارات</button>
  <p class="mut">التذكير يظهر أوفلاين طالما التطبيق مفتوح أو لما تفتحه. المتصفح لا يضمن إشعارًا والتطبيق مقفول، فبنعرض لك تنبيه داخل الصفحة أول ما تفتح لو الميعاد عدّى ولسه ماتمّتش.</p></div>
 </section>
 <section id="s-quran">
+ <div class="phead"><h2>التلاوة</h2><p>استمع، كرّر للحفظ، ونزّل السور للاستماع بدون إنترنت.</p></div>
  <div class="banner">التلاوة بث مباشر وتحتاج إنترنت، إلا السور التي تنزّلها على جهازك فتسمعها أوفلاين. باقي المسبحة تعمل أوفلاين كالمعتاد.</div>
 <div class="rpanel"><div class="sech"><b>القارئ</b><span class="mut">اختر صوتك المفضل</span></div>
  <div class="rcl" id="rcl"></div>
@@ -324,7 +923,7 @@ input[type=search],#dtext,#dn{background:var(--bg);color:var(--ink);border:1px s
 <div id="mv"><div id="mstage"></div></div>
 <div id="qbody"><div id="qpage"></div><p class="mut" id="qcred" style="text-align:center;font-size:11px;margin-top:20px"></p></div>
 <div id="qact"><div class="mut" id="qat" style="text-align:center"></div><div class="row"><button class="btn gold" id="qstop" type="button">وقفت هنا</button><button class="btn" id="qbmk" type="button">علامة</button><button class="btn" id="qcp" type="button">نسخ</button><button class="btn" id="qcl2" type="button">إلغاء</button></div></div>
-<div class="qfoot"><button class="btn" id="qpv" type="button">‹ السابقة</button><button class="btn gold" id="qdn" type="button">أتممت الصفحة ✓</button><button class="btn" id="qnx" type="button">التالية ›</button></div>
+<div class="qfoot"><button class="btn" id="qpv" type="button">› السابقة</button><button class="btn gold" id="qdn" type="button">أتممت الصفحة ✓</button><button class="btn" id="qnx" type="button">التالية ‹</button></div>
 <div class="sheet" id="qsheet" style="z-index:5"><div class="sheetbox"><div class="tabs" id="qtabs"><button class="chip on" data-t="s" type="button">السور</button><button class="chip" data-t="j" type="button">الأجزاء</button><button class="chip" data-t="b" type="button">علاماتي</button><button class="chip" data-t="p" type="button">صفحة</button></div><input class="sq" id="qsq" type="search" placeholder="ابحث عن سورة" autocomplete="off"><div class="ixl" id="qil"></div><div class="row" style="margin-top:10px"><button class="btn" id="qsc" type="button">إغلاق</button></div></div></div></div>
 <div id="ak"><div class="akh"><button id="akb" type="button">رجوع</button><b id="akt"></b><button id="akg" type="button">الإعدادات</button></div><div id="akb2"></div><div class="aksh" id="aksh"><div id="aksc"></div></div><div class="aksh" id="akss"><div class="akset" id="aksx"></div></div></div>
 <nav id="nav"><button data-s="tasbih" class="on" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/></svg><span>المسبحة</span></button><button data-s="stats" type="button"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6"/></svg><span>إنجازي</span></button><button data-s="wird" type="button"><svg viewBox="0 0 24 24"><path d="M4 5.5C6 4.5 9 4.5 12 6c3-1.5 6-1.5 8-.5V19c-2-1-5-1-8 .5-3-1.5-6-1.5-8-.5z"/><path d="M12 6v13.5"/></svg><span>الورد</span></button><button data-s="adhkar" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg><span>الأذكار</span></button><button data-s="quran" type="button"><svg viewBox="0 0 24 24"><path d="M5 14v-2a7 7 0 0 1 14 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg><span>التلاوة</span></button></nav>
@@ -335,10 +934,10 @@ const DHIKR=[
  {id:'tahlil',t:'لا إله إلا الله',n:100},{id:'istighfar',t:'أستغفر الله',n:100},{id:'salat',t:'اللهم صلِّ وسلم على نبينا محمد',short:'الصلاة على النبي',n:100},{id:'free',t:'تسبيح حر',n:0}];
 const $=id=>document.getElementById(id);
 const dayKey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const VER='6.2.1';
+const VER='7.0.0';
 const SEQ=['sub','hamd','akbar'];
 let db,device,seq=0,events=new Map(),meta={},cur='sub',pending=0,vibOn=true,autoOn=true,wl=null;
-const RELEASES=[{v:'6.2.1',items:['إصلاح الانتقال التلقائي في أذكار الصباح والمساء: تفعيل «تتابع» مرة واحدة بعد التحديث لتجاوز الإعداد القديم، وبعدها يُحفظ اختيارك.','زر «تتابع» داخل إعدادات الأذكار لتشغيل الانتقال التلقائي أو إيقافه. يتوقف القارئ عند آخر ذكر.']},{v:'6.2.0',items:['الانتقال التلقائي: أول ما تخلص عدّ الذكر ينتقل لوحده للذكر اللي بعده بدون ما تدوس «التالي»، وفي أذكار الصباح والمساء كذلك. بعد آخر ذكر يرجع العدّاد الرئيسي للأول، ويتوقف قارئ الأذكار عند الأخير. تقدر توقفه من الإعدادات (تتابع).','أذكار الصباح: «لا إله إلا الله وحده لا شريك له» بقت ذكر واحد بدائرتين: عشر مرات أو مائة مرة، تختار منهما. في المساء تبقى عشر مرات.']},{v:'6.1.5',items:['إصلاح: علامة نهاية الآية كانت أخفض من سطر الآية في بعض الهواتف، وهي الآن على خط السطر.']},{v:'6.1.4',items:['تقليب صفحات المصحف بالسحب: اسحب بإصبعك يمينًا للصفحة التالية ويسارًا للسابقة بحركة انزلاق ناعمة، والأزرار وأسهم الكيبورد بنفس الحركة، ومكان وقوفك محفوظ.']},{v:'6.1.3',items:['القارئ رجع للنص المتدفق بدون إطار الصفحة، مع علامة نهاية الآية بالرقم داخل الزخرفة.']},{v:'6.1.1',items:['المصحف بشكل المصحف المطبوع: ١٥ سطرًا في كل صفحة بتقسيم مصحف المدينة (٦٠٤ صفحة)، مع إطار الصفحة وبانر اسم السورة وعلامات نهاية الآية.','تقليب الصفحات بالسحب بإصبعك (من اليمين لليسار) بحركة قلب ورقة، أو بالأزرار. تقدر ترجع للنص المتدفق بزر التبديل أعلى القارئ.','يعمل أوفلاين، ومكان وقوفك وعدّاداتك كما هي. التخطيط: بيانات فواصل الأسطر من Quran.com، والخط وشكل الحروف يختلفان قليلًا عن المصحف المطبوع.']},{v:'6.1',items:['وضع الخرزات: مسبحة بخرزات تسحبها بإصبعك، وكل سحبة كاملة تُحسب عدّة واحدة بنفس عدّاد التطبيق، مع تراجع وصوت اختياري.','التلاوة: تكرار نطاق آيات للحفظ (من آية إلى آية، عدد المرات أو بلا توقف) بتوقيتات حقيقية من mp3quran.net. متاح لـ8 قرّاء، والتوقيت تقريبي.','قارئ جديد: بندر بليلة (القرآن كاملًا) بدل سعود الشريم.','الإعدادات: بطاقة «العرض» (حجم الخط ونوعه ولونه والتشكيل والقراءة الليلية) تنطبق على الأذكار والمصحف، وقسم «عن التطبيق · المصادر» بدل الفقرة الطويلة أسفل الأذكار.','تصميم جديد لقائمة القرّاء والسور: بطاقات، ورقم ونوع السورة وعدد آياتها، ومشغّل ثابت.','الأذكار: شاشة قراءة جديدة بقائمة وبحث، وبطاقة لكل ذكر بالتخريج، وزر «شرح الذكر» (الفضل ونص الحديث وشرح المفردات)، وإعدادات حجم الخط ونوعه ولونه والتشكيل والقراءة الليلية.','إصلاح: حلقة العدّاد الرئيسي كانت تنزاح في بعض الشاشات، وزر الرجوع في الجوال يرجع الآن خطوة بدل الخروج من التطبيق.']},{v:'6.0',items:['المصحف الشريف كامل داخل تبويب الورد، يعمل أوفلاين: قراءة صفحة بصفحة، فهرس السور والأجزاء، علامة «وقفت هنا» وعلامات مرجعية، وتكبير الخط.','زر «أتممت الصفحة» يحتسب الصفحة في وردك اليومي ويفتح التالية.','تبويب إنجازي أعيد ترتيبه حسب النشاط: التسبيح، الأذكار، قراءة القرآن، الاستماع.','تحدي «الملتزم»: عدد أيامك المتتالية مع أوسمة عند 3 و7 و14 و30 يومًا وأكثر.','في الإعدادات: رابط مشاركة خاص بك (صدقة جارية) وعدّاد تقريبي لمن فتح التطبيق عبر رابطك، ويمكن إيقافه.']},{v:'5.9',items:['صندوق «ما الجديد» يظهر لك مرة واحدة بعد كل تحديث ليعرّفك بما تغيّر.']},{v:'5.8',items:['التلاوة: اختيار جودة الصوت (عالية أو موفّرة للنت). الجودة الموفّرة للحصري فقط.','تنزيل أي سورة على جهازك لتسمعها أوفلاين، مع نسبة التقدم وحذف التنزيل متى شئت.','قراءة أذكار الصباح والمساء من حصن المسلم بعدّاد لكل ذكر، وتقدّمك محفوظ كل يوم وتعمل بدون إنترنت.','زرّا GitHub وواتساب لإرسال رأيك أو مشكلتك.']}];
+const RELEASES=[{v:'7.0.0',items:['تصميم جديد للتطبيق كله: نفس الهوية والألوان، لكن بشبكة ومسافات وأحجام أوضح، وبطاقات أنضف، وعنوان لكل صفحة.','العدّاد بقى أهدى: زرار كبير أوضح، حلقة تقدّم أنعم، نبضة ورقم بيتحرك مع كل لمسة، واحتفال صغير لما الذكر يخلص.','حركة وانتقالات ناعمة بين الصفحات والألواح، وحسّ في كل زرار، مع احترام إعداد تقليل الحركة في الجهاز.','كل أهداف اللمس ٤٤ بكسل أو أكتر، وتبويب المسبحة بقى له مؤشر واضح.','أذكار الصباح والمساء أعيد ترتيبها: وقت التذكير وزر «تمّت» في صف واحد، وقراءة الأذكار في زرارين واضحين.','صفحات إنجازي والورد والتلاوة أعيد ترتيبها: عناوين، وأرقام أوضح، وصفوف أنضف.','كل الأرقام والسجل والنسخ الاحتياطي زي ما هي بالظبط، ومفيش أي تصفير.']},{v:'6.2.1',items:['إصلاح الانتقال التلقائي في أذكار الصباح والمساء: تفعيل «تتابع» مرة واحدة بعد التحديث لتجاوز الإعداد القديم، وبعدها يُحفظ اختيارك.','زر «تتابع» داخل إعدادات الأذكار لتشغيل الانتقال التلقائي أو إيقافه. يتوقف القارئ عند آخر ذكر.']},{v:'6.2.0',items:['الانتقال التلقائي: أول ما تخلص عدّ الذكر ينتقل لوحده للذكر اللي بعده بدون ما تدوس «التالي»، وفي أذكار الصباح والمساء كذلك. بعد آخر ذكر يرجع العدّاد الرئيسي للأول، ويتوقف قارئ الأذكار عند الأخير. تقدر توقفه من الإعدادات (تتابع).','أذكار الصباح: «لا إله إلا الله وحده لا شريك له» بقت ذكر واحد بدائرتين: عشر مرات أو مائة مرة، تختار منهما. في المساء تبقى عشر مرات.']},{v:'6.1.5',items:['إصلاح: علامة نهاية الآية كانت أخفض من سطر الآية في بعض الهواتف، وهي الآن على خط السطر.']},{v:'6.1.4',items:['تقليب صفحات المصحف بالسحب: اسحب بإصبعك يمينًا للصفحة التالية ويسارًا للسابقة بحركة انزلاق ناعمة، والأزرار وأسهم الكيبورد بنفس الحركة، ومكان وقوفك محفوظ.']},{v:'6.1.3',items:['القارئ رجع للنص المتدفق بدون إطار الصفحة، مع علامة نهاية الآية بالرقم داخل الزخرفة.']},{v:'6.1.1',items:['المصحف بشكل المصحف المطبوع: ١٥ سطرًا في كل صفحة بتقسيم مصحف المدينة (٦٠٤ صفحة)، مع إطار الصفحة وبانر اسم السورة وعلامات نهاية الآية.','تقليب الصفحات بالسحب بإصبعك (من اليمين لليسار) بحركة قلب ورقة، أو بالأزرار. تقدر ترجع للنص المتدفق بزر التبديل أعلى القارئ.','يعمل أوفلاين، ومكان وقوفك وعدّاداتك كما هي. التخطيط: بيانات فواصل الأسطر من Quran.com، والخط وشكل الحروف يختلفان قليلًا عن المصحف المطبوع.']},{v:'6.1',items:['وضع الخرزات: مسبحة بخرزات تسحبها بإصبعك، وكل سحبة كاملة تُحسب عدّة واحدة بنفس عدّاد التطبيق، مع تراجع وصوت اختياري.','التلاوة: تكرار نطاق آيات للحفظ (من آية إلى آية، عدد المرات أو بلا توقف) بتوقيتات حقيقية من mp3quran.net. متاح لـ8 قرّاء، والتوقيت تقريبي.','قارئ جديد: بندر بليلة (القرآن كاملًا) بدل سعود الشريم.','الإعدادات: بطاقة «العرض» (حجم الخط ونوعه ولونه والتشكيل والقراءة الليلية) تنطبق على الأذكار والمصحف، وقسم «عن التطبيق · المصادر» بدل الفقرة الطويلة أسفل الأذكار.','تصميم جديد لقائمة القرّاء والسور: بطاقات، ورقم ونوع السورة وعدد آياتها، ومشغّل ثابت.','الأذكار: شاشة قراءة جديدة بقائمة وبحث، وبطاقة لكل ذكر بالتخريج، وزر «شرح الذكر» (الفضل ونص الحديث وشرح المفردات)، وإعدادات حجم الخط ونوعه ولونه والتشكيل والقراءة الليلية.','إصلاح: حلقة العدّاد الرئيسي كانت تنزاح في بعض الشاشات، وزر الرجوع في الجوال يرجع الآن خطوة بدل الخروج من التطبيق.']},{v:'6.0',items:['المصحف الشريف كامل داخل تبويب الورد، يعمل أوفلاين: قراءة صفحة بصفحة، فهرس السور والأجزاء، علامة «وقفت هنا» وعلامات مرجعية، وتكبير الخط.','زر «أتممت الصفحة» يحتسب الصفحة في وردك اليومي ويفتح التالية.','تبويب إنجازي أعيد ترتيبه حسب النشاط: التسبيح، الأذكار، قراءة القرآن، الاستماع.','تحدي «الملتزم»: عدد أيامك المتتالية مع أوسمة عند 3 و7 و14 و30 يومًا وأكثر.','في الإعدادات: رابط مشاركة خاص بك (صدقة جارية) وعدّاد تقريبي لمن فتح التطبيق عبر رابطك، ويمكن إيقافه.']},{v:'5.9',items:['صندوق «ما الجديد» يظهر لك مرة واحدة بعد كل تحديث ليعرّفك بما تغيّر.']},{v:'5.8',items:['التلاوة: اختيار جودة الصوت (عالية أو موفّرة للنت). الجودة الموفّرة للحصري فقط.','تنزيل أي سورة على جهازك لتسمعها أوفلاين، مع نسبة التقدم وحذف التنزيل متى شئت.','قراءة أذكار الصباح والمساء من حصن المسلم بعدّاد لكل ذكر، وتقدّمك محفوظ كل يوم وتعمل بدون إنترنت.','زرّا GitHub وواتساب لإرسال رأيك أو مشكلتك.']}];
 function vcmp(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function whatsNew(firstRun){const seen=lsGet('tasbih-seen');
@@ -468,7 +1067,7 @@ function akDraw(){const day=dayKey(),B=$('akb2'),s=akS;$('akt').textContent=akI<
   akL.forEach((i,k)=>{if(akQ&&!akNorm(i.ar).includes(akNorm(akQ)))return;const c=cnt(i),ok=akOk(i,s,day);h+='<button class="ali'+(ok?' dn':'')+'" type="button" data-k="'+k+'"><span class="nb">'+(k+1)+'</span><span class="tx">'+esc(akStrip(i.ar).replace(/[﴿﴾*]/g,' '))+'</span><span class="cn">'+(ok?'✓':(i.alt?'×'+i.alt.n+' أو ×'+i.n:'×'+i.n))+'</span></button>'});
   B.innerHTML=h+'</div>';const q=$('akq');q.oninput=()=>{akQ=q.value;const p=q.selectionStart;akDraw();const z=$('akq');z.focus();try{z.setSelectionRange(p,p)}catch(e){}};B.onclick=e=>{const b=e.target.closest('.ali');if(b){akI=+b.dataset.k;akDraw()}};return}
  const i=akL[akI],c=cnt(i),col=AKC[AKs.col];
- B.innerHTML='<div class="akc"><div class="akt"><div class="ar" style="font-size:var(--akfs);'+(AKs.ff==='q'?'font-family:QuranFont,serif;':'font-family:inherit;')+(col?'color:'+col:'')+'">'+fmt(akTx(i.ar))+'</div>'+(i.tk?'<div class="akn">(1) '+esc(i.tk)+'</div>':'')+'<div class="akn" style="border:0;margin:0;padding-top:4px">حصن المسلم رقم '+i.ref+(i.n>1?' · التكرار '+i.n:'')+'</div></div><div class="akr"><button id="akprev" type="button" aria-label="السابق"'+(akI?'':' disabled')+'>◀ السابق</button>'+(i.alt?'<div class="akr2"><div class="akc1">'+akRing(cnt({id:i.alt.id}),i.alt.n,'akring2','١٠ مرات')+'<span>١٠ مرات</span></div><div class="akc1">'+akRing(c,i.n,'akring','١٠٠ مرة')+'<span>١٠٠ مرة</span></div></div>':akRing(c,i.n))+'<button id="aknext" type="button" aria-label="التالي"'+(akI<akL.length-1?'':' disabled')+'>التالي ▶</button></div><div class="akf"><button class="gold" id="aksha" type="button">شرح الذكر</button><button id="aklist" type="button">القائمة</button></div></div>';
+ B.innerHTML='<div class="akc"><div class="akt"><div class="ar" style="font-size:var(--akfs);'+(AKs.ff==='q'?'font-family:QuranFont,serif;':'font-family:inherit;')+(col?'color:'+col:'')+'">'+fmt(akTx(i.ar))+'</div>'+(i.tk?'<div class="akn">(1) '+esc(i.tk)+'</div>':'')+'<div class="akn" style="border:0;margin:0;padding-top:4px">حصن المسلم رقم '+i.ref+(i.n>1?' · التكرار '+i.n:'')+'</div></div><div class="akr"><button id="akprev" type="button" aria-label="السابق"'+(akI?'':' disabled')+'>▶ السابق</button>'+(i.alt?'<div class="akr2"><div class="akc1">'+akRing(cnt({id:i.alt.id}),i.alt.n,'akring2','١٠ مرات')+'<span>١٠ مرات</span></div><div class="akc1">'+akRing(c,i.n,'akring','١٠٠ مرة')+'<span>١٠٠ مرة</span></div></div>':akRing(c,i.n))+'<button id="aknext" type="button" aria-label="التالي"'+(akI<akL.length-1?'':' disabled')+'>التالي ◀</button></div><div class="akf"><button class="gold" id="aksha" type="button">شرح الذكر</button><button id="aklist" type="button">القائمة</button></div></div>';
  const go=d=>{akI+=d;akDraw();B.scrollTop=0};$('akprev').onclick=()=>go(-1);$('aknext').onclick=()=>go(1);$('aklist').onclick=()=>{akI=-1;akDraw()};
  const tapR=(rid,n)=>{if(sum('adhkar',s+':'+rid,day)>=n)return;addEvent('adhkar',s+':'+rid,1);if(akL.every(x=>akOk(x,s,day))&&!mv('done:'+s+':'+day,0))setMeta('done:'+s+':'+day,1);render();if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}akDraw();if(autoOn&&sum('adhkar',s+':'+rid,day)>=n&&akI<akL.length-1){const k=akI;setTimeout(()=>{if(autoOn&&akS===s&&dayKey()===day&&$('ak').classList.contains('open')&&akI===k&&$('akring')){akI=k+1;akDraw();$('akb2').scrollTop=0}},450)}};
  $('akring').onclick=()=>tapR(i.id,i.n);if(i.alt)$('akring2').onclick=()=>tapR(i.alt.id,i.alt.n);
@@ -889,4 +1488,123 @@ $('rpl').onclick=e=>{const b=e.target.closest('button');if(!b)return;rp=+b.datas
 au.onerror=()=>{if(cur&&au.getAttribute('src'))msg(navigator.onLine?'تعذّر تشغيل التلاوة الآن. جرّب مرة أخرى بعد قليل.':'لا يوجد إنترنت الآن. نزّل السورة قبل ذلك لتسمعها أوفلاين.')};
 drawR();drawP();drawL();info();scan();})();
  window.__ready=true;hideBoot()})();
-</script></body></html>
+</script><script>
+/* ============================================================
+   مسبحتي 7.0 — طبقة الحركة والتفاعل
+   لا تغيّر أي منطق حفظ أو حساب. تنسيق بصري فقط.
+   ============================================================ */
+(function(){
+  'use strict';
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function(s,r){ return (r||document).querySelector(s); };
+
+  /* ---------- 1) مؤشر التبويب النشط ---------- */
+  var nav = document.getElementById('nav');
+  var ind = document.createElement('i');
+  ind.id = 'navind';
+  if(nav){
+    nav.style.position = nav.style.position || 'fixed';
+    nav.appendChild(ind);
+    var place = function(){
+      var b = nav.querySelector('button.on') || nav.querySelector('button');
+      if(!b) return;
+      var nr = nav.getBoundingClientRect(), br = b.getBoundingClientRect();
+      if(!nr.width){ ind.style.opacity = 0; return; }
+      ind.style.opacity = 1;
+      ind.style.width = Math.round(br.width * 0.62) + 'px';
+      ind.style.transform = 'translateX(' + Math.round(br.left - nr.left + br.width * 0.19) + 'px)';
+    };
+    var sync = function(){ requestAnimationFrame(place); };
+    nav.addEventListener('click', function(){ sync(); setTimeout(place, 60); }, true);
+    addEventListener('resize', sync);
+    addEventListener('orientationchange', function(){ setTimeout(place, 250); });
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+    sync(); setTimeout(place, 300);
+  }
+
+  /* ---------- 2) ظل الترويسة عند التمرير ---------- */
+  var onScroll = function(){
+    document.body.classList.toggle('scrolled', scrollY > 6);
+  };
+  addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* ---------- 3) لمسة العدّاد: نبضة + موجة ---------- */
+  var tap = document.getElementById('tap');
+  if(tap){
+    tap.addEventListener('pointerdown', function(e){
+      if(reduce) return;
+      var r = tap.getBoundingClientRect();
+      var d = Math.max(r.width, r.height) * 1.15;
+      var s = document.createElement('span');
+      s.className = 'rip';
+      s.style.width = s.style.height = d + 'px';
+      s.style.left = (e.clientX - r.left) + 'px';
+      s.style.top = (e.clientY - r.top) + 'px';
+      tap.appendChild(s);
+      setTimeout(function(){ s.remove(); }, 560);
+    }, {passive:true});
+
+    /* رقم متغيّر => نبضة رقمية */
+    var pop = function(){
+      tap.classList.remove('pop');
+      void tap.offsetWidth;
+      tap.classList.add('pop');
+    };
+    new MutationObserver(pop).observe(tap, {childList:true, characterData:true, subtree:true});
+    tap.addEventListener('animationend', function(ev){
+      if(ev.animationName === 'numPop') tap.classList.remove('pop');
+    });
+  }
+
+  /* ---------- 4) حالة الاكتمال على الحلقة ---------- */
+  var arc = document.getElementById('arc');
+  var wrap = document.querySelector('.ringwrap');
+  if(arc && wrap){
+    var chk = function(){
+      var off = parseFloat(arc.style.strokeDashoffset || '289');
+      wrap.classList.toggle('done', off < 1.5);
+    };
+    new MutationObserver(chk).observe(arc, {attributes:true, attributeFilter:['style']});
+    chk();
+  }
+
+  /* ---------- 5) تغيير الذكر: انتقال ناعم للنص ---------- */
+  var ph = document.getElementById('phrase');
+  if(ph && !reduce){
+    var lastTxt = ph.textContent;
+    new MutationObserver(function(){
+      if(ph.textContent === lastTxt) return;
+      lastTxt = ph.textContent;
+      ph.animate(
+        [{opacity:.25, transform:'translateY(-6px)'},{opacity:1, transform:'none'}],
+        {duration:220, easing:'cubic-bezier(.22,.61,.36,1)'}
+      );
+    }).observe(ph, {childList:true, characterData:true, subtree:true});
+  }
+
+  /* ---------- 6) توست أنيق بدل التنبيه ---------- */
+  var host = null;
+  window.masbToast = function(msg){
+    if(!host){
+      host = document.createElement('div');
+      host.setAttribute('role','status');
+      host.setAttribute('aria-live','polite');
+      document.body.appendChild(host);
+    }
+    host.innerHTML = '';
+    var t = document.createElement('div');
+    t.className = 'toast';
+    t.textContent = msg;
+    host.appendChild(t);
+    clearTimeout(host._t);
+    host._t = setTimeout(function(){ t.style.opacity = 0; t.style.transform = 'translateY(10px)'; }, 2200);
+    setTimeout(function(){ if(t.parentNode) t.remove(); }, 2600);
+  };
+
+  /* ---------- 7) الدخول: منع وميض البداية ---------- */
+  document.documentElement.classList.add('v7');
+})();
+
+</script>
+</body></html>

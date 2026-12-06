@@ -36,3 +36,7 @@ SOFTWARE.
 
 
 - Mushaf page layout: line breaks of the 604-page, 15-line Madani Mushaf (KFGQPC 1405H print), taken from the Quran.com API v4 (verses/by_page, line_v1 field), https://api.quran.com. Only word-to-line assignment is used (mushaf.json); no fonts, glyphs or images. No explicit licence was stated for this dataset. Glyph shapes differ from the print because Amiri Quran is used. Short centered lines are inferred.
+
+## UI font
+
+IBM Plex Sans Arabic (SIL Open Font License 1.1), self-hosted in `fonts/` for offline use. License text: `fonts/OFL-IBMPlex.txt`.
