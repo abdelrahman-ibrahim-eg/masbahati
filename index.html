@@ -818,6 +818,32 @@ nav button.on svg{background:transparent;transform:translateY(-1px)}
 .sl .sr .sn{min-height:56px}
 
 </style>
+<style id="tt-style">
+/* ================= ترتيل (جديد) ================= */
+#s-tarteel .tt-sel{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--hair);border-radius:var(--r2);padding:10px 12px;font-family:inherit;font-size:15px;min-height:var(--tap)}
+#s-tarteel .tt-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+#s-tarteel .tt-grid label{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--mut)}
+#s-tarteel .tt-grid select{background:var(--bg);color:var(--ink);border:1px solid var(--hair);border-radius:var(--r2);padding:9px 8px;font-family:inherit;font-size:15px;min-height:42px}
+.tt-text{--tt-hl:color-mix(in srgb,var(--gold) 17%,transparent);font-family:QuranFont,"Amiri Quran","Noto Naskh Arabic",serif;font-size:var(--qfs,24px);line-height:2.15;text-align:justify;text-align-last:center;max-height:38vh;overflow:auto;padding:12px;border:1px solid var(--hair);border-radius:var(--r3);background:var(--bg);margin-top:10px;-webkit-overflow-scrolling:touch}
+.tt-text .ay{border-radius:8px;padding:0 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:filter .22s}
+/* التظليل شريط رقيق حوالين السطر نفسه: مش بيلمس السطر اللي فوق ولا اللي تحت */
+.tt-text .ay.on{background-image:linear-gradient(var(--tt-hl),var(--tt-hl));background-repeat:no-repeat;background-size:100% 1.5em;background-position:0 93%}
+.tt-text .an{display:inline-block;font-family:QuranFont,"Amiri Quran",serif;font-size:.8em;color:var(--gold);margin:0 .22em;line-height:1;white-space:nowrap}
+.tt-text.hid .ay{filter:blur(6px);user-select:none}
+.tt-text.hid .ay.on{--tt-hl:color-mix(in srgb,var(--ink) 9%,transparent);box-shadow:none}
+.tt-text.hid .ay.on.show{filter:blur(0)}
+.tt-qbody{font-size:15px;line-height:2;margin:6px 0 10px;color:var(--ink)}
+.tt-qbody.qtext,.tt-opt.qtext{font-family:QuranFont,"Amiri Quran","Noto Naskh Arabic",serif;font-size:20px;line-height:2.15;text-align:justify;text-align-last:center}
+.tt-opt{display:block;width:100%;text-align:right;background:var(--card2);border:1px solid var(--hair);border-radius:var(--r2);padding:12px 14px;font-family:inherit;font-size:15px;color:var(--ink);margin:8px 0;min-height:var(--tap);line-height:1.9;transition:border-color .18s,background .18s}
+.tt-opt.ok{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 15%,var(--card2))}
+.tt-opt.bad{border-color:#d08a5a;background:color-mix(in srgb,#d08a5a 15%,var(--card2))}
+.tt-opt.pick{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--card2))}
+.tt-opt[disabled]{opacity:.9}
+.tt-blank{display:inline-block;min-width:3.4em;border-bottom:2px solid var(--gold);margin:0 .18em;vertical-align:baseline}
+.tt-seq .tt-opt{margin:6px 0}
+.tt-badge{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:99px;border:1px solid var(--hair);color:var(--mut);margin-inline-start:6px}
+.tt-score{font-size:15px;margin:8px 0}
+</style>
 </head><body><div id="boot" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="d" style="animation-delay:0.00s,0.25s" cx="50.0" cy="21.5" r="5.1" fill="var(--gold)"/><circle class="d" style="animation-delay:0.04s,0.29s" cx="68.3" cy="28.2" r="5.1" fill="var(--gold)"/><circle class="d" style="animation-delay:0.08s,0.33s" cx="78.1" cy="45.1" r="5.1" fill="var(--gold)"/><circle class="d" style="animation-delay:0.12s,0.37s" cx="74.7" cy="64.2" r="5.1" fill="var(--gold)"/><circle class="d" style="animation-delay:0.16s,0.41s" cx="59.7" cy="76.8" r="5.1" fill="var(--gold)"/><circle class="d" style="animation-delay:0.20s,0.45s" cx="40.3" cy="76.8" r="5.1" fill="var(--gold)"/><circle class="d" style="animation-delay:0.24s,0.49s" cx="25.3" cy="64.3" r="5.1" fill="var(--gold)"/><circle class="d" style="animation-delay:0.28s,0.53s" cx="21.9" cy="45.1" r="5.1" fill="var(--gold)"/><circle class="d" style="animation-delay:0.32s,0.57s" cx="31.7" cy="28.2" r="5.1" fill="var(--gold)"/><circle class="r" cx="50" cy="50" r="11.7" fill="none" stroke="var(--teal)" stroke-width="2"/></svg><b>مسبحتي</b></div>
 <header><div class="brand"><h1>مسبحتي</h1><span id="date"></span></div><div class="hr"><button id="menu" type="button" aria-label="الإعدادات" aria-expanded="false">☰</button><span id="net">متصل</span><button id="theme" type="button" aria-label="تغيير المظهر">☾</button></div></header>
 <div class="sheet" id="sheet"><div class="sheetbox"><div class="mut" style="text-align:center">اختر الذكر</div><input type="search" id="q" placeholder="ابحث في الأذكار" autocomplete="off" style="margin-top:10px"><div class="chips" id="chips"></div></div></div>
@@ -918,6 +944,57 @@ nav button.on svg{background:transparent;transform:translateY(-1px)}
  <div class="card sl" id="sl"></div>
  <p class="mut">المصدر: mp3quran.net. التلاوة بصوت القارئ المختار من موقعهم مباشرة.</p>
 </section>
+<section id="s-tarteel">
+ <div class="phead"><h2>ترتيل</h2><p>رتّل آية آية، كرّرها حتى تثبت، وبعدها اختبر حفظك.</p></div>
+ <div class="banner">الترتيل بيشتغل على نفس التلاوة: أي سورة نزّلتها في تبويب «التلاوة» تشتغل أوفلاين، والباقي بيحتاج إنترنت. مفيش أي ملفات صوت جديدة على جهازك.</div>
+
+ <div class="card">
+  <div class="sech"><b>جلسة ترتيل</b><span class="mut" id="tt-sup"></span></div>
+  <div class="qrow"><b>القارئ</b></div>
+  <select class="tt-sel" id="tt-rec" aria-label="القارئ"></select>
+  <div class="qrow" style="margin-top:10px"><b>السورة</b></div>
+  <select class="tt-sel" id="tt-sura" aria-label="السورة"></select>
+  <div class="tt-grid">
+   <label>من آية<select id="tt-a"></select></label>
+   <label>إلى آية<select id="tt-b"></select></label>
+   <label>تكرار كل آية<select id="tt-rep"><option value="1">مرة</option><option value="2">مرتين</option><option value="3">3 مرات</option><option value="5">5 مرات</option></select></label>
+   <label>رتّل بنفسك<select id="tt-gap"><option value="0">مقفول</option><option value="1">مفتوح: سكتة تساوي الآية</option></select></label>
+  </div>
+  <div class="row" style="justify-content:flex-start">
+   <button class="btn gold" id="tt-go" type="button">ابدأ الترتيل</button>
+   <button class="btn" id="tt-stop" type="button" style="display:none">إيقاف</button>
+   <button class="btn" id="tt-hide" type="button">أخفِ النص</button>
+  </div>
+  <div class="mut" id="tt-msg" style="margin-top:8px"></div>
+ </div>
+
+ <div class="card" id="tt-readcard">
+  <div class="sech"><b>النص</b><span class="mut" id="tt-pos"></span></div>
+  <div class="tt-text" id="tt-text"></div>
+  <div class="row" style="margin-top:8px"><button class="btn" id="tt-reveal" type="button" style="display:none">أظهر الآية</button></div>
+ </div>
+
+ <div class="card">
+  <div class="sech"><b>اختبر حفظك</b><span class="mut" id="tt-qcount"></span></div>
+  <div class="mut">خمسة أسئلة من السورة المختارة: أكمل الآية، الآية التالية، الكلمة الناقصة، رتّب الآيات، وفي أي سورة. كلها من نص المصحف الموجود في التطبيق، وتشتغل أوفلاين.</div>
+  <div class="row" style="margin-top:10px">
+   <button class="btn gold" id="tt-qstart" type="button">ابدأ الاختبار</button>
+   <button class="btn" id="tt-qmiss" type="button">أخطائي</button>
+  </div>
+  <div id="tt-qbox"></div>
+  <div class="mut" id="tt-qmsg"></div>
+ </div>
+
+ <div class="card">
+  <div class="sech"><b>تسميع بصوتك</b><span class="mut">تطبيق تاني</span></div>
+  <p class="mut" style="margin:0 0 8px">مسبحتي مش بيسمع صوتك. لو عايز تسمّع من حفظك ويتصحح لك الحفظ والتجويد كلمة بكلمة، فيه تطبيق «مسبار القرآن»: مجاني، بلا إعلانات، وبيشتغل أوفلاين. التطبيقين منفصلين، ومسبحتي مش تابع له ومفيهوش حاجة من كوده.</p>
+  <div class="row" style="justify-content:flex-start">
+   <a class="btn gold" href="https://misbarquran.com/download" target="_blank" rel="noopener">صفحة تنزيل مسبار</a>
+   <a class="btn" href="https://github.com/IntelGet/misbar-quran-android/releases" target="_blank" rel="noopener">نسخة هواوي (APK)</a>
+  </div>
+ </div>
+</section>
+
 <div class="ver" id="ver"></div></main>
 <div id="qr" role="dialog" aria-modal="true" aria-label="المصحف"><div class="qtop"><button class="qib" id="qx" type="button" aria-label="إغلاق">✕</button><button class="qib" id="qfi" type="button" aria-label="فهرس">☰</button><div class="tt"><b id="qt1"></b><span id="qt2"></span></div><button class="qib" id="qmd" type="button" aria-label="تبديل شكل الصفحة: مصحف أو نص عادي"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h7"/></svg></button><button class="qib" id="qfm" type="button" aria-label="تصغير الخط">أ-</button><button class="qib" id="qfp" type="button" aria-label="تكبير الخط">أ+</button></div>
 <div id="mv"><div id="mstage"></div></div>
@@ -926,7 +1003,7 @@ nav button.on svg{background:transparent;transform:translateY(-1px)}
 <div class="qfoot"><button class="btn" id="qpv" type="button">› السابقة</button><button class="btn gold" id="qdn" type="button">أتممت الصفحة ✓</button><button class="btn" id="qnx" type="button">التالية ‹</button></div>
 <div class="sheet" id="qsheet" style="z-index:5"><div class="sheetbox"><div class="tabs" id="qtabs"><button class="chip on" data-t="s" type="button">السور</button><button class="chip" data-t="j" type="button">الأجزاء</button><button class="chip" data-t="b" type="button">علاماتي</button><button class="chip" data-t="p" type="button">صفحة</button></div><input class="sq" id="qsq" type="search" placeholder="ابحث عن سورة" autocomplete="off"><div class="ixl" id="qil"></div><div class="row" style="margin-top:10px"><button class="btn" id="qsc" type="button">إغلاق</button></div></div></div></div>
 <div id="ak"><div class="akh"><button id="akb" type="button">رجوع</button><b id="akt"></b><button id="akg" type="button">الإعدادات</button></div><div id="akb2"></div><div class="aksh" id="aksh"><div id="aksc"></div></div><div class="aksh" id="akss"><div class="akset" id="aksx"></div></div></div>
-<nav id="nav"><button data-s="tasbih" class="on" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/></svg><span>المسبحة</span></button><button data-s="stats" type="button"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6"/></svg><span>إنجازي</span></button><button data-s="wird" type="button"><svg viewBox="0 0 24 24"><path d="M4 5.5C6 4.5 9 4.5 12 6c3-1.5 6-1.5 8-.5V19c-2-1-5-1-8 .5-3-1.5-6-1.5-8-.5z"/><path d="M12 6v13.5"/></svg><span>الورد</span></button><button data-s="adhkar" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg><span>الأذكار</span></button><button data-s="quran" type="button"><svg viewBox="0 0 24 24"><path d="M5 14v-2a7 7 0 0 1 14 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg><span>التلاوة</span></button></nav>
+<nav id="nav"><button data-s="tasbih" class="on" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/></svg><span>المسبحة</span></button><button data-s="stats" type="button"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6"/></svg><span>إنجازي</span></button><button data-s="wird" type="button"><svg viewBox="0 0 24 24"><path d="M4 5.5C6 4.5 9 4.5 12 6c3-1.5 6-1.5 8-.5V19c-2-1-5-1-8 .5-3-1.5-6-1.5-8-.5z"/><path d="M12 6v13.5"/></svg><span>الورد</span></button><button data-s="adhkar" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg><span>الأذكار</span></button><button data-s="quran" type="button"><svg viewBox="0 0 24 24"><path d="M5 14v-2a7 7 0 0 1 14 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg><span>التلاوة</span></button><button data-s="tarteel" type="button"><svg viewBox="0 0 24 24"><path d="M4 5.5C6 4.5 9 4.5 12 6c3-1.5 6-1.5 8-.5V19c-2-1-5-1-8 .5-3-1.5-6-1.5-8-.5z"/><path d="M12 6v13.5"/><path d="M15.6 8.2v4.6l-1.4-1.1-1.4 1.1V8.2"/></svg><span>ترتيل</span></button></nav>
 <script>
 'use strict';
 const DHIKR=[
@@ -934,10 +1011,10 @@ const DHIKR=[
  {id:'tahlil',t:'لا إله إلا الله',n:100},{id:'istighfar',t:'أستغفر الله',n:100},{id:'salat',t:'اللهم صلِّ وسلم على نبينا محمد',short:'الصلاة على النبي',n:100},{id:'free',t:'تسبيح حر',n:0}];
 const $=id=>document.getElementById(id);
 const dayKey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const VER='7.1.1';
+const VER='7.2.0';
 const SEQ=['sub','hamd','akbar'];
 let db,device,seq=0,events=new Map(),meta={},cur='sub',pending=0,vibOn=true,autoOn=true,wl=null;
-const RELEASES=[{v:'7.1.1',items:['العدّاد بقى كله بيومه: الرقم الكبير جوه الحلقة بقى عدد تسبيحات النهاردة للذكر الحالي، وبيبدأ من صفر مع بداية كل يوم جديد، زي بطاقة «اليوم» بالظبط.','سطر «لهذا الذكر» بقى يعرض عدد النهاردة بس، من غير إجمالي.','الإجمالي الكلي لسه محفوظ زي ما هو في تبويب «إنجازي».']},{v:'7.1.0',items:['بطاقة «اليوم» بقت يومية بالكامل: الرقم اللي فيها هو عدد تسبيحات النهاردة بس، وبيبدأ من صفر مع بداية كل يوم جديد. الإجمالي الكلي مش موجود على البطاقة خلاص.','لو التطبيق كان مفتوح عند نص الليل، الأرقام بتتحدّث لوحدها أول ما ترجع للتطبيق، من غير ما تحتاج تقفله وتفتحه.','إجماليك الكلي القديم زي ما هو ومش هيتمسح، موجود في تبويب «إنجازي»: إجمالي التسبيحات وكارت كل ذكر.']},{v:'7.0.0',items:['تصميم جديد للتطبيق كله: نفس الهوية والألوان، لكن بشبكة ومسافات وأحجام أوضح، وبطاقات أنضف، وعنوان لكل صفحة.','العدّاد بقى أهدى: زرار كبير أوضح، حلقة تقدّم أنعم، نبضة ورقم بيتحرك مع كل لمسة، واحتفال صغير لما الذكر يخلص.','حركة وانتقالات ناعمة بين الصفحات والألواح، وحسّ في كل زرار، مع احترام إعداد تقليل الحركة في الجهاز.','كل أهداف اللمس ٤٤ بكسل أو أكتر، وتبويب المسبحة بقى له مؤشر واضح.','أذكار الصباح والمساء أعيد ترتيبها: وقت التذكير وزر «تمّت» في صف واحد، وقراءة الأذكار في زرارين واضحين.','صفحات إنجازي والورد والتلاوة أعيد ترتيبها: عناوين، وأرقام أوضح، وصفوف أنضف.','كل الأرقام والسجل والنسخ الاحتياطي زي ما هي بالظبط، ومفيش أي تصفير.']},{v:'6.2.1',items:['إصلاح الانتقال التلقائي في أذكار الصباح والمساء: تفعيل «تتابع» مرة واحدة بعد التحديث لتجاوز الإعداد القديم، وبعدها يُحفظ اختيارك.','زر «تتابع» داخل إعدادات الأذكار لتشغيل الانتقال التلقائي أو إيقافه. يتوقف القارئ عند آخر ذكر.']},{v:'6.2.0',items:['الانتقال التلقائي: أول ما تخلص عدّ الذكر ينتقل لوحده للذكر اللي بعده بدون ما تدوس «التالي»، وفي أذكار الصباح والمساء كذلك. بعد آخر ذكر يرجع العدّاد الرئيسي للأول، ويتوقف قارئ الأذكار عند الأخير. تقدر توقفه من الإعدادات (تتابع).','أذكار الصباح: «لا إله إلا الله وحده لا شريك له» بقت ذكر واحد بدائرتين: عشر مرات أو مائة مرة، تختار منهما. في المساء تبقى عشر مرات.']},{v:'6.1.5',items:['إصلاح: علامة نهاية الآية كانت أخفض من سطر الآية في بعض الهواتف، وهي الآن على خط السطر.']},{v:'6.1.4',items:['تقليب صفحات المصحف بالسحب: اسحب بإصبعك يمينًا للصفحة التالية ويسارًا للسابقة بحركة انزلاق ناعمة، والأزرار وأسهم الكيبورد بنفس الحركة، ومكان وقوفك محفوظ.']},{v:'6.1.3',items:['القارئ رجع للنص المتدفق بدون إطار الصفحة، مع علامة نهاية الآية بالرقم داخل الزخرفة.']},{v:'6.1.1',items:['المصحف بشكل المصحف المطبوع: ١٥ سطرًا في كل صفحة بتقسيم مصحف المدينة (٦٠٤ صفحة)، مع إطار الصفحة وبانر اسم السورة وعلامات نهاية الآية.','تقليب الصفحات بالسحب بإصبعك (من اليمين لليسار) بحركة قلب ورقة، أو بالأزرار. تقدر ترجع للنص المتدفق بزر التبديل أعلى القارئ.','يعمل أوفلاين، ومكان وقوفك وعدّاداتك كما هي. التخطيط: بيانات فواصل الأسطر من Quran.com، والخط وشكل الحروف يختلفان قليلًا عن المصحف المطبوع.']},{v:'6.1',items:['وضع الخرزات: مسبحة بخرزات تسحبها بإصبعك، وكل سحبة كاملة تُحسب عدّة واحدة بنفس عدّاد التطبيق، مع تراجع وصوت اختياري.','التلاوة: تكرار نطاق آيات للحفظ (من آية إلى آية، عدد المرات أو بلا توقف) بتوقيتات حقيقية من mp3quran.net. متاح لـ8 قرّاء، والتوقيت تقريبي.','قارئ جديد: بندر بليلة (القرآن كاملًا) بدل سعود الشريم.','الإعدادات: بطاقة «العرض» (حجم الخط ونوعه ولونه والتشكيل والقراءة الليلية) تنطبق على الأذكار والمصحف، وقسم «عن التطبيق · المصادر» بدل الفقرة الطويلة أسفل الأذكار.','تصميم جديد لقائمة القرّاء والسور: بطاقات، ورقم ونوع السورة وعدد آياتها، ومشغّل ثابت.','الأذكار: شاشة قراءة جديدة بقائمة وبحث، وبطاقة لكل ذكر بالتخريج، وزر «شرح الذكر» (الفضل ونص الحديث وشرح المفردات)، وإعدادات حجم الخط ونوعه ولونه والتشكيل والقراءة الليلية.','إصلاح: حلقة العدّاد الرئيسي كانت تنزاح في بعض الشاشات، وزر الرجوع في الجوال يرجع الآن خطوة بدل الخروج من التطبيق.']},{v:'6.0',items:['المصحف الشريف كامل داخل تبويب الورد، يعمل أوفلاين: قراءة صفحة بصفحة، فهرس السور والأجزاء، علامة «وقفت هنا» وعلامات مرجعية، وتكبير الخط.','زر «أتممت الصفحة» يحتسب الصفحة في وردك اليومي ويفتح التالية.','تبويب إنجازي أعيد ترتيبه حسب النشاط: التسبيح، الأذكار، قراءة القرآن، الاستماع.','تحدي «الملتزم»: عدد أيامك المتتالية مع أوسمة عند 3 و7 و14 و30 يومًا وأكثر.','في الإعدادات: رابط مشاركة خاص بك (صدقة جارية) وعدّاد تقريبي لمن فتح التطبيق عبر رابطك، ويمكن إيقافه.']},{v:'5.9',items:['صندوق «ما الجديد» يظهر لك مرة واحدة بعد كل تحديث ليعرّفك بما تغيّر.']},{v:'5.8',items:['التلاوة: اختيار جودة الصوت (عالية أو موفّرة للنت). الجودة الموفّرة للحصري فقط.','تنزيل أي سورة على جهازك لتسمعها أوفلاين، مع نسبة التقدم وحذف التنزيل متى شئت.','قراءة أذكار الصباح والمساء من حصن المسلم بعدّاد لكل ذكر، وتقدّمك محفوظ كل يوم وتعمل بدون إنترنت.','زرّا GitHub وواتساب لإرسال رأيك أو مشكلتك.']}];
+const RELEASES=[{v:'7.2.0',items:['تبويب جديد «ترتيل»: تختار سورة وآيات، والتطبيق يقرأ آية آية ويعلّم على الآية اللي بتتقرأ، ويكرّر كل آية 2 أو 3 أو 5 مرات لحد ما تثبت.','«رتّل بنفسك»: بعد كل آية يسكت نفس مدة الآية عشان ترتّلها بنفسك، و«أخفِ النص» يخفي الآيات لحد ما تحاول تقراها من حفظك.','«اختبر حفظك»: خمس أسئلة من السورة اللي تختارها: كمّل الآية، الآية اللي بعدها، الكلمة الناقصة، رتّب الآيات، في أي سورة. وأخطاؤك محفوظة ترجع تراجعها.','الترتيل شغال على نفس التلاوة اللي عندك، من غير أي ملفات صوت جديدة على جهازك.','لينك لتطبيق «مسبار القرآن» لو عايز تسمّع بصوتك ويتصحح لك الحفظ والتجويد.']},{v:'7.1.1',items:['العدّاد بقى كله بيومه: الرقم الكبير جوه الحلقة بقى عدد تسبيحات النهاردة للذكر الحالي، وبيبدأ من صفر مع بداية كل يوم جديد، زي بطاقة «اليوم» بالظبط.','سطر «لهذا الذكر» بقى يعرض عدد النهاردة بس، من غير إجمالي.','الإجمالي الكلي لسه محفوظ زي ما هو في تبويب «إنجازي».']},{v:'7.1.0',items:['بطاقة «اليوم» بقت يومية بالكامل: الرقم اللي فيها هو عدد تسبيحات النهاردة بس، وبيبدأ من صفر مع بداية كل يوم جديد. الإجمالي الكلي مش موجود على البطاقة خلاص.','لو التطبيق كان مفتوح عند نص الليل، الأرقام بتتحدّث لوحدها أول ما ترجع للتطبيق، من غير ما تحتاج تقفله وتفتحه.','إجماليك الكلي القديم زي ما هو ومش هيتمسح، موجود في تبويب «إنجازي»: إجمالي التسبيحات وكارت كل ذكر.']},{v:'7.0.0',items:['تصميم جديد للتطبيق كله: نفس الهوية والألوان، لكن بشبكة ومسافات وأحجام أوضح، وبطاقات أنضف، وعنوان لكل صفحة.','العدّاد بقى أهدى: زرار كبير أوضح، حلقة تقدّم أنعم، نبضة ورقم بيتحرك مع كل لمسة، واحتفال صغير لما الذكر يخلص.','حركة وانتقالات ناعمة بين الصفحات والألواح، وحسّ في كل زرار، مع احترام إعداد تقليل الحركة في الجهاز.','كل أهداف اللمس ٤٤ بكسل أو أكتر، وتبويب المسبحة بقى له مؤشر واضح.','أذكار الصباح والمساء أعيد ترتيبها: وقت التذكير وزر «تمّت» في صف واحد، وقراءة الأذكار في زرارين واضحين.','صفحات إنجازي والورد والتلاوة أعيد ترتيبها: عناوين، وأرقام أوضح، وصفوف أنضف.','كل الأرقام والسجل والنسخ الاحتياطي زي ما هي بالظبط، ومفيش أي تصفير.']},{v:'6.2.1',items:['إصلاح الانتقال التلقائي في أذكار الصباح والمساء: تفعيل «تتابع» مرة واحدة بعد التحديث لتجاوز الإعداد القديم، وبعدها يُحفظ اختيارك.','زر «تتابع» داخل إعدادات الأذكار لتشغيل الانتقال التلقائي أو إيقافه. يتوقف القارئ عند آخر ذكر.']},{v:'6.2.0',items:['الانتقال التلقائي: أول ما تخلص عدّ الذكر ينتقل لوحده للذكر اللي بعده بدون ما تدوس «التالي»، وفي أذكار الصباح والمساء كذلك. بعد آخر ذكر يرجع العدّاد الرئيسي للأول، ويتوقف قارئ الأذكار عند الأخير. تقدر توقفه من الإعدادات (تتابع).','أذكار الصباح: «لا إله إلا الله وحده لا شريك له» بقت ذكر واحد بدائرتين: عشر مرات أو مائة مرة، تختار منهما. في المساء تبقى عشر مرات.']},{v:'6.1.5',items:['إصلاح: علامة نهاية الآية كانت أخفض من سطر الآية في بعض الهواتف، وهي الآن على خط السطر.']},{v:'6.1.4',items:['تقليب صفحات المصحف بالسحب: اسحب بإصبعك يمينًا للصفحة التالية ويسارًا للسابقة بحركة انزلاق ناعمة، والأزرار وأسهم الكيبورد بنفس الحركة، ومكان وقوفك محفوظ.']},{v:'6.1.3',items:['القارئ رجع للنص المتدفق بدون إطار الصفحة، مع علامة نهاية الآية بالرقم داخل الزخرفة.']},{v:'6.1.1',items:['المصحف بشكل المصحف المطبوع: ١٥ سطرًا في كل صفحة بتقسيم مصحف المدينة (٦٠٤ صفحة)، مع إطار الصفحة وبانر اسم السورة وعلامات نهاية الآية.','تقليب الصفحات بالسحب بإصبعك (من اليمين لليسار) بحركة قلب ورقة، أو بالأزرار. تقدر ترجع للنص المتدفق بزر التبديل أعلى القارئ.','يعمل أوفلاين، ومكان وقوفك وعدّاداتك كما هي. التخطيط: بيانات فواصل الأسطر من Quran.com، والخط وشكل الحروف يختلفان قليلًا عن المصحف المطبوع.']},{v:'6.1',items:['وضع الخرزات: مسبحة بخرزات تسحبها بإصبعك، وكل سحبة كاملة تُحسب عدّة واحدة بنفس عدّاد التطبيق، مع تراجع وصوت اختياري.','التلاوة: تكرار نطاق آيات للحفظ (من آية إلى آية، عدد المرات أو بلا توقف) بتوقيتات حقيقية من mp3quran.net. متاح لـ8 قرّاء، والتوقيت تقريبي.','قارئ جديد: بندر بليلة (القرآن كاملًا) بدل سعود الشريم.','الإعدادات: بطاقة «العرض» (حجم الخط ونوعه ولونه والتشكيل والقراءة الليلية) تنطبق على الأذكار والمصحف، وقسم «عن التطبيق · المصادر» بدل الفقرة الطويلة أسفل الأذكار.','تصميم جديد لقائمة القرّاء والسور: بطاقات، ورقم ونوع السورة وعدد آياتها، ومشغّل ثابت.','الأذكار: شاشة قراءة جديدة بقائمة وبحث، وبطاقة لكل ذكر بالتخريج، وزر «شرح الذكر» (الفضل ونص الحديث وشرح المفردات)، وإعدادات حجم الخط ونوعه ولونه والتشكيل والقراءة الليلية.','إصلاح: حلقة العدّاد الرئيسي كانت تنزاح في بعض الشاشات، وزر الرجوع في الجوال يرجع الآن خطوة بدل الخروج من التطبيق.']},{v:'6.0',items:['المصحف الشريف كامل داخل تبويب الورد، يعمل أوفلاين: قراءة صفحة بصفحة، فهرس السور والأجزاء، علامة «وقفت هنا» وعلامات مرجعية، وتكبير الخط.','زر «أتممت الصفحة» يحتسب الصفحة في وردك اليومي ويفتح التالية.','تبويب إنجازي أعيد ترتيبه حسب النشاط: التسبيح، الأذكار، قراءة القرآن، الاستماع.','تحدي «الملتزم»: عدد أيامك المتتالية مع أوسمة عند 3 و7 و14 و30 يومًا وأكثر.','في الإعدادات: رابط مشاركة خاص بك (صدقة جارية) وعدّاد تقريبي لمن فتح التطبيق عبر رابطك، ويمكن إيقافه.']},{v:'5.9',items:['صندوق «ما الجديد» يظهر لك مرة واحدة بعد كل تحديث ليعرّفك بما تغيّر.']},{v:'5.8',items:['التلاوة: اختيار جودة الصوت (عالية أو موفّرة للنت). الجودة الموفّرة للحصري فقط.','تنزيل أي سورة على جهازك لتسمعها أوفلاين، مع نسبة التقدم وحذف التنزيل متى شئت.','قراءة أذكار الصباح والمساء من حصن المسلم بعدّاد لكل ذكر، وتقدّمك محفوظ كل يوم وتعمل بدون إنترنت.','زرّا GitHub وواتساب لإرسال رأيك أو مشكلتك.']}];
 function vcmp(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function whatsNew(firstRun){const seen=lsGet('tasbih-seen');
@@ -1493,6 +1570,7 @@ $('sq').oninput=drawL;$('qnext').onclick=()=>play(nx(cur,1));$('qprev').onclick=
 au.onended=()=>{if(RG.on&&RG.cs){rgTick(true);return}if(chain&&chain.rgx){const c=chain;if(c.i<c.rgx.i1){c.i++;chainGo();return}if(rgNext()){c.i=c.rgx.i0;chainGo();rgInfo();return}rgOff('اكتمل التكرار.');return}if(chain&&chain.i<chain.nm.length-1){chain.i++;chainGo();return}if(rp===-1){play(cur,true,true);return}if(rp>0&&rl>1){rl--;play(cur,true,true);return}play(nx(cur,1))};
 $('rpl').onclick=e=>{const b=e.target.closest('button');if(!b)return;rp=+b.dataset.r;rl=rp>0?rp:0;try{localStorage.setItem('tasbih-rep',rp)}catch(x){}drawP();repMsg()};
 au.onerror=()=>{if(cur&&au.getAttribute('src'))msg(navigator.onLine?'تعذّر تشغيل التلاوة الآن. جرّب مرة أخرى بعد قليل.':'لا يوجد إنترنت الآن. نزّل السورة قبل ذلك لتسمعها أوفلاين.')};
+window.__masb={R:R,N:N,AY:AY,SUP:SUP,key:key,aget:aget,have:have,drawR:drawR,miss:miss,qx:qx,tload:tload,tget:tget,q:q,getRi:function(){return ri},setRi:function(v){ri=v}};
 drawR();drawP();drawL();info();scan();})();
  window.__ready=true;hideBoot()})();
 </script><script>
@@ -1611,6 +1689,562 @@ drawR();drawP();drawL();info();scan();})();
 
   /* ---------- 7) الدخول: منع وميض البداية ---------- */
   document.documentElement.classList.add('v7');
+})();
+
+</script>
+<script>
+/* ================= ترتيل: جلسة تلاوة + اختبار حفظ ================= */
+(function(){
+'use strict';
+var B = null;
+var $ = function(id){ return document.getElementById(id); };
+var AR = '٠١٢٣٤٥٦٧٨٩';
+function toAr(n){ return String(n).replace(/[0-9]/g, function(d){ return AR[+d]; }); }
+function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+function LS(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function LSS(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+var MARK = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
+function strip(t){ return String(t).replace(MARK,''); }
+function words(t){ return String(t).split(/\s+/).filter(Boolean); }
+function rnd(n){ return Math.floor(Math.random()*n); }
+function pick(a){ return a[rnd(a.length)]; }
+function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=rnd(i+1), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+
+/* ---------- بيانات ---------- */
+var QD = null, TD = null;
+function loadQ(){ if(QD) return Promise.resolve(QD); return B.qx().then(function(j){ QD=j; return j; }); }
+function loadT(){ if(TD) return Promise.resolve(TD); return B.tload().then(function(j){ TD=j; return j; }); }
+function ayahCount(s){ return QD.s[s-1][1]; }
+function ayahText(s,a){ return QD.t[QD.sa[s-1]+a-1]; }
+function suraName(s){ return QD.s[s-1][0]; }
+
+/* ---------- إعدادات محفوظة ---------- */
+var ST = {
+  s: +LS('tasbih-tt-s') || 1,
+  a: +LS('tasbih-tt-a') || 1,
+  b: +LS('tasbih-tt-b') || 0,
+  rep: +LS('tasbih-tt-rep') || 2,
+  gap: LS('tasbih-tt-gap') === '1' ? 1 : 0,
+  hide: 0
+};
+if(ST.s < 1 || ST.s > 114) ST.s = 1;
+if(![1,2,3,5].includes(ST.rep)) ST.rep = 2;
+
+/* ---------- التشغيل ---------- */
+var au = new Audio();
+au.preload = 'metadata';
+var S = { on:false, i:1, rn:1, phase:'play', t:null, iv:0, gt:0, url:null, done:false };
+
+function msg(t){ $('tt-msg').textContent = t || ''; }
+function startOf(a){ var t=S.t; return a===1 ? Math.max(0,t.s1-0.03) : Math.max(0,t.E[a-2]-0.03); }
+function endOf(a){ return S.t.E[a-1]-0.03; }
+
+function curRi(){ return B.getRi(); }
+function hiKey(n){ return B.R[curRi()].k + ':hi:' + n; }
+
+function srcFor(n){
+  return B.aget(hiKey(n)).then(function(rec){
+    if(rec && rec.b){
+      if(S.url){ try{ URL.revokeObjectURL(S.url); }catch(e){} }
+      S.url = URL.createObjectURL(rec.b);
+      return { url:S.url, off:true };
+    }
+    return { url:B.R[curRi()].u + String(n).padStart(3,'0') + '.mp3', off:false };
+  }).catch(function(){
+    return { url:B.R[curRi()].u + String(n).padStart(3,'0') + '.mp3', off:false };
+  });
+}
+
+function seekTo(a){
+  var t0 = startOf(a);
+  return new Promise(function(res){
+    var go = function(){ try{ au.currentTime = t0; }catch(e){} res(); };
+    if(au.readyState >= 1) go();
+    else { au.addEventListener('loadedmetadata', go, { once:true }); setTimeout(go, 4000); }
+  });
+}
+
+function posLine(){
+  var n = ST.b - ST.a + 1;
+  $('tt-pos').textContent = 'الآية ' + toAr(S.i) + ' من ' + toAr(n) + ' · المرة ' + toAr(S.rn) + ' من ' + toAr(ST.rep);
+}
+
+function showAyah(a){
+  var box = $('tt-text');
+  var prev = box.querySelector('.ay.on');
+  if(prev) prev.classList.remove('on','show');
+  var el = box.querySelector('.ay[data-a="' + a + '"]');
+  if(el){
+    el.classList.add('on');
+    if(ST.hide) el.classList.remove('show');
+    try{ el.scrollIntoView({ block:'center', behavior:'smooth' }); }catch(e){}
+  }
+  $('tt-reveal').style.display = ST.hide ? '' : 'none';
+}
+
+function renderText(){
+  var o = QD.sa[ST.s-1], n = ayahCount(ST.s), h = '';
+  h += '<div class="sh">سورة ' + esc(suraName(ST.s)) + '</div>';
+  if(ST.s !== 1 && ST.s !== 9) h += '<div class="bs">' + QD.bis + '</div>';
+  for(var a=ST.a; a<=ST.b; a++){
+    h += '<span class="ay" data-a="' + a + '">' + QD.t[o+a-1] + ' <span class="an">\u06DD' + toAr(a) + '</span></span> ';
+  }
+  var box = $('tt-text');
+  box.innerHTML = h;
+  box.classList.toggle('hid', !!ST.hide);
+  var el = box.querySelector('.ay[data-a="' + S.i + '"]');
+  if(el && S.on) el.classList.add('on');
+  posLine();
+}
+
+function playAyah(){
+  S.phase = 'play';
+  clearTimeout(S.gt); S.gt = 0;
+  seekTo(S.i).then(function(){
+    showAyah(S.i);
+    posLine();
+    au.play().catch(function(){});
+  });
+}
+
+function stopSession(quiet){
+  S.on = false; S.phase = 'play';
+  clearInterval(S.iv); S.iv = 0;
+  clearTimeout(S.gt); S.gt = 0;
+  try{ au.pause(); }catch(e){}
+  $('tt-go').style.display = ''; $('tt-stop').style.display = 'none';
+  if(!quiet) msg('وقفت الجلسة.');
+}
+
+function finish(){
+  var last = S.i;
+  stopSession(true);
+  msg('خلصت من الآية ' + toAr(last) + ' ✓ ابدأ جلسة تانية أو جرّب «اختبر حفظك».');
+  var n = (+LS('tasbih-tt-done') || 0) + 1;
+  LSS('tasbih-tt-done', String(n));
+  LSS('tasbih-tt-last', JSON.stringify({ s:ST.s, a:ST.a, b:ST.b, at:Date.now() }));
+  drawSessions();
+  showAyah(0);
+}
+
+function done(){
+  if(!S.on) return;
+  try{ au.pause(); }catch(e){}
+  if(S.rn < ST.rep){
+    S.rn++; playAyah(); return;
+  }
+  if(ST.gap){
+    var secs = Math.max(1.2, Math.min(30, endOf(S.i) - startOf(S.i)));
+    S.phase = 'gap';
+    msg('دورك: رتّل الآية بنفسك، وبعد ' + toAr(Math.round(secs)) + ' ثانية نكمّل.');
+    posLine();
+    S.gt = setTimeout(function(){
+      S.gt = 0;
+      if(!S.on) return;
+      msg('');
+      nextAyah();
+    }, secs*1000);
+    return;
+  }
+  nextAyah();
+}
+
+function nextAyah(){
+  if(S.i >= ST.b){ finish(); return; }
+  S.i++; S.rn = 1;
+  playAyah();
+}
+
+function tick(){
+  if(!S.on || S.phase !== 'play' || !S.t) return;
+  var c = au.currentTime;
+  if(au.ended || c >= endOf(S.i)) done();
+}
+
+function startSession(){
+  var k = B.R[curRi()].k;
+  if(B.SUP.indexOf(k) < 0){
+    msg('الترتيل آية بآية متاح للقراء اللي عليهم «تكرار الآيات متاح» في تبويب التلاوة. غيّر القارئ من فوق.');
+    return;
+  }
+  if(B.miss && B.miss(ST.s)){
+    msg('السورة دي مش متوفرة بصوت القارئ ده. اختار قارئ تاني.');
+    return;
+  }
+  if(ST.a > ST.b){ var t0 = ST.a; ST.a = ST.b; ST.b = t0; }
+  loadQ().then(function(q){
+    if(!q){ msg('نص المصحف مش محمّل. افتح التطبيق مرة والنت شغال.'); return; }
+    return loadT().then(function(T){
+      if(!T){ msg('بيانات توقيت الآيات مش محمّلة. افتح التطبيق مرة والنت شغال.'); return; }
+      var t = B.tget(ST.s);
+      if(!t){ msg('مفيش توقيت موثوق للسورة دي عند القارئ ده. جرّب قارئ تاني أو سورة تانية.'); return; }
+      S.t = t; S.on = true; S.i = ST.a; S.rn = 1; S.phase = 'play'; S.done = false;
+      $('tt-go').style.display = 'none'; $('tt-stop').style.display = '';
+      msg(navigator.onLine ? '' : 'أوفلاين: لو السورة مش محمّلة على جهازك مش هتشتغل.');
+      renderText();
+      return srcFor(ST.s).then(function(s){
+        au.src = s.url;
+        if(s.off) msg('السورة محمّلة على جهازك، بتشتغل أوفلاين.');
+        playAyah();
+        clearInterval(S.iv);
+        S.iv = setInterval(tick, 100);
+      });
+    });
+  });
+}
+
+au.addEventListener('error', function(){
+  if(!S.on) return;
+  stopSession(true);
+  msg(navigator.onLine ? 'تعذّر تشغيل التلاوة. جرّب تاني.' : 'مفيش إنترنت والسورة مش محمّلة. نزّلها من تبويب التلاوة.');
+});
+
+/* ---------- الواجهة ---------- */
+function drawReciters(){
+  var sel = $('tt-rec'), cur = curRi(), h = '';
+  for(var i=0;i<B.R.length;i++){
+    var ok = B.SUP.indexOf(B.R[i].k) >= 0;
+    h += '<option value="' + i + '"' + (i===cur?' selected':'') + '>' + esc(B.R[i].n) + (ok ? ' — ترتيل آية بآية' : ' — بدون ترتيل آية بآية') + '</option>';
+  }
+  sel.innerHTML = h;
+  $('tt-sup').textContent = B.SUP.indexOf(B.R[cur].k) >= 0 ? 'آية بآية' : 'غير متاح للقارئ ده';
+}
+
+function drawSuras(){
+  var h = '';
+  for(var i=1;i<=114;i++) h += '<option value="' + i + '"' + (i===ST.s?' selected':'') + '>' + toAr(i) + ' · ' + esc(B.N[i-1]) + '</option>';
+  $('tt-sura').innerHTML = h;
+}
+
+function drawAyahs(){
+  var n = ayahCount(ST.s);
+  if(!ST.b || ST.b > n) ST.b = n;
+  if(ST.a > n) ST.a = 1;
+  if(ST.a > ST.b) ST.b = n;
+  var h = '';
+  for(var i=1;i<=n;i++) h += '<option value="' + i + '"' + (i===ST.a?' selected':'') + '>' + toAr(i) + '</option>';
+  $('tt-a').innerHTML = h;
+  var h2 = '';
+  for(var j=1;j<=n;j++) h2 += '<option value="' + j + '"' + (j===ST.b?' selected':'') + '>' + toAr(j) + '</option>';
+  $('tt-b').innerHTML = h2;
+}
+
+function drawSessions(){
+  var n = +LS('tasbih-tt-done') || 0;
+  $('tt-qcount').textContent = n ? 'جلسات ترتيل: ' + toAr(n) : '';
+}
+
+/* ---------- الاختبار ---------- */
+function pickAyah(s, pred, tries){
+  var n = ayahCount(s), ok = [];
+  for(var a=1;a<=n;a++){ if(!pred || pred(a)) ok.push(a); }
+  if(!ok.length) return 1 + rnd(n);
+  return pick(ok);
+}
+
+function choice(head, opts, correct, meta, qf){
+  var arr = [], seen = {};
+  opts.forEach(function(t){
+    var k = strip(t);
+    if(!k || seen[k]) return;
+    seen[k] = 1;
+    arr.push({ t:t, ok: strip(t) === strip(correct) });
+  });
+  if(arr.length < 2) return null;
+  shuffle(arr);
+  return { kind:'choice', head:head, options:arr, meta:meta, qf:!!qf };
+}
+
+function qComplete(s, a){
+  if(!a) a = pickAyah(s, function(x){ return words(ayahText(s,x)).length >= 6; });
+  var w = words(ayahText(s,a)), cut = Math.max(2, Math.floor(w.length/2));
+  var head = w.slice(0,cut).join(' ');
+  var tail = w.slice(cut, cut+4).join(' ');
+  var opts = [tail], guard = 0;
+  while(opts.length < 3 && guard++ < 80){
+    var a2 = pickAyah(s, function(x){ return x !== a && words(ayahText(s,x)).length >= 6; });
+    var w2 = words(ayahText(s,a2)), c2 = Math.max(2, Math.floor(w2.length/2));
+    opts.push(w2.slice(c2, c2+4).join(' '));
+  }
+  return choice('كمّل الآية: <span class="qtext">' + head + ' …</span>', opts, tail, { s:s, a:a, type:'complete' });
+}
+
+function qNext(s, a){
+  var n = ayahCount(s);
+  if(!a) a = pickAyah(s, function(x){ return x < n; });
+  if(a >= n) a = Math.max(1, n-1);
+  var head = ayahText(s,a);
+  var correct = words(ayahText(s,a+1)).slice(0,3).join(' ');
+  var opts = [correct], guard = 0;
+  while(opts.length < 3 && guard++ < 80){
+    var a2 = pickAyah(s, function(x){ return x !== a+1 && x < n; });
+    opts.push(words(ayahText(s,a2)).slice(0,3).join(' '));
+  }
+  return choice('إيه الآية اللي بعد دي؟<div class="tt-qbody qtext">' + head + '</div>', opts, correct, { s:s, a:a, type:'next' });
+}
+
+function qMissing(s, a){
+  if(!a) a = pickAyah(s, function(x){ return words(ayahText(s,x)).length >= 4; });
+  var w = words(ayahText(s,a));
+  if(w.length < 4) return null;
+  var idx = 1 + rnd(w.length-2);
+  var word = w[idx];
+  var shown = w.slice();
+  shown[idx] = '<span class="tt-blank"></span>';
+  var opts = [word], guard = 0;
+  while(opts.length < 4 && guard++ < 120){
+    var a2 = pickAyah(s, function(){ return true; });
+    var cand = pick(words(ayahText(s,a2)));
+    if(cand && strip(cand).length > 1 && opts.indexOf(cand) < 0) opts.push(cand);
+  }
+  return choice('الكلمة الناقصة:<div class="tt-qbody qtext">' + shown.join(' ') + '</div>', opts, word, { s:s, a:a, type:'missing' });
+}
+
+function qOrder(s){
+  var n = ayahCount(s);
+  if(n < 3) return null;
+  var a0 = 1 + rnd(n-2);
+  var correct = [a0, a0+1, a0+2];
+  var items = shuffle(correct.slice()).map(function(a){ return { t:ayahText(s,a), a:a }; });
+  return { kind:'order', head:'رتّب الآيات دي بالترتيب الصح (اضغط واحدة واحدة):', items:items, correct:correct, meta:{ s:s, a:a0, type:'order' } };
+}
+
+function qSura(){
+  var s = 1 + rnd(114), a = 1 + rnd(ayahCount(s));
+  var correct = suraName(s), opts = [correct], guard = 0;
+  while(opts.length < 3 && guard++ < 60){
+    var nm = suraName(1 + rnd(114));
+    if(opts.indexOf(nm) < 0) opts.push(nm);
+  }
+  return choice('الآية دي في أي سورة؟<div class="tt-qbody qtext">' + ayahText(s,a) + '</div>', opts, correct, { s:s, a:a, type:'surah' });
+}
+
+function buildByType(type, s, a){
+  if(type === 'complete') return qComplete(s,a);
+  if(type === 'next') return qNext(s,a);
+  if(type === 'missing') return qMissing(s,a);
+  if(type === 'order') return qOrder(s);
+  if(type === 'surah') return qSura();
+  return null;
+}
+
+/* ---------- الأخطاء ---------- */
+function getMiss(){
+  try{ var j = JSON.parse(LS('tasbih-tt-miss') || '[]'); return Array.isArray(j) ? j : []; }catch(e){ return []; }
+}
+function addMiss(meta){
+  var list = getMiss(), key = meta.s + ':' + meta.a + ':' + meta.type, has = false;
+  list.forEach(function(m){ if((m.s + ':' + m.a + ':' + m.type) === key) has = true; });
+  if(!has){ list.push({ s:meta.s, a:meta.a, type:meta.type }); }
+  if(list.length > 80) list = list.slice(list.length-80);
+  LSS('tasbih-tt-miss', JSON.stringify(list));
+  drawMissBtn();
+}
+function drawMissBtn(){
+  var n = getMiss().length;
+  $('tt-qmiss').textContent = n ? 'أخطائي (' + toAr(n) + ')' : 'أخطائي';
+}
+
+/* ---------- تشغيل الاختبار ---------- */
+var ROUND = null;
+
+function qmsg(t){ $('tt-qmsg').textContent = t || ''; }
+
+function startRound(mode){
+  loadQ().then(function(q){
+    if(!q){ qmsg('نص المصحف مش محمّل.'); return; }
+    var qs = [];
+    if(mode === 'miss'){
+      var list = getMiss();
+      if(!list.length){ qmsg('مفيش أخطاء محفوظة. ابدأ اختبار عادي الأول.'); return; }
+      shuffle(list.slice()).slice(0,6).forEach(function(m){
+        var qq = buildByType(m.type, m.s, m.a);
+        if(qq) qs.push(qq);
+      });
+    } else {
+      qs = [qComplete(ST.s), qNext(ST.s), qMissing(ST.s), qOrder(ST.s), qSura()].filter(Boolean);
+      shuffle(qs);
+    }
+    if(!qs.length){ qmsg('مفيش أسئلة كفاية في السورة دي. جرّب سورة أطول.'); return; }
+    ROUND = { qs:qs, i:0, ok:0, bad:0, mode:mode };
+    qmsg('');
+    showQ();
+  });
+}
+
+function showQ(){
+  var q = ROUND.qs[ROUND.i];
+  if(!q){ endRound(); return; }
+  var h = '<div class="tt-badge">سؤال ' + toAr(ROUND.i+1) + ' من ' + toAr(ROUND.qs.length) + '</div>';
+  h += '<div class="tt-qbody' + (q.kind==='choice' && q.qf ? ' qtext' : '') + '">' + q.head + '</div>';
+  if(q.kind === 'choice'){
+    h += '<div id="tt-opts">' + q.options.map(function(o,i){
+      return '<button type="button" class="tt-opt' + (q.qf?' qtext':'') + '" data-i="' + i + '">' + esc(o.t) + '</button>';
+    }).join('') + '</div>';
+  } else {
+    h += '<div class="tt-seq" id="tt-opts">' + q.items.map(function(it,i){
+      return '<button type="button" class="tt-opt qtext" data-i="' + i + '" data-a="' + it.a + '">' + esc(it.t) + '</button>';
+    }).join('') + '</div><div class="mut" id="tt-seqmsg">اضغط الآية اللي تيجي الأول.</div>';
+  }
+  $('tt-qbox').innerHTML = h;
+  bindQ(q);
+}
+
+function nextBtn(){
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'btn gold'; b.style.marginTop = '10px';
+  b.textContent = 'التالي';
+  b.onclick = function(){ ROUND.i++; showQ(); };
+  return b;
+}
+
+function bindQ(q){
+  var box = $('tt-opts');
+  if(!box) return;
+  if(q.kind === 'choice'){
+    Array.prototype.forEach.call(box.querySelectorAll('button'), function(btn){
+      btn.onclick = function(){
+        var opts = q.options, chosen = +btn.dataset.i;
+        Array.prototype.forEach.call(box.querySelectorAll('button'), function(b2,i){
+          b2.disabled = true;
+          if(opts[i].ok) b2.classList.add('ok');
+        });
+        if(opts[chosen].ok){ ROUND.ok++; qmsg('صح ✓'); }
+        else { btn.classList.add('bad'); ROUND.bad++; addMiss(q.meta); qmsg('الغلط هنا. الصح اللي ملوّن بالأخضر.'); }
+        $('tt-qbox').appendChild(nextBtn());
+      };
+    });
+  } else {
+    var picked = 0;
+    Array.prototype.forEach.call(box.querySelectorAll('button'), function(btn){
+      btn.onclick = function(){
+        if(btn.disabled) return;
+        var a = +btn.dataset.a;
+        if(a === q.correct[picked]){
+          btn.disabled = true; btn.classList.add('pick');
+          btn.textContent = toAr(++picked) + '. ' + btn.textContent;
+          if(picked === q.correct.length){
+            ROUND.ok++; qmsg('ترتيب صح ✓');
+            Array.prototype.forEach.call(box.querySelectorAll('button'), function(b2){ b2.disabled = true; });
+            $('tt-qbox').appendChild(nextBtn());
+          } else {
+            $('tt-seqmsg').textContent = 'كمّل: ' + toAr(picked) + ' من ' + toAr(q.correct.length);
+          }
+        } else {
+          btn.classList.add('bad'); btn.disabled = true;
+          ROUND.bad++; addMiss(q.meta);
+          qmsg('الترتيب غلط. الصح: ' + q.correct.map(toAr).join('، '));
+          Array.prototype.forEach.call(box.querySelectorAll('button'), function(b2){ b2.disabled = true; });
+          $('tt-qbox').appendChild(nextBtn());
+        }
+      };
+    });
+  }
+}
+
+function endRound(){
+  var tot = ROUND.ok + ROUND.bad;
+  var h = '<div class="tt-score">نتيجتك: ' + toAr(ROUND.ok) + ' من ' + toAr(tot) + (ROUND.bad === 0 ? ' — كل حاجة صح ✓' : '') + '</div>';
+  h += '<div class="row" style="justify-content:flex-start"><button class="btn gold" type="button" id="tt-again">اختبار جديد</button>' +
+       (ROUND.bad ? '<button class="btn" type="button" id="tt-wrong">راجع أخطائي</button>' : '') + '</div>';
+  $('tt-qbox').innerHTML = h;
+  qmsg('');
+  $('tt-again').onclick = function(){ startRound('normal'); };
+  if($('tt-wrong')) $('tt-wrong').onclick = function(){ startRound('miss'); };
+}
+
+/* ---------- ربط العناصر ---------- */
+function bind(){
+  $('tt-sura').onchange = function(){
+    ST.s = +this.value; ST.a = 1; ST.b = 0;
+    LSS('tasbih-tt-s', ST.s); LSS('tasbih-tt-a', ST.a); LSS('tasbih-tt-b', 0);
+    stopSession(true);
+    drawAyahs(); S.i = ST.a; renderText();
+  };
+  $('tt-a').onchange = function(){
+    ST.a = +this.value;
+    if(ST.a > ST.b) ST.b = ST.a;
+    LSS('tasbih-tt-a', ST.a); LSS('tasbih-tt-b', ST.b);
+    drawAyahs(); renderText();
+  };
+  $('tt-b').onchange = function(){
+    ST.b = +this.value;
+    if(ST.b < ST.a) ST.a = ST.b;
+    LSS('tasbih-tt-a', ST.a); LSS('tasbih-tt-b', ST.b);
+    drawAyahs(); renderText();
+  };
+  $('tt-rep').onchange = function(){ ST.rep = +this.value; LSS('tasbih-tt-rep', ST.rep); posLine(); };
+  $('tt-gap').onchange = function(){ ST.gap = +this.value; LSS('tasbih-tt-gap', ST.gap); };
+  $('tt-rec').onchange = function(){
+    stopSession(true);
+    var i = +this.value;
+    B.setRi(i);
+    LSS('tasbih-reciter', i);
+    if(B.drawR) B.drawR();
+    drawReciters();
+    msg('القارئ اتغيّر. ابدأ الجلسة من جديد.');
+  };
+  $('tt-go').onclick = function(){ startSession(); };
+  $('tt-stop').onclick = function(){ stopSession(false); };
+  $('tt-hide').onclick = function(){
+    ST.hide = ST.hide ? 0 : 1;
+    this.textContent = ST.hide ? 'أظهر النص' : 'أخفِ النص';
+    $('tt-text').classList.toggle('hid', !!ST.hide);
+    $('tt-reveal').style.display = ST.hide ? '' : 'none';
+    var on = $('tt-text').querySelector('.ay.on');
+    if(on) on.classList.remove('show');
+  };
+  $('tt-reveal').onclick = function(){
+    var on = $('tt-text').querySelector('.ay.on');
+    if(on) on.classList.add('show');
+  };
+  $('tt-text').onclick = function(e){
+    var el = e.target.closest('.ay');
+    if(!el || !S.on) return;
+    var a = +el.dataset.a;
+    S.i = a; S.rn = 1;
+    playAyah();
+  };
+  $('tt-qstart').onclick = function(){ startRound('normal'); };
+  $('tt-qmiss').onclick = function(){ startRound('miss'); };
+}
+
+function boot(){
+  loadQ().then(function(q){
+    if(!q) return;
+    drawSuras();
+    if(!ST.b || ST.b > ayahCount(ST.s)) ST.b = ayahCount(ST.s);
+    if(ST.a < 1 || ST.a > ST.b) ST.a = 1;
+    drawAyahs();
+    drawReciters();
+    drawMissBtn();
+    drawSessions();
+    $('tt-rep').value = ST.rep;
+    $('tt-gap').value = ST.gap;
+    S.i = ST.a;
+    renderText();
+    bind();
+  });
+}
+
+function whenBridge(cb){
+  if(window.__masb){ cb(); return; }
+  var n = 0, iv = setInterval(function(){
+    if(window.__masb){ clearInterval(iv); cb(); }
+    else if(++n > 150){
+      clearInterval(iv);
+      var m = document.getElementById('tt-msg');
+      if(m) m.textContent = 'تعذّر تحميل بيانات التلاوة. اقفل التطبيق وافتحه تاني.';
+    }
+  }, 100);
+}
+
+whenBridge(function(){
+  B = window.__masb;
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+});
+
 })();
 
 </script>
