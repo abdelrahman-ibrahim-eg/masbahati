@@ -1,6 +1,7 @@
 // Masbahati share counter. Cloudflare Pages advanced mode (_worker.js) + one D1 database bound as DB.
 // Stores only random anonymous ids. No names, numbers, locations. IPs are never stored (only a salted daily hash for rate limiting).
-const J=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{'content-type':'application/json','cache-control':'no-store'}});
+const CORS={'access-control-allow-origin':'*','access-control-allow-methods':'GET,POST,OPTIONS','access-control-allow-headers':'content-type','access-control-max-age':'86400'};
+const J=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{'content-type':'application/json','cache-control':'no-store',...CORS}});
 const REF=/^[a-z0-9]{8}$/,ID=/^[a-z0-9]{16}$/,LIMIT_PER_IP_DAY=60;
 let ready=null;
 function init(db){return ready||(ready=db.batch([
@@ -84,4 +85,4 @@ async function circleApi(request,env,url){
  }
  return J({ok:false},404)}
 
-export default{async fetch(request,env){const url=new URL(request.url);if(url.pathname.startsWith('/api/circle/')){try{return await circleApi(request,env,url)}catch(e){return J({ok:false},503)}}if(url.pathname.startsWith('/api/'))return api(request,env,url);return env.ASSETS.fetch(request)}};
+export default{async fetch(request,env){const url=new URL(request.url);if(request.method==='OPTIONS'&&url.pathname.startsWith('/api/'))return new Response(null,{status:204,headers:CORS});if(url.pathname.startsWith('/api/circle/')){try{return await circleApi(request,env,url)}catch(e){return J({ok:false},503)}}if(url.pathname.startsWith('/api/'))return api(request,env,url);return env.ASSETS.fetch(request)}};
