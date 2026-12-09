@@ -929,6 +929,7 @@ nav button.on svg{background:transparent;transform:translateY(-1px)}
   <div class="rule">اليوم يُحسب في السلسلة بس لو أتممت وردك وأذكار الصباح وأذكار المساء في نفس اليوم. أي يوم ناقص يقطع السلسلة، والعدّ يبدأ من جديد.</div>
  </div>
  <div id="breakcard"></div>
+ <div id="rfcard"></div>
  <div class="card act"><div class="ah"><b>آخر ٧ أيام</b><span class="as">ورد · صباح · مساء</span></div><div class="sgrid" id="hgrid"></div></div>
  <div class="card act"><div class="ah"><b>التسبيح</b><span class="as" id="ts"></span></div>
   <div class="mut" id="tt"></div><div class="bar"><i id="tb" style="width:0"></i></div>
@@ -1136,6 +1137,7 @@ function render(){
  $('vib').textContent='اهتزاز: '+(!navigator.vibrate?'غير مدعوم في هذا المتصفح':vibOn?'تشغيل':'إيقاف');$('auto').textContent='تتابع: '+(autoOn?'تشغيل':'إيقاف');$('ver').textContent='مسبحتي · الإصدار '+VER;
  const dg=mv('dgoal',100),tt=sum('tap',null,dayKey());$('dbar').style.width=Math.min(100,100*tt/dg)+'%';$('dgtxt').textContent='الهدف اليومي '+dg+(tt>=dg?' ✓ تحقق':'');$('dgoal').value=dg;stats();qCardRender();lastBk();
  banners();
+ rfRender();
 }
 let shownDay='';
 function dayTick(){if(dayKey()!==shownDay){render();dateLabel()}}
@@ -1723,7 +1725,7 @@ $('rpl').onclick=e=>{const b=e.target.closest('button');if(!b)return;rp=+b.datas
 au.onerror=()=>{if(cur&&au.getAttribute('src'))msg(navigator.onLine?'تعذّر تشغيل التلاوة الآن. جرّب مرة أخرى بعد قليل.':'لا يوجد إنترنت الآن. نزّل السورة قبل ذلك لتسمعها أوفلاين.')};
 window.__masb={R:R,N:N,AY:AY,SUP:SUP,key:key,aget:aget,have:have,drawR:drawR,miss:miss,qx:qx,tload:tload,tget:tget,q:q,getRi:function(){return ri},setRi:function(v){ri=v}};
 drawR();drawP();drawL();info();scan();})();
- window.__ready=true;hideBoot()})();
+ window.__ready=true;hideBoot();if(typeof rfCircle==='function'&&rfCircle()){rfSync();setInterval(()=>{if(rfCircle()&&!document.hidden)rfSync()},120000)};document.addEventListener('visibilitychange',()=>{if(!document.hidden&&typeof rfCircle==='function'&&rfCircle())rfSync()})})();
 </script><script>
 /* ============================================================
    مسبحتي 7.0 — طبقة الحركة والتفاعل
@@ -2398,5 +2400,203 @@ whenBridge(function(){
 
 })();
 
+
+/* ================= رفقة: سلسلة الدايرة ================= */
+const RFV=1;
+function rfRand(n){let s='';const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';for(let i=0;i<n;i++)s+=A[Math.floor(Math.random()*A.length)];return s}
+function rfCircle(){try{return JSON.parse(mv('rf','')||'null')}catch(e){return null}}
+function rfSave(o){setMeta('rf',JSON.stringify(o))}
+function rfMyId(){let v=mv('rfme','');if(!v){v=rfRand(6);setMeta('rfme',v)}return v}
+function rfMyName(){return mv('rfname','')||''}
+function rfMembers(){try{return JSON.parse(mv('rfm','[]'))||[]}catch(e){return []}}
+function rfSetMembers(l){setMeta('rfm',JSON.stringify(l))}
+function rfAddMember(id,n){const l=rfMembers();const i=l.findIndex(m=>m.id===id);if(i<0)l.push({id,n});else if(l[i].n!==n)l[i].n=n;rfSetMembers(l)}
+function rfRemoteDay(d){try{return JSON.parse(mv('rfd:'+d,'{}'))||{}}catch(e){return {}}}
+function rfB64(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function rfUnb64(s){try{return decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))))}catch(e){return ''}}
+function rfTickKey(t,d){return 'rfx:'+t.id+':'+d}
+function rfTick(t,d){const v=mv(rfTickKey(t,d),null);return v===1?1:(v===0?0:null)}
+function rfTaskDone(t,d){
+ const c=rfCircle();if(!c)return false;
+ const x=rfTick(t,d);
+ if(x===0)return false;
+ if(t.auto==='w')return sum('wird','pages',d)>=(c.goal||5)||x===1;
+ if(t.auto==='m')return !!mv('done:m:'+d,0)||x===1;
+ if(t.auto==='e')return !!mv('done:e:'+d,0)||x===1;
+ return x===1;
+}
+function rfDayComplete(d){
+ const c=rfCircle();if(!c)return false;
+ const mem=rfMembers();if(!mem.length)return false;
+ const remote=rfRemoteDay(d),me=rfMyId();
+ for(const m of mem){
+  const ok=(m.id===me)?c.tasks.every(t=>rfTaskDone(t,d)):c.tasks.every(t=>!!(remote[m.id]&&remote[m.id][t.id]));
+  if(!ok)return false;
+ }
+ return true;
+}
+function rfStreak(){
+ const t=dayKey();let n=0;const start=rfDayComplete(t)?0:1;
+ for(let i=start;i<400;i++){const dd=new Date();dd.setDate(dd.getDate()-i);if(rfDayComplete(dayKey(dd)))n++;else break}
+ return n;
+}
+function rfCode(){const c=rfCircle();if(!c)return '';
+ return rfB64(JSON.stringify({v:RFV,c:c.id,n:c.name,g:c.goal,t:c.tasks.map(t=>({i:t.id,t:t.t,a:t.auto||''}))}))
+}
+
+function rfMyDays(){
+ const c=rfCircle();if(!c)return {};
+ const out={};
+ for(let i=0;i<30;i++){const dd=new Date();dd.setDate(dd.getDate()-i);const d=dayKey(dd);const o={};let any=false;
+  for(const task of c.tasks){if(rfTaskDone(task,d)){o[task.id]=1;any=true}}
+  if(any)out[d]=o}
+ return out}
+function rfSyncAge(){const t=mv('rfsync',0);if(!t)return '';
+ const m=Math.floor((Date.now()-t)/60000);return m<1?'دلوقتي':(m<60?('من '+m+' دقيقة'):('من '+Math.floor(m/60)+' ساعة'))}
+let rfBusy=false,rfQueued=false;
+async function rfSync(){
+ if(rfBusy){rfQueued=true;return}
+ const c=rfCircle();if(!c)return;
+ rfBusy=true;
+ if(navigator.onLine===false){rfRender();if($('rfsheet').classList.contains('open'))rfBox();return}
+ try{
+  if(c.role==='owner'&&!mv('rfreg',0)){
+   await fetch('/api/circle/create',{method:'POST',headers:{'content-type':'application/json'},
+    body:JSON.stringify({code:c.id,def:{n:c.name,g:c.goal,t:c.tasks.map(t=>({i:t.id,t:t.t,a:t.auto||''}))}})});
+   setMeta('rfreg',1)}
+  const r=await fetch('/api/circle/'+c.id+'/me',{method:'POST',headers:{'content-type':'application/json'},
+   body:JSON.stringify({mid:rfMyId(),name:rfMyName()||'عضو',days:rfMyDays()})});
+  if(!r.ok)throw 0;
+  const d=await r.json();if(!d||!d.ok)throw 0;
+  const reg=[],remote={},me=rfMyId();
+  for(const m of d.members||[]){
+   reg.push({id:m.id,n:m.name||'عضو'});
+   if(m.id===me)continue;
+   for(const day of Object.keys(m.days||{})){remote[day]=remote[day]||{};remote[day][m.id]=m.days[day]}}
+  for(const day of Object.keys(remote))setMeta('rfd:'+day,JSON.stringify(remote[day]));
+  rfSetMembers(reg);
+  setMeta('rfsync',Date.now());
+ }catch(e){}
+ rfBusy=false;if(rfQueued){rfQueued=false;setTimeout(rfSync,400)}
+ rfRender();if($('rfsheet').classList.contains('open'))rfBox();
+}
+function rfShare(txt){
+ if(navigator.share){navigator.share({title:'مسبحتي · رفقة',text:txt}).catch(()=>{})}
+ else if(window.Android&&Android.share){try{Android.share(txt)}catch(e){}}
+ else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>toast('اتنسخ، ابعته للمجموعة')).catch(()=>toast('انسخ النص من الصندوق'))}
+ else toast('انسخ النص من الصندوق');
+}
+function rfNewTaskId(c){let i=1;while(c.tasks.some(t=>t.id==='x'+i))i++;return 'x'+i}
+function rfRender(){
+ const box=$('rfcard');if(!box)return;
+ const c=rfCircle();
+ if(!c){box.innerHTML='<div class="card act"><div class="ah"><b>رفقة</b><span class="as">سلسلة مع أصحابك</span></div>'
+  +'<div class="mut">دايرة صغيرة مع أصحابك: اللي بيعملها بيحدد الورد والمهام، وكل واحد بيعلّم اللي خلصه. لو واحد قصّر يوم، سلسلة الدايرة كلها تبدأ من الأول. سلسلتك الشخصية مش بتتأثر.</div>'
+  +'<div class="btns" style="margin-top:10px"><button class="btn gold" id="rfstart" type="button">اعمل دايرة أو انضم</button></div></div>';
+  const b=$('rfstart');if(b)b.onclick=rfOpen;return}
+ const mem=rfMembers(),t=dayKey();
+ const mine=c.tasks.filter(x=>rfTaskDone(x,t)).length;
+ const doneAll=rfDayComplete(t),st=rfStreak();
+ let mh='';
+ for(const m of mem){
+  const remote=rfRemoteDay(t);
+  const ok=(m.id===rfMyId())?c.tasks.every(x=>rfTaskDone(x,t)):c.tasks.every(x=>!!(remote[m.id]&&remote[m.id][x.id]));
+  const known=(m.id===rfMyId())||!!remote[m.id];
+  mh+='<div class="row" style="justify-content:space-between;padding:4px 0"><span>'+(m.id===rfMyId()?'أنا':m.n||'عضو')+'</span><span class="'+(ok?'ok':'mut')+'">'+(ok?'خلص ✓':(known?'لسه':'مستني'))+'</span></div>';
+ }
+ box.innerHTML='<div class="card act"><div class="ah"><b>رفقة · '+c.name+'</b><span class="as">'+(doneAll?'النهاردة كامل':'النهاردة ناقص')+'</span></div>'
+  +'<div class="kv"><div><b>'+st+'</b>سلسلة الدايرة</div><div><b>'+mine+'/'+c.tasks.length+'</b>مهامي النهاردة</div><div><b>'+mem.length+'</b>أعضاء</div></div>'
+  +'<div style="margin-top:6px">'+mh+'</div>'
+  +'<div class="mut" style="margin-top:6px">سلسلة الدايرة لوحدها، مش بتأثر على سلسلتك الشخصية. اليوم بيتحسب لما كل الأعضاء يخلصوا مهامهم.</div>'
+  +'<div class="btns" style="margin-top:10px"><button class="btn gold" id="rfopen2" type="button">افتح رفقة</button></div></div>';
+ const b2=$('rfopen2');if(b2)b2.onclick=rfOpen;
+}
+function rfOpen(){$('rfsheet').classList.add('open');rfBox()}
+function rfBox(){
+ const box=$('rfbox');if(!box)return;
+ const c=rfCircle();
+ if(!c){
+  box.innerHTML='<div class="mut" style="text-align:center">رفقة</div>'
+   +'<div class="card"><b>اعمل دايرة</b><p class="mut">انت اللي بتحدد الورد والمهام، وأي حد بينضم بيستلمها زي ما هي.</p>'
+   +'<label class="mut lbl" for="rfcn">اسم الدايرة</label><input id="rfcn" maxlength="24" placeholder="مثلاً: دايرة المسجد">'
+   +'<label class="mut lbl" for="rfcg">ورد المجموعة (صفحات في اليوم)</label><input id="rfcg" type="number" min="1" max="604" value="5" inputmode="numeric">'
+   +'<label class="mut lbl" for="rfcm">اسمك في الدايرة</label><input id="rfcm" maxlength="16" placeholder="اسمك">'
+   +'<div style="margin-top:8px"><label class="row" style="gap:8px"><input type="checkbox" id="rftm" checked><span>أذكار الصباح</span></label>'
+   +'<label class="row" style="gap:8px"><input type="checkbox" id="rfte" checked><span>أذكار المساء</span></label></div>'
+   +'<div class="btns" style="margin-top:10px"><button class="btn gold" id="rfcreate" type="button">اعمل الدايرة</button></div></div>'
+   +'<div class="card"><b>انضم بكود</b><p class="mut">خد كود الدايرة من اللي عاملها.</p>'
+   +'<label class="mut lbl" for="rfin">كود الدايرة (٦ حروف)</label><input id="rfin" maxlength="6" placeholder="مثلاً 7LP4YM" style="text-transform:uppercase">'
+   +'<label class="mut lbl" for="rfjm">اسمك في الدايرة</label><input id="rfjm" maxlength="16" placeholder="اسمك">'
+   +'<div class="btns" style="margin-top:10px"><button class="btn gold" id="rfjoin" type="button">انضم</button></div></div>'
+   +'<div class="btns"><button class="btn" id="rfclose" type="button">إغلاق</button></div>';
+  $('rfclose').onclick=()=>$('rfsheet').classList.remove('open');
+  $('rfcreate').onclick=()=>{
+   const n=($('rfcn').value||'').trim(),g=Math.max(1,Math.min(604,parseInt($('rfcg').value||'5',10)||5)),me=($('rfcm').value||'').trim();
+   if(!n){toast('اكتب اسم الدايرة');return}
+   const tasks=[{id:'w',t:'الورد ('+g+' صفحة)',auto:'w'}];
+   if($('rftm').checked)tasks.push({id:'m',t:'أذكار الصباح',auto:'m'});
+   if($('rfte').checked)tasks.push({id:'e',t:'أذكار المساء',auto:'e'});
+   const c={v:RFV,id:rfRand(6),name:n,goal:g,tasks,role:'owner',created:dayKey()};
+   rfSave(c);if(me)setMeta('rfname',me);
+   rfAddMember(rfMyId(),me||'أنا');
+   rfBox();render();toast('الدايرة جاهزة');
+  };
+  $('rfjoin').onclick=async()=>{
+   const raw=($('rfin').value||'').trim().toUpperCase(),me=($('rfjm').value||'').trim();
+   let o=null;
+   if(/^[A-Z2-9]{6}$/.test(raw)){
+    try{const r=await fetch('/api/circle/'+raw);const d=await r.json();
+     if(d&&d.ok&&d.def)o={c:raw,n:d.def.n,g:d.def.g,t:d.def.t}}catch(e){}
+    if(!o){toast(navigator.onLine===false?'محتاج نت عشان تنضم':'مش لاقي الدايرة، اتأكد من الكود');return}
+   }else{
+    try{o=JSON.parse(rfUnb64(raw))}catch(e){}
+    if(!o||!o.c||!o.t){toast('الكود مش مظبوط');return}
+   }
+   const tasks=o.t.map(x=>({id:x.i,t:x.t,auto:x.a||null}));
+   const c={v:RFV,id:o.c,name:o.n,goal:o.g,tasks,role:'member',created:dayKey()};
+   rfSave(c);if(me)setMeta('rfname',me);
+   rfAddMember(rfMyId(),me||'أنا');
+   rfBox();render();toast('انضميت لـ '+o.n);
+   rfSync();
+  };
+  return;
+ }
+ const t=dayKey();
+ let th='';
+ for(const task of c.tasks){
+  const done=rfTaskDone(task,t),x=rfTick(task,t);
+  th+='<div class="row" style="justify-content:space-between;padding:6px 0"><span>'+task.t+(task.auto?' <span class="mut">(تلقائي)</span>':'')+'</span>'
+   +'<button class="btn '+(done?'gold':'')+'" data-rft="'+task.id+'" type="button">'+(done?'تمّت ✓':'علّم')+'</button></div>';
+ }
+ const mem=rfMembers();
+ let mh='';
+ for(const m of mem){
+  const remote=rfRemoteDay(t);
+  const ok=(m.id===rfMyId())?c.tasks.every(x=>rfTaskDone(x,t)):c.tasks.every(x=>!!(remote[m.id]&&remote[m.id][x.id]));
+  const known=(m.id===rfMyId())||!!remote[m.id];
+  mh+='<div class="row" style="justify-content:space-between;padding:4px 0"><span>'+(m.id===rfMyId()?'أنا ('+(rfMyName()||'')+')':(m.n||'عضو'))+'</span><span class="'+(ok?'ok':'mut')+'">'+(ok?'خلص ✓':(known?'لسه':'مستني'))+'</span></div>';
+ }
+ box.innerHTML='<div class="mut" style="text-align:center">'+c.name+' · كود '+c.id+' · '+(navigator.onLine===false?'أوفلاين':(mv('rfsync',0)?('متزامن '+rfSyncAge()):'لسه ما اتزامنش'))+'</div>'
+  +'<div class="card"><div class="ah"><b>سلسلة الدايرة</b><span class="as">'+(rfDayComplete(t)?'النهاردة كامل':'النهاردة ناقص')+'</span></div>'
+  +'<div class="hn">'+rfStreak()+'</div><div class="mut">يوم متتالٍ والدايرة كلها أتمّت. أي عضو يقصّر يوم، السلسلة تبدأ من الأول.</div>'
+  +'<div style="margin-top:8px">'+mh+'</div></div>'
+  +'<div class="card"><b>مهامي النهاردة</b><div>'+th+'</div>'
+  +'<div class="mut" style="margin-top:6px">اللي بيتعمل جوه التطبيق (الورد والأذكار) بيتعلّم لوحده، وتقدر تعلّمه بإيدك لو عملته بره التطبيق.</div></div>'
+  +'<div class="card"><b>كود الدايرة</b><p class="mut">ابعت الكود ده لأي حد عايز ينضم. فيه اسم الدايرة والمهام وبس.</p>'
+  +'<div class="btns"><button class="btn gold" id="rfsend" type="button">ابعت الكود</button></div></div>'
+  +'<div class="btns"><button class="btn" id="rfleave" type="button">خروج من الدايرة</button><button class="btn" id="rfclose2" type="button">إغلاق</button></div>';
+ $('rfclose2').onclick=()=>$('rfsheet').classList.remove('open');
+ $('rfsend').onclick=()=>rfShare('كود دايرة «'+c.name+'» في مسبحتي:\n'+rfCode());
+ $('rfleave').onclick=()=>{if(!confirm('تخرج من الدايرة؟ سلسلة الدايرة هتتمسح من عندك.'))return;
+  setMeta('rf','');setMeta('rfm','[]');rfBox();render();toast('خرجت من الدايرة')};
+ box.querySelectorAll('[data-rft]').forEach(b=>{b.onclick=()=>{
+  const task=c.tasks.find(x=>x.id===b.getAttribute('data-rft'));if(!task)return;
+  const cur=rfTaskDone(task,t);
+  setMeta(rfTickKey(task,t),cur?0:1);
+  rfBox();render();rfSync();
+ }});
+}
+/* ================= نهاية رفقة ================= */
 </script>
+<div class="sheet" id="rfsheet"><div class="sheetbox" id="rfbox"></div></div>
 </body></html>

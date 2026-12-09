@@ -6,7 +6,9 @@ let ready=null;
 function init(db){return ready||(ready=db.batch([
  db.prepare('CREATE TABLE IF NOT EXISTS joins(id TEXT PRIMARY KEY, ref TEXT NOT NULL, ts INTEGER NOT NULL)'),
  db.prepare('CREATE INDEX IF NOT EXISTS joins_ref ON joins(ref)'),
- db.prepare('CREATE TABLE IF NOT EXISTS ipday(h TEXT NOT NULL, day TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY(h,day))')]).catch(e=>{ready=null;throw e}))}
+ db.prepare('CREATE TABLE IF NOT EXISTS ipday(h TEXT NOT NULL, day TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY(h,day))'),
+ db.prepare('CREATE TABLE IF NOT EXISTS circles(code TEXT PRIMARY KEY, def TEXT NOT NULL, ts INTEGER NOT NULL)'),
+ db.prepare('CREATE TABLE IF NOT EXISTS cirmem(code TEXT NOT NULL, mid TEXT NOT NULL, name TEXT NOT NULL, days TEXT NOT NULL, ts INTEGER NOT NULL, PRIMARY KEY(code,mid))')]).catch(e=>{ready=null;throw e}))}
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].slice(0,12).map(x=>x.toString(16).padStart(2,'0')).join('')}
 async function api(request,env,url){
  if(!env.DB)return J({ok:false},503);
@@ -25,4 +27,61 @@ async function api(request,env,url){
    return J({ok:true,counted:!!added})}
   return J({ok:false},404)
  }catch(e){return J({ok:false},503)}}
-export default{async fetch(request,env){const url=new URL(request.url);if(url.pathname.startsWith('/api/'))return api(request,env,url);return env.ASSETS.fetch(request)}};
+
+// ---- رفقة: دائرة مشتركة. تُخزَّن فقط مهام مكتملة (0/1) واسم اختياري. مفيش حسابات ولا أي بيانات تانية.
+const CODE=/^[A-Z2-9]{6}$/,MID=/^[A-Z2-9]{6}$/,DAY=/^\d{4}-\d{2}-\d{2}$/;
+function cleanDays(o){
+ if(!o||typeof o!=='object')return {};
+ const out={};let n=0;
+ for(const k of Object.keys(o)){ if(n>=60)break; if(!DAY.test(k))continue;
+  const v=o[k];if(!v||typeof v!=='object')continue;
+  const t={};let c=0;
+  for(const tid of Object.keys(v)){ if(c>=20)break; if(!/^[a-z0-9]{1,4}$/.test(tid))continue; if(v[tid]){t[tid]=1;c++} }
+  if(c)out[k]=t; n++ }
+ return out}
+function cleanDef(o){
+ if(!o||typeof o!=='object')return null;
+ const n=String(o.n||'').slice(0,40).trim(); const g=Math.max(1,Math.min(604,parseInt(o.g,10)||5));
+ const t=Array.isArray(o.t)?o.t.slice(0,12):[];
+ const tasks=[];for(const x of t){const i=String(x&&x.i||'').slice(0,4);const tx=String(x&&x.t||'').slice(0,40).trim();const a=String(x&&x.a||'').slice(0,1);
+  if(!/^[a-z0-9]{1,4}$/.test(i)||!tx)continue; tasks.push({i,t:tx,a:a==='m'||a==='e'||a==='w'?a:''})}
+ if(!n||!tasks.length)return null;
+ return {n,g,t:tasks}}
+async function circleApi(request,env,url){
+ if(!env.DB)return J({ok:false},503);
+ await init(env.DB);
+ const p=url.pathname;
+ if(p==='/api/circle/create'&&request.method==='POST'){
+  let b;try{b=await request.json()}catch(e){return J({ok:false},400)}
+  const code=String(b&&b.code||'').toUpperCase();
+  if(!CODE.test(code))return J({ok:false},400);
+  const def=cleanDef(b.def);if(!def)return J({ok:false},400);
+  const js=JSON.stringify(def);if(js.length>3000)return J({ok:false},400);
+  const ex=await env.DB.prepare('SELECT code FROM circles WHERE code=?').bind(code).first();
+  if(ex)return J({ok:true,exists:true});
+  await env.DB.prepare('INSERT INTO circles(code,def,ts) VALUES(?,?,?)').bind(code,js,Date.now()).run();
+  return J({ok:true})}
+ const m=p.match(/^\/api\/circle\/([A-Z2-9]{6})(\/me)?$/);
+ if(m){
+  const code=m[1];
+  const row=await env.DB.prepare('SELECT def FROM circles WHERE code=?').bind(code).first();
+  if(!row)return J({ok:false,missing:true},404);
+  if(m[2]&&request.method==='POST'){
+   let b;try{b=await request.json()}catch(e){return J({ok:false},400)}
+   const mid=String(b&&b.mid||'').toUpperCase(),name=String(b&&b.name||'عضو').slice(0,20).trim()||'عضو';
+   if(!MID.test(mid))return J({ok:false},400);
+   const days=cleanDays(b&&b.days);const js=JSON.stringify(days);if(js.length>8000)return J({ok:false},400);
+   const ex=await env.DB.prepare('SELECT days FROM cirmem WHERE code=? AND mid=?').bind(code,mid).first();
+   let merged=days;
+   if(ex){try{const old=JSON.parse(ex.days||'{}');merged=Object.assign({},old);for(const k of Object.keys(days))merged[k]=days[k]}catch(e){}}
+   await env.DB.prepare('INSERT INTO cirmem(code,mid,name,days,ts) VALUES(?,?,?,?,?) ON CONFLICT(code,mid) DO UPDATE SET name=excluded.name,days=excluded.days,ts=excluded.ts')
+     .bind(code,mid,name,JSON.stringify(merged),Date.now()).run();
+  }
+  if(request.method==='GET'||m[2]){
+   const mem=await env.DB.prepare('SELECT mid,name,days FROM cirmem WHERE code=?').bind(code).all();
+   const members=(mem.results||[]).map(r=>{let d={};try{d=JSON.parse(r.days||'{}')}catch(e){}return {id:r.mid,name:r.name,days:d}});
+   return J({ok:true,def:JSON.parse(row.def),members})}
+ }
+ return J({ok:false},404)}
+
+export default{async fetch(request,env){const url=new URL(request.url);if(url.pathname.startsWith('/api/circle/')){try{return await circleApi(request,env,url)}catch(e){return J({ok:false},503)}}if(url.pathname.startsWith('/api/'))return api(request,env,url);return env.ASSETS.fetch(request)}};
