@@ -40,11 +40,14 @@ function cleanDays(o){
   for(const tid of Object.keys(v)){ if(c>=20)break; if(!/^[a-z0-9]{1,4}$/.test(tid))continue; if(v[tid]){t[tid]=1;c++} }
   if(c)out[k]=t; n++ }
  return out}
+// اسم الدايرة والمهام واسم العضو بتيجي من المستخدم، فبتتنضّف هنا قبل التخزين:
+// مفيش حروف تحكّم، ومفيش أقواس زاوية، ومسافات مضغوطة، وطول محدود.
+const TEXT=(v,max)=>String(v==null?'':v).replace(/<[^>]*>/g,' ').replace(/[<>]/g,'').replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim().slice(0,max);
 function cleanDef(o){
  if(!o||typeof o!=='object')return null;
- const n=String(o.n||'').slice(0,40).trim(); const g=Math.max(1,Math.min(604,parseInt(o.g,10)||5));
+ const n=TEXT(o.n,40); const g=Math.max(1,Math.min(604,parseInt(o.g,10)||5));
  const t=Array.isArray(o.t)?o.t.slice(0,12):[];
- const tasks=[];for(const x of t){const i=String(x&&x.i||'').slice(0,4);const tx=String(x&&x.t||'').slice(0,40).trim();const a=String(x&&x.a||'').slice(0,1);
+ const tasks=[];for(const x of t){const i=String(x&&x.i||'').slice(0,4);const tx=TEXT(x&&x.t,40);const a=String(x&&x.a||'').slice(0,1);
   if(!/^[a-z0-9]{1,4}$/.test(i)||!tx)continue; tasks.push({i,t:tx,a:a==='m'||a==='e'||a==='w'?a:''})}
  if(!n||!tasks.length)return null;
  return {n,g,t:tasks}}
@@ -69,7 +72,7 @@ async function circleApi(request,env,url){
   if(!row)return J({ok:false,missing:true},404);
   if(m[2]&&request.method==='POST'){
    let b;try{b=await request.json()}catch(e){return J({ok:false},400)}
-   const mid=String(b&&b.mid||'').toUpperCase(),name=String(b&&b.name||'عضو').slice(0,20).trim()||'عضو';
+   const mid=String(b&&b.mid||'').toUpperCase(),name=TEXT(b&&b.name,20)||'عضو';
    if(!MID.test(mid))return J({ok:false},400);
    const days=cleanDays(b&&b.days);const js=JSON.stringify(days);if(js.length>8000)return J({ok:false},400);
    const ex=await env.DB.prepare('SELECT days FROM cirmem WHERE code=? AND mid=?').bind(code,mid).first();
