@@ -1,7 +1,15 @@
-const V='tasbih-v760';const FILES=['./adhkar.json','./','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./fonts/plex-ar-400-arabic.woff2','./fonts/plex-ar-600-arabic.woff2','./fonts/plex-ar-700-arabic.woff2','./fonts/plex-ar-400-latin.woff2','./fonts/plex-ar-600-latin.woff2','./fonts/plex-ar-700-latin.woff2'];const BIG=['./quran.json','./AmiriQuran.ttf','./timings.json'];
+const V='tasbih-v762';const FILES=['./adhkar.json','./','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./fonts/plex-ar-400-arabic.woff2','./fonts/plex-ar-600-arabic.woff2','./fonts/plex-ar-700-arabic.woff2','./fonts/plex-ar-400-latin.woff2','./fonts/plex-ar-600-latin.woff2','./fonts/plex-ar-700-latin.woff2'];const BIG=['./quran.json','./AmiriQuran.ttf','./timings.json'];
 function ok(f,r){if(!r.ok)return false;const t=r.headers.get('content-type')||'';return f!=='./'||t.indexOf('text/html')===0}
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(FILES.map(f=>fetch(new Request(f,{cache:'reload'})).then(r=>{if(!ok(f,r))throw new Error('bad '+f);return c.put(f,r)}))).then(()=>Promise.all(BIG.map(f=>fetch(new Request(f,{cache:'reload'})).then(r=>{if(r.ok)return c.put(f,r)}).catch(()=>{}))))).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener('activate',e=>{e.waitUntil((async()=>{
+ /* الصفحات اللي كانت مفتوحة على النسخة القديمة بس هي اللي بتتحدّث لوحدها.
+    الزائر الجديد لسه مش متحكم فيه، فمش بنعمل له أي تحميل زيادة. */
+ const old=await self.clients.matchAll({type:'window'});
+ const k=await caches.keys();await Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)));
+ await self.clients.claim();
+ await new Promise(r=>setTimeout(r,700));
+ for(const c of old){try{if(c.url&&c.url.indexOf(self.registration.scope)===0)c.navigate(c.url)}catch(x){}}
+})())});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request).then(res=>{if(res.ok&&/quran\.json|AmiriQuran|timings\.json/.test(e.request.url)){const cp=res.clone();caches.open(V).then(c=>c.put(e.request,cp))}return res}).catch(()=>caches.match('./'))))});
 self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(self.clients.matchAll({type:'window'}).then(l=>l.length?l[0].focus():self.clients.openWindow('./')))});
 /* تذكير الورد وأذكار الصباح والمساء بدون أي سيرفر: بيقرأ نفس بيانات الجهاز ويعرض إشعار محلي.

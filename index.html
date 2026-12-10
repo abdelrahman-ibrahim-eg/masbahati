@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<html lang="ar" dir="rtl" data-theme="light"><head><meta name="swb" content="tasbih-v762"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5efe2"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-192.png"><script>try{var t=localStorage.getItem("tasbih-theme");if(t==="dark"){document.documentElement.dataset.theme="dark";document.querySelector("meta[name=theme-color]").content="#0b1a21"}}catch(e){}</script>
 <title>مسبحتي</title>
@@ -1614,7 +1614,16 @@ $('menu').addEventListener('click',()=>{shRender();shFetch()});
  whatsNew(firstRun);shBoot(firstRun);igBoot(firstRun);cur=mv('cur','sub');vibOn=mv('vib',true);migrateAutoAdvance();autoOn=mv('auto',true);applyTheme();render();showPend();
  let st='';try{if(navigator.storage&&navigator.storage.persist){const ok=await navigator.storage.persist();st=ok?'التخزين محمي من المسح التلقائي':'التخزين غير محمي: المتصفح قد يمسحه عند امتلاء المساحة. خذ نسخة احتياطية.'}else st='حالة الحماية غير معروفة'}catch(x){st='حالة الحماية غير معروفة'}
  $('store').textContent=st;
- if('serviceWorker' in navigator&&location.protocol.startsWith('http')){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)$('updbox').innerHTML='<div class="upd"><div>تتوفر نسخة جديدة من التطبيق. اضغط إعادة التحميل لتفعيلها.</div><button class="btn gold" type="button" onclick="location.reload()">إعادة التحميل</button></div>'});navigator.serviceWorker.register('sw.js').catch(()=>{});}
+ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
+ const had=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had)return;
+  try{if(sessionStorage.getItem('swr')==='1')return;sessionStorage.setItem('swr','1')}catch(e){}
+  const go=()=>{if(pending>0){setTimeout(go,150);return}location.reload()};
+  setTimeout(go,700)});
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{
+  const chk=()=>{try{r.update()}catch(e){}};chk();setInterval(chk,3600000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
+ }).catch(()=>{});}
  qLoad().then(qCardRender);fireNotes();midnightTimer();setInterval(()=>{dayTick();banners();fireNotes()},30000);
  breakNotice();initReminders();
 
@@ -2637,7 +2646,7 @@ function rfRender(){
   +'<div class="kv"><div><b>'+st+'</b>سلسلة الدايرة</div><div><b>'+mine+'/'+c.tasks.length+'</b>مهامي النهاردة</div><div><b>'+mem.length+'</b>أعضاء</div></div>'
   +'<div style="margin-top:6px">'+mh+'</div>'
   +'<div class="mut" style="margin-top:6px">سلسلة الدايرة لوحدها، مش بتأثر على سلسلتك الشخصية. اليوم بيتحسب لما كل الأعضاء يخلصوا مهامهم.</div>'
-  +'<div class="btns" style="margin-top:10px"><button class="btn gold" id="rfopen2" type="button">افتح رفقة</button>'+(rfCircles().length>1?('<button class="btn" id="rfall" type="button">كل الدواير ('+rfCircles().length+')</button>'):'')+'</div></div>';
+  +'<div class="btns" style="margin-top:10px"><button class="btn gold" id="rfopen2" type="button">افتح رفقة</button>'+('<button class="btn" id="rfall" type="button">كل الدواير ('+rfCircles().length+')</button>')+'</div></div>';
  const b2=$('rfopen2');if(b2)b2.onclick=rfOpen;
  const ba=$('rfall');if(ba)ba.onclick=()=>{rfView='list';$('rfsheet').classList.add('open');rfBox()};
 }
@@ -2652,8 +2661,12 @@ function rfOpen(){
 }
 function rfBackBtn(){
  const n=rfCircles().length;
- return n>1?'<div class="btns" style="margin-bottom:6px"><button class="btn" id="rftolist" type="button">‹ كل الدواير ('+n+')</button></div>':'';
+ return '<div class="btns" style="margin-bottom:6px"><button class="btn" id="rftolist" type="button">‹ كل الدواير ('+n+')</button>'
+  +'<button class="btn gold" id="rfnewt" type="button">دايرة جديدة</button><button class="btn" id="rfjoint" type="button">انضم بدايرة</button></div>';
 }
+function rfWire(){const a=$('rftolist');if(a)a.onclick=()=>{rfView='list';rfBox()};
+ const b=$('rfnewt');if(b)b.onclick=()=>{rfView='create';rfBox()};
+ const j=$('rfjoint');if(j)j.onclick=()=>{rfView='join';rfBox()};}
 function rfListView(box){
  const list=rfCircles(),t=dayKey(),act=rfCId();
  let cards='';
@@ -2723,9 +2736,9 @@ function rfJoinView(box){
 }
 function rfBox(){
  const box=$('rfbox');if(!box)return;
- if(rfView==='list')return rfListView(box);
- if(rfView==='create')return rfCreateView(box);
- if(rfView==='join')return rfJoinView(box);
+ if(rfView==='list'){rfListView(box);return rfWire()}
+ if(rfView==='create'){rfCreateView(box);return rfWire()}
+ if(rfView==='join'){rfJoinView(box);return rfWire()}
  const c=rfCircle();
  if(!c){rfView='list';return rfListView(box)}
  const t=dayKey();
@@ -2766,7 +2779,7 @@ function rfBox(){
   const cur=rfTaskDone(task,t);
   setMeta(rfTickKey(task,t),cur?0:1);
   rfBox();render();rfSync();
- }});
+ }}); rfWire();
 }
 /* ================= نهاية رفقة ================= */
 </script>
