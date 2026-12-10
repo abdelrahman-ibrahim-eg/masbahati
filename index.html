@@ -1055,10 +1055,10 @@ const DHIKR=[
  {id:'tahlil',t:'لا إله إلا الله',n:100},{id:'istighfar',t:'أستغفر الله',n:100},{id:'salat',t:'اللهم صلِّ وسلم على نبينا محمد',short:'الصلاة على النبي',n:100},{id:'free',t:'تسبيح حر',n:0}];
 const $=id=>document.getElementById(id);
 const dayKey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const VER='7.5.0';
+const VER='7.6.0';
 const SEQ=['sub','hamd','akbar'];
 let db,device,seq=0,events=new Map(),meta={},cur='sub',pending=0,vibOn=true,autoOn=true,wl=null;
-const RELEASES=[{v:'7.5.0',items:['رفقة بقت تتشارك بلينك كمان، مش بالكود بس: تفتح اللينك على أي موبايل فيه مسبحتي، تلاقي اسم الدايرة وزرار «انضم» واحد. مش بتنضم لوحدك، لازم تدوس بنفسك.','لو التطبيق مش متسطّب، نفس اللينك بيفتح الدايرة في المتصفح. والكود زي ما هو شغال، ومفيش أي تغيير في دوايرك المحفوظة.']},{v:'7.4.2',items:['أسماء الدواير وأسماء الأعضاء والمهام بقت بتظهر كنص عادي زي أي كلام، مش كأوامر للمتصفح. اللي انت كاتبه زي ما هو، وأي اسم غريب بيتعرض من غير ما يعمل أي حاجة.','مفيش أي تغيير في بياناتك المحفوظة: سلسلتك ودايرتك ومهامك على جهازك زي ما هي بالظبط.']},{v:'7.4.1',items:['زر «ابعت الكود» بقى يبعت رسالة قصيرة: اسم الدايرة والكود وبس، بدل نص طويل محدش يقدر يقراه.','اللي بينضم بالكود بيستلم مهام الدايرة والورد من السيرفر أول ما يدخّل الكود، مش لازم حد يبعتله حاجة تانية.']},{v:'7.4.0',items:['تبويب إنجازي فيه كارت جديد «رفقة»: دايرة صغيرة مع أصحابك، كل واحد يشوف التاني عمل ولا لأ.','اللي بيعمل الدايرة هو اللي بيحدد ورد المجموعة والمهام: أذكار الصباح والمساء والورد، وأي مهمة تانية تضيفها. أي حد بينضم بالكود بيستلمها زي ما هي.','اللي بتعمله جوّه التطبيق بيتعلّم لوحده، والورد تقدر تعلّمه بعلامة صح لو قريته بره التطبيق.','سلسلة الدايرة لوحدها، مش بتأثر على سلسلتك الشخصية. ولو عضو واحد قصّر يوم، سلسلة الدايرة كلها تبدأ من الأول.','بتتزامن لوحدها أول ما يكون فيه نت، وشغالة أوفلاين عادي. اللي بيطلع من الموبايل بس: مين خلّص إيه، من غير أي بيانات تانية.'],v:'7.3.0',items:['«إنجازي» بقى على السلسلة: اليوم يتحسب في سلسلتك بس لو أتممت وردك وأذكار الصباح وأذكار المساء في نفس اليوم. أي يوم ناقص يقطع السلسلة والعدّ يبدأ من جديد من أول يوم كامل.','لو السلسلة اتكسرت هتشوفها مكسورة بوضوح: كانت كام يوم، ووقفت يوم إيه، وإيه اللي كان ناقصك يومها. مفيش تصفير ساكت.','شبكة «آخر ٧ أيام» بتوريك التلاتة (ورد · صباح · مساء) يوم بيوم، وشريط تذكير فوق بيقولك الناقص النهاردة.','تذكير الورد بوقت تختاره انت، مع تذكير الصباح والمساء، وتنبيه «سلسلتك في خطر» قبل ما اليوم يخلص.','التذكيرات شغالة أوفلاين جوّه التطبيق. إشعار والتطبيق مقفول خالص أندرويد مش بيضمنه لموقع ويب، والتطبيق بيحاول من غير أي سيرفر أو خدمة مدفوعة، لكنه مش مضمون.']},{v:'7.2.0',items:['تبويب جديد «ترتيل»: تختار سورة وآيات، والتطبيق يقرأ آية آية ويعلّم على الآية اللي بتتقرأ، ويكرّر كل آية 2 أو 3 أو 5 مرات لحد ما تثبت.','«رتّل بنفسك»: بعد كل آية يسكت نفس مدة الآية عشان ترتّلها بنفسك، و«أخفِ النص» يخفي الآيات لحد ما تحاول تقراها من حفظك.','«اختبر حفظك»: خمس أسئلة من السورة اللي تختارها: كمّل الآية، الآية اللي بعدها، الكلمة الناقصة، رتّب الآيات، في أي سورة. وأخطاؤك محفوظة ترجع تراجعها.','الترتيل شغال على نفس التلاوة اللي عندك، من غير أي ملفات صوت جديدة على جهازك.','لينك لتطبيق «مسبار القرآن» لو عايز تسمّع بصوتك ويتصحح لك الحفظ والتجويد.']},{v:'7.1.1',items:['العدّاد بقى كله بيومه: الرقم الكبير جوه الحلقة بقى عدد تسبيحات النهاردة للذكر الحالي، وبيبدأ من صفر مع بداية كل يوم جديد، زي بطاقة «اليوم» بالظبط.','سطر «لهذا الذكر» بقى يعرض عدد النهاردة بس، من غير إجمالي.','الإجمالي الكلي لسه محفوظ زي ما هو في تبويب «إنجازي».']},{v:'7.1.0',items:['بطاقة «اليوم» بقت يومية بالكامل: الرقم اللي فيها هو عدد تسبيحات النهاردة بس، وبيبدأ من صفر مع بداية كل يوم جديد. الإجمالي الكلي مش موجود على البطاقة خلاص.','لو التطبيق كان مفتوح عند نص الليل، الأرقام بتتحدّث لوحدها أول ما ترجع للتطبيق، من غير ما تحتاج تقفله وتفتحه.','إجماليك الكلي القديم زي ما هو ومش هيتمسح، موجود في تبويب «إنجازي»: إجمالي التسبيحات وكارت كل ذكر.']},{v:'7.0.0',items:['تصميم جديد للتطبيق كله: نفس الهوية والألوان، لكن بشبكة ومسافات وأحجام أوضح، وبطاقات أنضف، وعنوان لكل صفحة.','العدّاد بقى أهدى: زرار كبير أوضح، حلقة تقدّم أنعم، نبضة ورقم بيتحرك مع كل لمسة، واحتفال صغير لما الذكر يخلص.','حركة وانتقالات ناعمة بين الصفحات والألواح، وحسّ في كل زرار، مع احترام إعداد تقليل الحركة في الجهاز.','كل أهداف اللمس ٤٤ بكسل أو أكتر، وتبويب المسبحة بقى له مؤشر واضح.','أذكار الصباح والمساء أعيد ترتيبها: وقت التذكير وزر «تمّت» في صف واحد، وقراءة الأذكار في زرارين واضحين.','صفحات إنجازي والورد والتلاوة أعيد ترتيبها: عناوين، وأرقام أوضح، وصفوف أنضف.','كل الأرقام والسجل والنسخ الاحتياطي زي ما هي بالظبط، ومفيش أي تصفير.']},{v:'6.2.1',items:['إصلاح الانتقال التلقائي في أذكار الصباح والمساء: تفعيل «تتابع» مرة واحدة بعد التحديث لتجاوز الإعداد القديم، وبعدها يُحفظ اختيارك.','زر «تتابع» داخل إعدادات الأذكار لتشغيل الانتقال التلقائي أو إيقافه. يتوقف القارئ عند آخر ذكر.']},{v:'6.2.0',items:['الانتقال التلقائي: أول ما تخلص عدّ الذكر ينتقل لوحده للذكر اللي بعده بدون ما تدوس «التالي»، وفي أذكار الصباح والمساء كذلك. بعد آخر ذكر يرجع العدّاد الرئيسي للأول، ويتوقف قارئ الأذكار عند الأخير. تقدر توقفه من الإعدادات (تتابع).','أذكار الصباح: «لا إله إلا الله وحده لا شريك له» بقت ذكر واحد بدائرتين: عشر مرات أو مائة مرة، تختار منهما. في المساء تبقى عشر مرات.']},{v:'6.1.5',items:['إصلاح: علامة نهاية الآية كانت أخفض من سطر الآية في بعض الهواتف، وهي الآن على خط السطر.']},{v:'6.1.4',items:['تقليب صفحات المصحف بالسحب: اسحب بإصبعك يمينًا للصفحة التالية ويسارًا للسابقة بحركة انزلاق ناعمة، والأزرار وأسهم الكيبورد بنفس الحركة، ومكان وقوفك محفوظ.']},{v:'6.1.3',items:['القارئ رجع للنص المتدفق بدون إطار الصفحة، مع علامة نهاية الآية بالرقم داخل الزخرفة.']},{v:'6.1.1',items:['المصحف بشكل المصحف المطبوع: ١٥ سطرًا في كل صفحة بتقسيم مصحف المدينة (٦٠٤ صفحة)، مع إطار الصفحة وبانر اسم السورة وعلامات نهاية الآية.','تقليب الصفحات بالسحب بإصبعك (من اليمين لليسار) بحركة قلب ورقة، أو بالأزرار. تقدر ترجع للنص المتدفق بزر التبديل أعلى القارئ.','يعمل أوفلاين، ومكان وقوفك وعدّاداتك كما هي. التخطيط: بيانات فواصل الأسطر من Quran.com، والخط وشكل الحروف يختلفان قليلًا عن المصحف المطبوع.']},{v:'6.1',items:['وضع الخرزات: مسبحة بخرزات تسحبها بإصبعك، وكل سحبة كاملة تُحسب عدّة واحدة بنفس عدّاد التطبيق، مع تراجع وصوت اختياري.','التلاوة: تكرار نطاق آيات للحفظ (من آية إلى آية، عدد المرات أو بلا توقف) بتوقيتات حقيقية من mp3quran.net. متاح لـ8 قرّاء، والتوقيت تقريبي.','قارئ جديد: بندر بليلة (القرآن كاملًا) بدل سعود الشريم.','الإعدادات: بطاقة «العرض» (حجم الخط ونوعه ولونه والتشكيل والقراءة الليلية) تنطبق على الأذكار والمصحف، وقسم «عن التطبيق · المصادر» بدل الفقرة الطويلة أسفل الأذكار.','تصميم جديد لقائمة القرّاء والسور: بطاقات، ورقم ونوع السورة وعدد آياتها، ومشغّل ثابت.','الأذكار: شاشة قراءة جديدة بقائمة وبحث، وبطاقة لكل ذكر بالتخريج، وزر «شرح الذكر» (الفضل ونص الحديث وشرح المفردات)، وإعدادات حجم الخط ونوعه ولونه والتشكيل والقراءة الليلية.','إصلاح: حلقة العدّاد الرئيسي كانت تنزاح في بعض الشاشات، وزر الرجوع في الجوال يرجع الآن خطوة بدل الخروج من التطبيق.']},{v:'6.0',items:['المصحف الشريف كامل داخل تبويب الورد، يعمل أوفلاين: قراءة صفحة بصفحة، فهرس السور والأجزاء، علامة «وقفت هنا» وعلامات مرجعية، وتكبير الخط.','زر «أتممت الصفحة» يحتسب الصفحة في وردك اليومي ويفتح التالية.','تبويب إنجازي أعيد ترتيبه حسب النشاط: التسبيح، الأذكار، قراءة القرآن، الاستماع.','تحدي «الملتزم»: عدد أيامك المتتالية مع أوسمة عند 3 و7 و14 و30 يومًا وأكثر.','في الإعدادات: رابط مشاركة خاص بك (صدقة جارية) وعدّاد تقريبي لمن فتح التطبيق عبر رابطك، ويمكن إيقافه.']},{v:'5.9',items:['صندوق «ما الجديد» يظهر لك مرة واحدة بعد كل تحديث ليعرّفك بما تغيّر.']},{v:'5.8',items:['التلاوة: اختيار جودة الصوت (عالية أو موفّرة للنت). الجودة الموفّرة للحصري فقط.','تنزيل أي سورة على جهازك لتسمعها أوفلاين، مع نسبة التقدم وحذف التنزيل متى شئت.','قراءة أذكار الصباح والمساء من حصن المسلم بعدّاد لكل ذكر، وتقدّمك محفوظ كل يوم وتعمل بدون إنترنت.','زرّا GitHub وواتساب لإرسال رأيك أو مشكلتك.']}];
+const RELEASES=[{v:'7.6.0',items:['بقى ينفع تكون في أكتر من دايرة في نفس الوقت: كل دايرة ليها وردها ومهامها وأعضاؤها وسلسلتها لوحدها، وسلسلتك الشخصية زي ما هي.','تبويب رفقة بقى فيه قايمة دوايرك، ومنها تعمل دايرة جديدة أو تنضم لدايرة بكود أو لينك. وكل دايرة لسه بتتشارك بلينك وبكود زي ما هي.','مفيش أي تغيير في دوايرك القديمة: الدايرة اللي كانت عندك موجودة بمهامها وأعضائها زي ما هي بالظبط.']},{v:'7.5.0',items:['رفقة بقت تتشارك بلينك كمان، مش بالكود بس: تفتح اللينك على أي موبايل فيه مسبحتي، تلاقي اسم الدايرة وزرار «انضم» واحد. مش بتنضم لوحدك، لازم تدوس بنفسك.','لو التطبيق مش متسطّب، نفس اللينك بيفتح الدايرة في المتصفح. والكود زي ما هو شغال، ومفيش أي تغيير في دوايرك المحفوظة.']},{v:'7.4.2',items:['أسماء الدواير وأسماء الأعضاء والمهام بقت بتظهر كنص عادي زي أي كلام، مش كأوامر للمتصفح. اللي انت كاتبه زي ما هو، وأي اسم غريب بيتعرض من غير ما يعمل أي حاجة.','مفيش أي تغيير في بياناتك المحفوظة: سلسلتك ودايرتك ومهامك على جهازك زي ما هي بالظبط.']},{v:'7.4.1',items:['زر «ابعت الكود» بقى يبعت رسالة قصيرة: اسم الدايرة والكود وبس، بدل نص طويل محدش يقدر يقراه.','اللي بينضم بالكود بيستلم مهام الدايرة والورد من السيرفر أول ما يدخّل الكود، مش لازم حد يبعتله حاجة تانية.']},{v:'7.4.0',items:['تبويب إنجازي فيه كارت جديد «رفقة»: دايرة صغيرة مع أصحابك، كل واحد يشوف التاني عمل ولا لأ.','اللي بيعمل الدايرة هو اللي بيحدد ورد المجموعة والمهام: أذكار الصباح والمساء والورد، وأي مهمة تانية تضيفها. أي حد بينضم بالكود بيستلمها زي ما هي.','اللي بتعمله جوّه التطبيق بيتعلّم لوحده، والورد تقدر تعلّمه بعلامة صح لو قريته بره التطبيق.','سلسلة الدايرة لوحدها، مش بتأثر على سلسلتك الشخصية. ولو عضو واحد قصّر يوم، سلسلة الدايرة كلها تبدأ من الأول.','بتتزامن لوحدها أول ما يكون فيه نت، وشغالة أوفلاين عادي. اللي بيطلع من الموبايل بس: مين خلّص إيه، من غير أي بيانات تانية.'],v:'7.3.0',items:['«إنجازي» بقى على السلسلة: اليوم يتحسب في سلسلتك بس لو أتممت وردك وأذكار الصباح وأذكار المساء في نفس اليوم. أي يوم ناقص يقطع السلسلة والعدّ يبدأ من جديد من أول يوم كامل.','لو السلسلة اتكسرت هتشوفها مكسورة بوضوح: كانت كام يوم، ووقفت يوم إيه، وإيه اللي كان ناقصك يومها. مفيش تصفير ساكت.','شبكة «آخر ٧ أيام» بتوريك التلاتة (ورد · صباح · مساء) يوم بيوم، وشريط تذكير فوق بيقولك الناقص النهاردة.','تذكير الورد بوقت تختاره انت، مع تذكير الصباح والمساء، وتنبيه «سلسلتك في خطر» قبل ما اليوم يخلص.','التذكيرات شغالة أوفلاين جوّه التطبيق. إشعار والتطبيق مقفول خالص أندرويد مش بيضمنه لموقع ويب، والتطبيق بيحاول من غير أي سيرفر أو خدمة مدفوعة، لكنه مش مضمون.']},{v:'7.2.0',items:['تبويب جديد «ترتيل»: تختار سورة وآيات، والتطبيق يقرأ آية آية ويعلّم على الآية اللي بتتقرأ، ويكرّر كل آية 2 أو 3 أو 5 مرات لحد ما تثبت.','«رتّل بنفسك»: بعد كل آية يسكت نفس مدة الآية عشان ترتّلها بنفسك، و«أخفِ النص» يخفي الآيات لحد ما تحاول تقراها من حفظك.','«اختبر حفظك»: خمس أسئلة من السورة اللي تختارها: كمّل الآية، الآية اللي بعدها، الكلمة الناقصة، رتّب الآيات، في أي سورة. وأخطاؤك محفوظة ترجع تراجعها.','الترتيل شغال على نفس التلاوة اللي عندك، من غير أي ملفات صوت جديدة على جهازك.','لينك لتطبيق «مسبار القرآن» لو عايز تسمّع بصوتك ويتصحح لك الحفظ والتجويد.']},{v:'7.1.1',items:['العدّاد بقى كله بيومه: الرقم الكبير جوه الحلقة بقى عدد تسبيحات النهاردة للذكر الحالي، وبيبدأ من صفر مع بداية كل يوم جديد، زي بطاقة «اليوم» بالظبط.','سطر «لهذا الذكر» بقى يعرض عدد النهاردة بس، من غير إجمالي.','الإجمالي الكلي لسه محفوظ زي ما هو في تبويب «إنجازي».']},{v:'7.1.0',items:['بطاقة «اليوم» بقت يومية بالكامل: الرقم اللي فيها هو عدد تسبيحات النهاردة بس، وبيبدأ من صفر مع بداية كل يوم جديد. الإجمالي الكلي مش موجود على البطاقة خلاص.','لو التطبيق كان مفتوح عند نص الليل، الأرقام بتتحدّث لوحدها أول ما ترجع للتطبيق، من غير ما تحتاج تقفله وتفتحه.','إجماليك الكلي القديم زي ما هو ومش هيتمسح، موجود في تبويب «إنجازي»: إجمالي التسبيحات وكارت كل ذكر.']},{v:'7.0.0',items:['تصميم جديد للتطبيق كله: نفس الهوية والألوان، لكن بشبكة ومسافات وأحجام أوضح، وبطاقات أنضف، وعنوان لكل صفحة.','العدّاد بقى أهدى: زرار كبير أوضح، حلقة تقدّم أنعم، نبضة ورقم بيتحرك مع كل لمسة، واحتفال صغير لما الذكر يخلص.','حركة وانتقالات ناعمة بين الصفحات والألواح، وحسّ في كل زرار، مع احترام إعداد تقليل الحركة في الجهاز.','كل أهداف اللمس ٤٤ بكسل أو أكتر، وتبويب المسبحة بقى له مؤشر واضح.','أذكار الصباح والمساء أعيد ترتيبها: وقت التذكير وزر «تمّت» في صف واحد، وقراءة الأذكار في زرارين واضحين.','صفحات إنجازي والورد والتلاوة أعيد ترتيبها: عناوين، وأرقام أوضح، وصفوف أنضف.','كل الأرقام والسجل والنسخ الاحتياطي زي ما هي بالظبط، ومفيش أي تصفير.']},{v:'6.2.1',items:['إصلاح الانتقال التلقائي في أذكار الصباح والمساء: تفعيل «تتابع» مرة واحدة بعد التحديث لتجاوز الإعداد القديم، وبعدها يُحفظ اختيارك.','زر «تتابع» داخل إعدادات الأذكار لتشغيل الانتقال التلقائي أو إيقافه. يتوقف القارئ عند آخر ذكر.']},{v:'6.2.0',items:['الانتقال التلقائي: أول ما تخلص عدّ الذكر ينتقل لوحده للذكر اللي بعده بدون ما تدوس «التالي»، وفي أذكار الصباح والمساء كذلك. بعد آخر ذكر يرجع العدّاد الرئيسي للأول، ويتوقف قارئ الأذكار عند الأخير. تقدر توقفه من الإعدادات (تتابع).','أذكار الصباح: «لا إله إلا الله وحده لا شريك له» بقت ذكر واحد بدائرتين: عشر مرات أو مائة مرة، تختار منهما. في المساء تبقى عشر مرات.']},{v:'6.1.5',items:['إصلاح: علامة نهاية الآية كانت أخفض من سطر الآية في بعض الهواتف، وهي الآن على خط السطر.']},{v:'6.1.4',items:['تقليب صفحات المصحف بالسحب: اسحب بإصبعك يمينًا للصفحة التالية ويسارًا للسابقة بحركة انزلاق ناعمة، والأزرار وأسهم الكيبورد بنفس الحركة، ومكان وقوفك محفوظ.']},{v:'6.1.3',items:['القارئ رجع للنص المتدفق بدون إطار الصفحة، مع علامة نهاية الآية بالرقم داخل الزخرفة.']},{v:'6.1.1',items:['المصحف بشكل المصحف المطبوع: ١٥ سطرًا في كل صفحة بتقسيم مصحف المدينة (٦٠٤ صفحة)، مع إطار الصفحة وبانر اسم السورة وعلامات نهاية الآية.','تقليب الصفحات بالسحب بإصبعك (من اليمين لليسار) بحركة قلب ورقة، أو بالأزرار. تقدر ترجع للنص المتدفق بزر التبديل أعلى القارئ.','يعمل أوفلاين، ومكان وقوفك وعدّاداتك كما هي. التخطيط: بيانات فواصل الأسطر من Quran.com، والخط وشكل الحروف يختلفان قليلًا عن المصحف المطبوع.']},{v:'6.1',items:['وضع الخرزات: مسبحة بخرزات تسحبها بإصبعك، وكل سحبة كاملة تُحسب عدّة واحدة بنفس عدّاد التطبيق، مع تراجع وصوت اختياري.','التلاوة: تكرار نطاق آيات للحفظ (من آية إلى آية، عدد المرات أو بلا توقف) بتوقيتات حقيقية من mp3quran.net. متاح لـ8 قرّاء، والتوقيت تقريبي.','قارئ جديد: بندر بليلة (القرآن كاملًا) بدل سعود الشريم.','الإعدادات: بطاقة «العرض» (حجم الخط ونوعه ولونه والتشكيل والقراءة الليلية) تنطبق على الأذكار والمصحف، وقسم «عن التطبيق · المصادر» بدل الفقرة الطويلة أسفل الأذكار.','تصميم جديد لقائمة القرّاء والسور: بطاقات، ورقم ونوع السورة وعدد آياتها، ومشغّل ثابت.','الأذكار: شاشة قراءة جديدة بقائمة وبحث، وبطاقة لكل ذكر بالتخريج، وزر «شرح الذكر» (الفضل ونص الحديث وشرح المفردات)، وإعدادات حجم الخط ونوعه ولونه والتشكيل والقراءة الليلية.','إصلاح: حلقة العدّاد الرئيسي كانت تنزاح في بعض الشاشات، وزر الرجوع في الجوال يرجع الآن خطوة بدل الخروج من التطبيق.']},{v:'6.0',items:['المصحف الشريف كامل داخل تبويب الورد، يعمل أوفلاين: قراءة صفحة بصفحة، فهرس السور والأجزاء، علامة «وقفت هنا» وعلامات مرجعية، وتكبير الخط.','زر «أتممت الصفحة» يحتسب الصفحة في وردك اليومي ويفتح التالية.','تبويب إنجازي أعيد ترتيبه حسب النشاط: التسبيح، الأذكار، قراءة القرآن، الاستماع.','تحدي «الملتزم»: عدد أيامك المتتالية مع أوسمة عند 3 و7 و14 و30 يومًا وأكثر.','في الإعدادات: رابط مشاركة خاص بك (صدقة جارية) وعدّاد تقريبي لمن فتح التطبيق عبر رابطك، ويمكن إيقافه.']},{v:'5.9',items:['صندوق «ما الجديد» يظهر لك مرة واحدة بعد كل تحديث ليعرّفك بما تغيّر.']},{v:'5.8',items:['التلاوة: اختيار جودة الصوت (عالية أو موفّرة للنت). الجودة الموفّرة للحصري فقط.','تنزيل أي سورة على جهازك لتسمعها أوفلاين، مع نسبة التقدم وحذف التنزيل متى شئت.','قراءة أذكار الصباح والمساء من حصن المسلم بعدّاد لكل ذكر، وتقدّمك محفوظ كل يوم وتعمل بدون إنترنت.','زرّا GitHub وواتساب لإرسال رأيك أو مشكلتك.']}];
 function vcmp(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function whatsNew(firstRun){const seen=lsGet('tasbih-seen');
@@ -1725,7 +1725,7 @@ $('rpl').onclick=e=>{const b=e.target.closest('button');if(!b)return;rp=+b.datas
 au.onerror=()=>{if(cur&&au.getAttribute('src'))msg(navigator.onLine?'تعذّر تشغيل التلاوة الآن. جرّب مرة أخرى بعد قليل.':'لا يوجد إنترنت الآن. نزّل السورة قبل ذلك لتسمعها أوفلاين.')};
 window.__masb={R:R,N:N,AY:AY,SUP:SUP,key:key,aget:aget,have:have,drawR:drawR,miss:miss,qx:qx,tload:tload,tget:tget,q:q,getRi:function(){return ri},setRi:function(v){ri=v}};
 drawR();drawP();drawL();info();scan();})();
- window.__ready=true;hideBoot();if(typeof rfFromLink==='function')rfFromLink();if(typeof rfCircle==='function'&&rfCircle()){rfSync();setInterval(()=>{if(rfCircle()&&!document.hidden)rfSync()},120000)};document.addEventListener('visibilitychange',()=>{if(!document.hidden&&typeof rfCircle==='function'&&rfCircle())rfSync()})})();
+ window.__ready=true;if(typeof rfMigrate==='function')rfMigrate();hideBoot();if(typeof rfDiscover==='function')rfDiscover();if(typeof rfFromLink==='function')rfFromLink();if(typeof rfCircle==='function'&&rfCircle()){rfSync();setInterval(()=>{if(rfCircle()&&!document.hidden)rfSync()},120000)};document.addEventListener('visibilitychange',()=>{if(!document.hidden&&typeof rfCircle==='function'&&rfCircle())rfSync()})})();
 </script><script>
 /* ============================================================
    مسبحتي 7.0 — طبقة الحركة والتفاعل
@@ -2417,80 +2417,135 @@ function rfCleanDef(o){
 function rfRand(n){let s='';const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';for(let i=0;i<n;i++)s+=A[Math.floor(Math.random()*A.length)];return s}
 function rfCircle(){try{return JSON.parse(mv('rf','')||'null')}catch(e){return null}}
 function rfSave(o){setMeta('rf',JSON.stringify(o))}
+function rfCId(){const c=rfCircle();return c?String(c.id):''}
+function rfCircles(){try{const a=JSON.parse(mv('rfcs','[]'));return Array.isArray(a)?a.filter(x=>x&&x.id):[]}catch(e){return []}}
+function rfSaveCircles(l){setMeta('rfcs',JSON.stringify(l))}
+function rfUpsert(c){const l=rfCircles();const i=l.findIndex(x=>x.id===c.id);if(i<0)l.push(c);else l[i]=c;rfSaveCircles(l)}
+function rfActivate(id){const c=rfCircles().find(x=>x.id===id);if(!c)return false;rfSave(c);return true}
+function rfDrop(id){const l=rfCircles().filter(x=>x.id!==id);rfSaveCircles(l);
+ if(rfCId()===id){if(l.length)rfSave(l[0]);else setMeta('rf','')}}
+function rfMigrate(){
+ if(mv('rfmv',0))return;
+ const cur=rfCircle();const list=[];
+ if(cur&&cur.id){
+  list.push(cur);
+  const m=mv('rfm','');if(m)setMeta('rfm:'+cur.id,m);
+  const sy=mv('rfsync',0);if(sy)setMeta('rfsync:'+cur.id,sy);
+  const rg=mv('rfreg',0);if(rg)setMeta('rfreg:'+cur.id,rg);
+  for(const k of Object.keys(meta)){
+   let nk=null;
+   if(k.indexOf('rfd:')===0&&k.indexOf('rfd:'+cur.id+':')!==0)nk='rfd:'+cur.id+':'+k.slice(4);
+   else if(k.indexOf('rfx:')===0&&k.split(':').length===3)nk='rfx:'+cur.id+':'+k.slice(4);
+   if(nk){const v=mv(k,null);if(v!==null)setMeta(nk,v)}
+  }
+ }
+ rfSaveCircles(list);setMeta('rfmv',1);
+}
 function rfMyId(){let v=mv('rfme','');if(!v){v=rfRand(6);setMeta('rfme',v)}return v}
 function rfMyName(){return mv('rfname','')||''}
-function rfMembers(){try{return JSON.parse(mv('rfm','[]'))||[]}catch(e){return []}}
-function rfSetMembers(l){setMeta('rfm',JSON.stringify(l))}
+function rfMembersOf(cid){try{return JSON.parse(mv('rfm:'+cid,'[]'))||[]}catch(e){return []}}
+function rfMembers(){return rfMembersOf(rfCId())}
+function rfSetMembersOf(cid,l){setMeta('rfm:'+cid,JSON.stringify(l))}
+function rfSetMembers(l){rfSetMembersOf(rfCId(),l)}
 function rfAddMember(id,n){const l=rfMembers();const nm=rfText(n,20)||'عضو';const i=l.findIndex(m=>m.id===id);if(i<0)l.push({id,n:nm});else if(l[i].n!==nm)l[i].n=nm;rfSetMembers(l)}
-function rfRemoteDay(d){try{return JSON.parse(mv('rfd:'+d,'{}'))||{}}catch(e){return {}}}
+function rfRemoteDayOf(cid,d){try{return JSON.parse(mv('rfd:'+cid+':'+d,'{}'))||{}}catch(e){return {}}}
+function rfRemoteDay(d){return rfRemoteDayOf(rfCId(),d)}
 function rfB64(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function rfUnb64(s){try{return decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))))}catch(e){return ''}}
-function rfTickKey(t,d){return 'rfx:'+t.id+':'+d}
+function rfTickKeyOf(cid,t,d){return 'rfx:'+cid+':'+t.id+':'+d}
+function rfTickKey(t,d){return rfTickKeyOf(rfCId(),t,d)}
 function rfTick(t,d){const v=mv(rfTickKey(t,d),null);return v===1?1:(v===0?0:null)}
-function rfTaskDone(t,d){
- const c=rfCircle();if(!c)return false;
- const x=rfTick(t,d);
+function rfTaskDoneFor(c,t,d){
+ if(!c)return false;
+ const x=mv(rfTickKeyOf(c.id,t,d),null);
  if(x===0)return false;
  if(t.auto==='w')return sum('wird','pages',d)>=(c.goal||5)||x===1;
  if(t.auto==='m')return !!mv('done:m:'+d,0)||x===1;
  if(t.auto==='e')return !!mv('done:e:'+d,0)||x===1;
  return x===1;
 }
-function rfDayComplete(d){
- const c=rfCircle();if(!c)return false;
- const mem=rfMembers();if(!mem.length)return false;
- const remote=rfRemoteDay(d),me=rfMyId();
+function rfTaskDone(t,d){return rfTaskDoneFor(rfCircle(),t,d)}
+function rfDayCompleteFor(c,d){
+ if(!c)return false;
+ const mem=rfMembersOf(c.id);if(!mem.length)return false;
+ const remote=rfRemoteDayOf(c.id,d),me=rfMyId();
  for(const m of mem){
-  const ok=(m.id===me)?c.tasks.every(t=>rfTaskDone(t,d)):c.tasks.every(t=>!!(remote[m.id]&&remote[m.id][t.id]));
+  const ok=(m.id===me)?c.tasks.every(t=>rfTaskDoneFor(c,t,d)):c.tasks.every(t=>!!(remote[m.id]&&remote[m.id][t.id]));
   if(!ok)return false;
  }
  return true;
 }
-function rfStreak(){
- const t=dayKey();let n=0;const start=rfDayComplete(t)?0:1;
- for(let i=start;i<400;i++){const dd=new Date();dd.setDate(dd.getDate()-i);if(rfDayComplete(dayKey(dd)))n++;else break}
+function rfDayComplete(d){return rfDayCompleteFor(rfCircle(),d)}
+function rfStreakFor(c){
+ if(!c)return 0;
+ const t=dayKey();let n=0;const start=rfDayCompleteFor(c,t)?0:1;
+ for(let i=start;i<400;i++){const dd=new Date();dd.setDate(dd.getDate()-i);if(rfDayCompleteFor(c,dayKey(dd)))n++;else break}
  return n;
 }
+function rfStreak(){return rfStreakFor(rfCircle())}
 function rfCode(){const c=rfCircle();if(!c)return '';
  return rfB64(JSON.stringify({v:RFV,c:c.id,n:c.name,g:c.goal,t:c.tasks.map(t=>({i:t.id,t:t.t,a:t.auto||''}))}))
 }
 
-function rfMyDays(){
- const c=rfCircle();if(!c)return {};
+function rfMyDays(c){
+ if(!c)return {};
  const out={};
  for(let i=0;i<30;i++){const dd=new Date();dd.setDate(dd.getDate()-i);const d=dayKey(dd);const o={};let any=false;
-  for(const task of c.tasks){if(rfTaskDone(task,d)){o[task.id]=1;any=true}}
+  for(const task of c.tasks){if(rfTaskDoneFor(c,task,d)){o[task.id]=1;any=true}}
   if(any)out[d]=o}
  return out}
-function rfSyncAge(){const t=mv('rfsync',0);if(!t)return '';
+function rfSyncAge(){const t=mv('rfsync:'+rfCId(),0);if(!t)return '';
  const m=Math.floor((Date.now()-t)/60000);return m<1?'دلوقتي':(m<60?('من '+m+' دقيقة'):('من '+Math.floor(m/60)+' ساعة'))}
 let rfBusy=false,rfQueued=false;
 const RFAPI=(typeof window!=='undefined'&&window.__rfApi)||'';
+async function rfSyncOne(c){
+ if(!c)return;
+ if(c.role==='owner'&&!mv('rfreg:'+c.id,0)){
+  await fetch(RFAPI+'/api/circle/create',{method:'POST',headers:{'content-type':'application/json'},
+   body:JSON.stringify({code:c.id,def:{n:c.name,g:c.goal,t:c.tasks.map(t=>({i:t.id,t:t.t,a:t.auto||''}))}})});
+  setMeta('rfreg:'+c.id,1)}
+ const r=await fetch(RFAPI+'/api/circle/'+c.id+'/me',{method:'POST',headers:{'content-type':'application/json'},
+  body:JSON.stringify({mid:rfMyId(),name:rfMyName()||'عضو',days:rfMyDays(c)})});
+ if(!r.ok)return;
+ const d=await r.json();if(!d||!d.ok)return;
+ const reg=[],remote={},me=rfMyId();
+ for(const m of d.members||[]){
+  reg.push({id:String(m.id||'').slice(0,6),n:rfText(m.name,20)||'عضو'});
+  if(m.id===me)continue;
+  for(const day of Object.keys(m.days||{})){remote[day]=remote[day]||{};remote[day][m.id]=m.days[day]}}
+ for(const day of Object.keys(remote))setMeta('rfd:'+c.id+':'+day,JSON.stringify(remote[day]));
+ rfSetMembersOf(c.id,reg);
+ setMeta('rfsync:'+c.id,Date.now());
+}
 async function rfSync(){
  if(rfBusy){rfQueued=true;return}
- const c=rfCircle();if(!c)return;
+ const list=rfCircles();if(!list.length)return;
  rfBusy=true;
- if(navigator.onLine===false){rfRender();if($('rfsheet').classList.contains('open'))rfBox();return}
- try{
-  if(c.role==='owner'&&!mv('rfreg',0)){
-   await fetch(RFAPI+'/api/circle/create',{method:'POST',headers:{'content-type':'application/json'},
-    body:JSON.stringify({code:c.id,def:{n:c.name,g:c.goal,t:c.tasks.map(t=>({i:t.id,t:t.t,a:t.auto||''}))}})});
-   setMeta('rfreg',1)}
-  const r=await fetch(RFAPI+'/api/circle/'+c.id+'/me',{method:'POST',headers:{'content-type':'application/json'},
-   body:JSON.stringify({mid:rfMyId(),name:rfMyName()||'عضو',days:rfMyDays()})});
-  if(!r.ok)throw 0;
-  const d=await r.json();if(!d||!d.ok)throw 0;
-  const reg=[],remote={},me=rfMyId();
-  for(const m of d.members||[]){
-   reg.push({id:String(m.id||'').slice(0,6),n:rfText(m.name,20)||'عضو'});
-   if(m.id===me)continue;
-   for(const day of Object.keys(m.days||{})){remote[day]=remote[day]||{};remote[day][m.id]=m.days[day]}}
-  for(const day of Object.keys(remote))setMeta('rfd:'+day,JSON.stringify(remote[day]));
-  rfSetMembers(reg);
-  setMeta('rfsync',Date.now());
- }catch(e){}
+ if(navigator.onLine!==false){
+  for(const c of list){try{await rfSyncOne(c)}catch(e){}}
+ }
  rfBusy=false;if(rfQueued){rfQueued=false;setTimeout(rfSync,400)}
  rfRender();if($('rfsheet').classList.contains('open'))rfBox();
+}
+/* الدواير اللي انت عضو فيها على السيرفر ومش متسجلة على الجهاز: بتنزل لوحدها عشان
+   تبقى كلها في القايمة، من غير ما تلمس أي دايرة محفوظة عندك. */
+async function rfDiscover(){
+ if(navigator.onLine===false)return;
+ try{
+  const r=await fetch(RFAPI+'/api/mine?mid='+encodeURIComponent(rfMyId()),{cache:'no-store'});
+  if(!r.ok)return;const d=await r.json();
+  if(!d||!d.ok||!Array.isArray(d.list))return;
+  let changed=false;
+  for(const o of d.list){
+   const id=String(o&&o.c||'').toUpperCase();
+   if(!/^[A-Z2-9]{6}$/.test(id))continue;
+   if(rfCircles().some(x=>x.id===id))continue;
+   const def=rfCleanDef(o);if(!def)continue;
+   rfUpsert({v:RFV,id,name:def.n,goal:def.g,tasks:def.tasks,role:'member',created:dayKey()});changed=true;
+  }
+  if(changed&&!rfCircle()&&rfCircles().length)rfSave(rfCircles()[0]);
+  if(changed){rfRender();if($('rfsheet').classList.contains('open'))rfBox()}
+ }catch(e){}
 }
 function rfShare(txt){
  if(navigator.share){navigator.share({title:'مسبحتي · رفقة',text:txt}).catch(()=>{})}
@@ -2516,9 +2571,9 @@ function rfJoinFrom(o,me){
  const def=rfCleanDef(o);
  if(!def||!/^[A-Z2-9]{6}$/.test(String(o.c||'')))return null;
  const c={v:RFV,id:String(o.c),name:def.n,goal:def.g,tasks:def.tasks,role:'member',created:dayKey()};
- rfSave(c);if(me)setMeta('rfname',me);
+ rfUpsert(c);rfSave(c);if(me)setMeta('rfname',me);
  rfAddMember(rfMyId(),me||'أنا');
- rfBox();render();rfSync();
+ rfView='circle';rfBox();render();rfSync();
  return {id:c.id,n:def.n};
 }
 function rfLinkSheet(o,err){
@@ -2531,7 +2586,7 @@ function rfLinkSheet(o,err){
  else if(err==='offline')h='<div class="card"><b>محتاج نت</b><p class="mut">عشان تشوف الدايرة وتنضم، افتح اللينك وانت متصل بالإنترنت.</p></div>';
  else if(o)h='<div class="card"><b>انضم لدايرة '+rfEsc(o.n)+'</b>'
    +'<p class="mut">ورد المجموعة '+rfEsc(o.g)+' صفحة في اليوم، و'+rfEsc(o.t.length)+' مهام. أول ما تنضم هتلاقيها في رفقة زي ما هي.</p>'
-   +(cur&&cur.id!==o.c?('<p class="mut">انت دلوقتي في دايرة «'+rfEsc(cur.name)+'»، والانضمام هنا هيستبدلها.</p>'):'')
+   +((cur&&cur.id!==o.c)?('<p class="mut">هتتضاف لدوايرك مع «'+rfEsc(cur.name)+'»، مش هتستبدلها.</p>'):'')
    +'<label class="mut lbl" for="rfljn">اسمك في الدايرة</label><input id="rfljn" maxlength="16" value="'+rfEsc(mv('rfname',''))+'" placeholder="اسمك">'
    +'<div class="btns" style="margin-top:10px"><button class="btn gold" id="rfljoin" type="button">انضم</button></div></div>';
  else h='<div class="card"><b>رفقة</b><p class="mut">لحظة…</p></div>';
@@ -2582,60 +2637,101 @@ function rfRender(){
   +'<div class="kv"><div><b>'+st+'</b>سلسلة الدايرة</div><div><b>'+mine+'/'+c.tasks.length+'</b>مهامي النهاردة</div><div><b>'+mem.length+'</b>أعضاء</div></div>'
   +'<div style="margin-top:6px">'+mh+'</div>'
   +'<div class="mut" style="margin-top:6px">سلسلة الدايرة لوحدها، مش بتأثر على سلسلتك الشخصية. اليوم بيتحسب لما كل الأعضاء يخلصوا مهامهم.</div>'
-  +'<div class="btns" style="margin-top:10px"><button class="btn gold" id="rfopen2" type="button">افتح رفقة</button></div></div>';
+  +'<div class="btns" style="margin-top:10px"><button class="btn gold" id="rfopen2" type="button">افتح رفقة</button>'+(rfCircles().length>1?('<button class="btn" id="rfall" type="button">كل الدواير ('+rfCircles().length+')</button>'):'')+'</div></div>';
  const b2=$('rfopen2');if(b2)b2.onclick=rfOpen;
+ const ba=$('rfall');if(ba)ba.onclick=()=>{rfView='list';$('rfsheet').classList.add('open');rfBox()};
 }
-function rfOpen(){$('rfsheet').classList.add('open');rfBox()}
+let rfView='';
+function rfOpen(){
+ $('rfsheet').classList.add('open');
+ const n=rfCircles().length;
+ if(n===0)rfView='list';
+ else if(n===1){const c0=rfCircles()[0];if(rfCId()!==c0.id)rfActivate(c0.id);rfView='circle'}
+ else rfView='list';
+ rfBox();
+}
+function rfBackBtn(){
+ const n=rfCircles().length;
+ return n>1?'<div class="btns" style="margin-bottom:6px"><button class="btn" id="rftolist" type="button">‹ كل الدواير ('+n+')</button></div>':'';
+}
+function rfListView(box){
+ const list=rfCircles(),t=dayKey(),act=rfCId();
+ let cards='';
+ for(const c of list){
+  const done=rfDayCompleteFor(c,t),st=rfStreakFor(c),mem=rfMembersOf(c.id);
+  const mine=c.tasks.filter(x=>rfTaskDoneFor(c,x,t)).length;
+  cards+='<div class="card act" data-rfc="'+rfEsc(c.id)+'" style="cursor:pointer">'
+   +'<div class="ah"><b>'+rfEsc(c.name)+(c.id===act?' · الحالية':'')+'</b><span class="as">'+(done?'النهاردة كامل':'النهاردة ناقص')+'</span></div>'
+   +'<div class="kv"><div><b>'+st+'</b>سلسلة</div><div><b>'+mine+'/'+c.tasks.length+'</b>مهامي</div><div><b>'+mem.length+'</b>أعضاء</div></div>'
+   +'<div class="mut" style="margin-top:6px">كود '+rfEsc(c.id)+' · دوس تفتح الدايرة</div></div>';
+ }
+ box.innerHTML='<div class="mut" style="text-align:center">رفقة · دوايرك ('+list.length+')</div>'
+  +(list.length?cards:'<div class="card"><b>لسه مفيش دواير</b><p class="mut">اعمل دايرة مع أصحابك، أو انضم لدايرة حد بعتلك كودها أو لينكها. تقدر تبقى في أكتر من دايرة في نفس الوقت، وكل دايرة ليها سلسلتها لوحدها.</p></div>')
+  +'<div class="btns" style="margin-top:8px"><button class="btn gold" id="rfnew" type="button">دايرة جديدة</button><button class="btn" id="rfjoinb" type="button">انضم بدايرة</button></div>'
+  +'<div class="btns"><button class="btn" id="rfclose" type="button">إغلاق</button></div>';
+ $('rfclose').onclick=()=>$('rfsheet').classList.remove('open');
+ $('rfnew').onclick=()=>{rfView='create';rfBox()};
+ $('rfjoinb').onclick=()=>{rfView='join';rfBox()};
+ box.querySelectorAll('[data-rfc]').forEach(el=>{el.onclick=()=>{rfActivate(el.getAttribute('data-rfc'));rfView='circle';rfBox();render();rfSync()}});
+}
+function rfCreateView(box){
+ box.innerHTML=rfBackBtn()+'<div class="card"><b>دايرة جديدة</b><p class="mut">انت اللي بتحدد الورد والمهام، وأي حد بينضم بيستلمها زي ما هي.</p>'
+  +'<label class="mut lbl" for="rfcn">اسم الدايرة</label><input id="rfcn" maxlength="24" placeholder="مثلاً: دايرة المسجد">'
+  +'<label class="mut lbl" for="rfcg">ورد المجموعة (صفحات في اليوم)</label><input id="rfcg" type="number" min="1" max="604" value="5" inputmode="numeric">'
+  +'<label class="mut lbl" for="rfcm">اسمك في الدايرة</label><input id="rfcm" maxlength="16" placeholder="اسمك">'
+  +'<div style="margin-top:8px"><label class="row" style="gap:8px"><input type="checkbox" id="rftm" checked><span>أذكار الصباح</span></label>'
+  +'<label class="row" style="gap:8px"><input type="checkbox" id="rfte" checked><span>أذكار المساء</span></label></div>'
+  +'<div class="btns" style="margin-top:10px"><button class="btn gold" id="rfcreate" type="button">اعمل الدايرة</button></div></div>'
+  +'<div class="btns"><button class="btn" id="rfclose" type="button">إغلاق</button></div>';
+ $('rfclose').onclick=()=>$('rfsheet').classList.remove('open');
+ if($('rftolist'))$('rftolist').onclick=()=>{rfView='list';rfBox()};
+ $('rfcreate').onclick=()=>{
+  const n=($('rfcn').value||'').trim(),g=Math.max(1,Math.min(604,parseInt($('rfcg').value||'5',10)||5)),me=($('rfcm').value||'').trim();
+  if(!n){toast('اكتب اسم الدايرة');return}
+  const tasks=[{id:'w',t:'الورد ('+g+' صفحة)',auto:'w'}];
+  if($('rftm').checked)tasks.push({id:'m',t:'أذكار الصباح',auto:'m'});
+  if($('rfte').checked)tasks.push({id:'e',t:'أذكار المساء',auto:'e'});
+  const c={v:RFV,id:rfRand(6),name:n,goal:g,tasks,role:'owner',created:dayKey()};
+  rfUpsert(c);rfSave(c);if(me)setMeta('rfname',me);
+  rfAddMember(rfMyId(),me||'أنا');
+  rfView='circle';rfBox();render();toast('الدايرة جاهزة');
+  rfSync();
+ };
+}
+function rfJoinView(box){
+ box.innerHTML=rfBackBtn()+'<div class="card"><b>انضم بدايرة</b><p class="mut">خد كود الدايرة من اللي عاملها، أو افتح اللينك اللي بعتهولك.</p>'
+  +'<label class="mut lbl" for="rfin">كود الدايرة (٦ حروف)</label><input id="rfin" maxlength="6" placeholder="مثلاً 7LP4YM" style="text-transform:uppercase">'
+  +'<label class="mut lbl" for="rfjm">اسمك في الدايرة</label><input id="rfjm" maxlength="16" placeholder="اسمك">'
+  +'<div class="btns" style="margin-top:10px"><button class="btn gold" id="rfjoin" type="button">انضم</button></div></div>'
+  +'<div class="btns"><button class="btn" id="rfclose" type="button">إغلاق</button></div>';
+ $('rfclose').onclick=()=>$('rfsheet').classList.remove('open');
+ if($('rftolist'))$('rftolist').onclick=()=>{rfView='list';rfBox()};
+ $('rfjoin').onclick=async()=>{
+  const raw=($('rfin').value||'').trim().toUpperCase(),me=($('rfjm').value||'').trim();
+  let o=null;
+  if(/^[A-Z2-9]{6}$/.test(raw)){
+   o=await rfFetchCircle(raw);
+   if(!o){toast(navigator.onLine===false?'محتاج نت عشان تنضم':'مش لاقي الدايرة، اتأكد من الكود');return}
+  }else{
+   try{o=JSON.parse(rfUnb64(raw))}catch(e){}
+   if(!o||!o.c||!o.t){toast('الكود مش مظبوط');return}
+  }
+  const j=rfJoinFrom(o,me);
+  if(!j){toast('الكود مش مظبوط');return}
+  toast('انضميت لـ '+j.n);
+ };
+}
 function rfBox(){
  const box=$('rfbox');if(!box)return;
+ if(rfView==='list')return rfListView(box);
+ if(rfView==='create')return rfCreateView(box);
+ if(rfView==='join')return rfJoinView(box);
  const c=rfCircle();
- if(!c){
-  box.innerHTML='<div class="mut" style="text-align:center">رفقة</div>'
-   +'<div class="card"><b>اعمل دايرة</b><p class="mut">انت اللي بتحدد الورد والمهام، وأي حد بينضم بيستلمها زي ما هي.</p>'
-   +'<label class="mut lbl" for="rfcn">اسم الدايرة</label><input id="rfcn" maxlength="24" placeholder="مثلاً: دايرة المسجد">'
-   +'<label class="mut lbl" for="rfcg">ورد المجموعة (صفحات في اليوم)</label><input id="rfcg" type="number" min="1" max="604" value="5" inputmode="numeric">'
-   +'<label class="mut lbl" for="rfcm">اسمك في الدايرة</label><input id="rfcm" maxlength="16" placeholder="اسمك">'
-   +'<div style="margin-top:8px"><label class="row" style="gap:8px"><input type="checkbox" id="rftm" checked><span>أذكار الصباح</span></label>'
-   +'<label class="row" style="gap:8px"><input type="checkbox" id="rfte" checked><span>أذكار المساء</span></label></div>'
-   +'<div class="btns" style="margin-top:10px"><button class="btn gold" id="rfcreate" type="button">اعمل الدايرة</button></div></div>'
-   +'<div class="card"><b>انضم بكود</b><p class="mut">خد كود الدايرة من اللي عاملها.</p>'
-   +'<label class="mut lbl" for="rfin">كود الدايرة (٦ حروف)</label><input id="rfin" maxlength="6" placeholder="مثلاً 7LP4YM" style="text-transform:uppercase">'
-   +'<label class="mut lbl" for="rfjm">اسمك في الدايرة</label><input id="rfjm" maxlength="16" placeholder="اسمك">'
-   +'<div class="btns" style="margin-top:10px"><button class="btn gold" id="rfjoin" type="button">انضم</button></div></div>'
-   +'<div class="btns"><button class="btn" id="rfclose" type="button">إغلاق</button></div>';
-  $('rfclose').onclick=()=>$('rfsheet').classList.remove('open');
-  $('rfcreate').onclick=()=>{
-   const n=($('rfcn').value||'').trim(),g=Math.max(1,Math.min(604,parseInt($('rfcg').value||'5',10)||5)),me=($('rfcm').value||'').trim();
-   if(!n){toast('اكتب اسم الدايرة');return}
-   const tasks=[{id:'w',t:'الورد ('+g+' صفحة)',auto:'w'}];
-   if($('rftm').checked)tasks.push({id:'m',t:'أذكار الصباح',auto:'m'});
-   if($('rfte').checked)tasks.push({id:'e',t:'أذكار المساء',auto:'e'});
-   const c={v:RFV,id:rfRand(6),name:n,goal:g,tasks,role:'owner',created:dayKey()};
-   rfSave(c);if(me)setMeta('rfname',me);
-   rfAddMember(rfMyId(),me||'أنا');
-   rfBox();render();toast('الدايرة جاهزة');
-   rfSync();
-  };
-  $('rfjoin').onclick=async()=>{
-   const raw=($('rfin').value||'').trim().toUpperCase(),me=($('rfjm').value||'').trim();
-   let o=null;
-   if(/^[A-Z2-9]{6}$/.test(raw)){
-    o=await rfFetchCircle(raw);
-    if(!o){toast(navigator.onLine===false?'محتاج نت عشان تنضم':'مش لاقي الدايرة، اتأكد من الكود');return}
-   }else{
-    try{o=JSON.parse(rfUnb64(raw))}catch(e){}
-    if(!o||!o.c||!o.t){toast('الكود مش مظبوط');return}
-   }
-   const j=rfJoinFrom(o,me);
-   if(!j){toast('الكود مش مظبوط');return}
-   toast('انضميت لـ '+j.n);
-  };
-  return;
- }
+ if(!c){rfView='list';return rfListView(box)}
  const t=dayKey();
  let th='';
  for(const task of c.tasks){
-  const done=rfTaskDone(task,t),x=rfTick(task,t);
+  const done=rfTaskDone(task,t);
   th+='<div class="row" style="justify-content:space-between;padding:6px 0"><span>'+rfEsc(task.t)+(task.auto?' <span class="mut">(تلقائي)</span>':'')+'</span>'
    +'<button class="btn '+(done?'gold':'')+'" data-rft="'+task.id+'" type="button">'+(done?'تمّت ✓':'علّم')+'</button></div>';
  }
@@ -2647,7 +2743,7 @@ function rfBox(){
   const known=(m.id===rfMyId())||!!remote[m.id];
   mh+='<div class="row" style="justify-content:space-between;padding:4px 0"><span>'+(m.id===rfMyId()?'أنا ('+rfEsc(rfMyName())+')':rfEsc(m.n||'عضو'))+'</span><span class="'+(ok?'ok':'mut')+'">'+(ok?'خلص ✓':(known?'لسه':'مستني'))+'</span></div>';
  }
- box.innerHTML='<div class="mut" style="text-align:center">'+rfEsc(c.name)+' · كود '+rfEsc(c.id)+' · '+(navigator.onLine===false?'أوفلاين':(mv('rfsync',0)?('متزامن '+rfSyncAge()):'لسه ما اتزامنش'))+'</div>'
+ box.innerHTML=rfBackBtn()+'<div class="mut" style="text-align:center">'+rfEsc(c.name)+' · كود '+rfEsc(c.id)+' · '+(navigator.onLine===false?'أوفلاين':(mv('rfsync:'+c.id,0)?('متزامن '+rfSyncAge()):'لسه ما اتزامنش'))+'</div>'
   +'<div class="card"><div class="ah"><b>سلسلة الدايرة</b><span class="as">'+(rfDayComplete(t)?'النهاردة كامل':'النهاردة ناقص')+'</span></div>'
   +'<div class="hn">'+rfStreak()+'</div><div class="mut">يوم متتالٍ والدايرة كلها أتمّت. أي عضو يقصّر يوم، السلسلة تبدأ من الأول.</div>'
   +'<div style="margin-top:8px">'+mh+'</div></div>'
@@ -2658,12 +2754,13 @@ function rfBox(){
   +'<div class="btns"><button class="btn gold" id="rfsendlink" type="button">ابعت اللينك</button><button class="btn" id="rfsend" type="button">ابعت الكود</button></div>'
   +'<p class="mut">كود الدايرة: <bdi>'+rfEsc(c.id)+'</bdi></p></div>'
   +'<div class="btns"><button class="btn" id="rfleave" type="button">خروج من الدايرة</button><button class="btn" id="rfclose2" type="button">إغلاق</button></div>';
+ if($('rftolist'))$('rftolist').onclick=()=>{rfView='list';rfBox()};
  $('rfclose2').onclick=()=>$('rfsheet').classList.remove('open');
  $('rfsendlink').onclick=()=>rfShareLink(c);
  $('rfsend').onclick=()=>rfShare('انضم لدايرة '+c.name+' في مسبحتي\nالكود: '+c.id);
  $('rflink').onclick=()=>{const el=$('rflink');try{el.select();if(navigator.clipboard)navigator.clipboard.writeText(rfLink(c.id)).then(()=>toast('اتنسخ اللينك')).catch(()=>{})}catch(e){}};
  $('rfleave').onclick=()=>{if(!confirm('تخرج من الدايرة؟ سلسلة الدايرة هتتمسح من عندك.'))return;
-  setMeta('rf','');setMeta('rfm','[]');rfBox();render();toast('خرجت من الدايرة')};
+  rfDrop(c.id);rfView='list';rfBox();render();toast('خرجت من الدايرة')};
  box.querySelectorAll('[data-rft]').forEach(b=>{b.onclick=()=>{
   const task=c.tasks.find(x=>x.id===b.getAttribute('data-rft'));if(!task)return;
   const cur=rfTaskDone(task,t);

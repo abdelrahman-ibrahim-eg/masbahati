@@ -14,6 +14,12 @@ async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncod
 async function api(request,env,url){
  if(!env.DB)return J({ok:false},503);
  try{await init(env.DB);
+ if(url.pathname==='/api/mine'&&request.method==='GET'){
+  const mid=String(url.searchParams.get('mid')||'').toUpperCase();
+  if(!MID.test(mid))return J({ok:false},400);
+  const rs=await env.DB.prepare('SELECT c.code AS code, c.def AS def FROM circles c JOIN cirmem m ON m.code=c.code WHERE m.mid=? GROUP BY c.code').bind(mid).all();
+  const list=(rs.results||[]).map(r=>{let d={};try{d=JSON.parse(r.def||'{}')}catch(e){}return {c:r.code,n:d.n,g:d.g,t:d.t}});
+  return J({ok:true,list})}
   if(url.pathname==='/api/count'&&request.method==='GET'){const c=url.searchParams.get('code')||'';if(!REF.test(c))return J({ok:false},400);
    const r=await env.DB.prepare('SELECT COUNT(*) AS n FROM joins WHERE ref=?').bind(c).first();return J({ok:true,n:r?r.n:0})}
   if(url.pathname==='/api/join'&&request.method==='POST'){let b;try{b=await request.json()}catch(e){return J({ok:false},400)}
