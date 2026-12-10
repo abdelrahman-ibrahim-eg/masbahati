@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "app.masbahati",
+    "sha256_cert_fingerprints": [
+      "BE:74:78:49:0B:FA:D1:FA:75:80:73:22:49:4E:1A:CC:6D:DC:B6:44:E8:F4:25:99:80:1C:A3:5B:EF:C6:EC:25"
+    ]
+  }
+}]
