@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-theme="light"><head><meta name="swb" content="tasbih-v762"><meta charset="utf-8">
+<html lang="ar" dir="rtl" data-theme="light"><head><meta name="swb" content="tasbih-v763"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5efe2"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-192.png"><script>try{var t=localStorage.getItem("tasbih-theme");if(t==="dark"){document.documentElement.dataset.theme="dark";document.querySelector("meta[name=theme-color]").content="#0b1a21"}}catch(e){}</script>
 <title>مسبحتي</title>
@@ -2507,15 +2507,24 @@ function rfSyncAge(){const t=mv('rfsync:'+rfCId(),0);if(!t)return '';
  const m=Math.floor((Date.now()-t)/60000);return m<1?'دلوقتي':(m<60?('من '+m+' دقيقة'):('من '+Math.floor(m/60)+' ساعة'))}
 let rfBusy=false,rfQueued=false;
 const RFAPI=(typeof window!=='undefined'&&window.__rfApi)||'';
+async function rfMakeRemote(c){
+ try{const r=await fetch(RFAPI+'/api/circle/create',{method:'POST',headers:{'content-type':'application/json'},
+  body:JSON.stringify({code:c.id,def:{n:c.name,g:c.goal,t:c.tasks.map(t=>({i:t.id,t:t.t,a:t.auto||''}))}})});
+  if(r.ok)setMeta('rfreg:'+c.id,1);return r.ok}catch(e){return false}}
 async function rfSyncOne(c){
  if(!c)return;
- if(c.role==='owner'&&!mv('rfreg:'+c.id,0)){
-  await fetch(RFAPI+'/api/circle/create',{method:'POST',headers:{'content-type':'application/json'},
-   body:JSON.stringify({code:c.id,def:{n:c.name,g:c.goal,t:c.tasks.map(t=>({i:t.id,t:t.t,a:t.auto||''}))}})});
-  setMeta('rfreg:'+c.id,1)}
- const r=await fetch(RFAPI+'/api/circle/'+c.id+'/me',{method:'POST',headers:{'content-type':'application/json'},
+ if(c.role==='owner'&&!mv('rfreg:'+c.id,0))await rfMakeRemote(c);
+ const push=()=>fetch(RFAPI+'/api/circle/'+c.id+'/me',{method:'POST',headers:{'content-type':'application/json'},
   body:JSON.stringify({mid:rfMyId(),name:rfMyName()||'عضو',days:rfMyDays(c)})});
+ let r=await push();
+ if(r.status===404){
+  /* الدايرة مش موجودة على السيرفر. لو انت صاحبها بنعيد إنشاءها من النسخة اللي على جهازك،
+     وبنحاول تاني. لو لسه 404 بنعلّم عليها عشان تظهر رسالة واضحة بدل السكوت. */
+  if(c.role==='owner'){await rfMakeRemote(c);r=await push()}
+  if(r.status===404){setMeta('rfdead:'+c.id,1);render();return}
+ }
  if(!r.ok)return;
+ if(mv('rfdead:'+c.id,0)){setMeta('rfdead:'+c.id,0);render()}
  const d=await r.json();if(!d||!d.ok)return;
  const reg=[],remote={},me=rfMyId();
  for(const m of d.members||[]){
@@ -2756,7 +2765,13 @@ function rfBox(){
   const known=(m.id===rfMyId())||!!remote[m.id];
   mh+='<div class="row" style="justify-content:space-between;padding:4px 0"><span>'+(m.id===rfMyId()?'أنا ('+rfEsc(rfMyName())+')':rfEsc(m.n||'عضو'))+'</span><span class="'+(ok?'ok':'mut')+'">'+(ok?'خلص ✓':(known?'لسه':'مستني'))+'</span></div>';
  }
- box.innerHTML=rfBackBtn()+'<div class="mut" style="text-align:center">'+rfEsc(c.name)+' · كود '+rfEsc(c.id)+' · '+(navigator.onLine===false?'أوفلاين':(mv('rfsync:'+c.id,0)?('متزامن '+rfSyncAge()):'لسه ما اتزامنش'))+'</div>'
+ const dead=mv('rfdead:'+c.id,0);
+ box.innerHTML=rfBackBtn()
+  +(dead?('<div class="card warncard"><b>الدايرة مش موجودة على السيرفر</b><p class="mut">'
+    +(c.role==='owner'?'بيانات الدايرة على جهازك زي ما هي، وتقدر ترفعها تاني للسيرفر. الأعضاء هيرجعوا ينضموا بالكود أو اللينك.'
+      :'صاحب الدايرة لازم يعملها تاني أو يبعتلك كود جديد. مهامك وأيامك على جهازك زي ما هي.')
+    +'</p>'+(c.role==='owner'?'<div class="btns" style="margin-top:8px"><button class="btn gold" id="rfrevive" type="button">رجّع الدايرة للسيرفر</button></div>':'')+'</div>'):'')
+  +'<div class="mut" style="text-align:center">'+rfEsc(c.name)+' · كود '+rfEsc(c.id)+' · '+(navigator.onLine===false?'أوفلاين':(mv('rfsync:'+c.id,0)?('متزامن '+rfSyncAge()):'لسه ما اتزامنش'))+'</div>'
   +'<div class="card"><div class="ah"><b>سلسلة الدايرة</b><span class="as">'+(rfDayComplete(t)?'النهاردة كامل':'النهاردة ناقص')+'</span></div>'
   +'<div class="hn">'+rfStreak()+'</div><div class="mut">يوم متتالٍ والدايرة كلها أتمّت. أي عضو يقصّر يوم، السلسلة تبدأ من الأول.</div>'
   +'<div style="margin-top:8px">'+mh+'</div></div>'
@@ -2768,6 +2783,8 @@ function rfBox(){
   +'<p class="mut">كود الدايرة: <bdi>'+rfEsc(c.id)+'</bdi></p></div>'
   +'<div class="btns"><button class="btn" id="rfleave" type="button">خروج من الدايرة</button><button class="btn" id="rfclose2" type="button">إغلاق</button></div>';
  if($('rftolist'))$('rftolist').onclick=()=>{rfView='list';rfBox()};
+ if($('rfrevive'))$('rfrevive').onclick=async()=>{const b=$('rfrevive');b.textContent='بنرفع…';
+  const ok=await rfMakeRemote(c);setMeta('rfdead:'+c.id,0);rfBox();rfSync();toast(ok?'الدايرة رجعت للسيرفر':'مش عارفين نرفعها دلوقتي، جرّب وانت متصل')};
  $('rfclose2').onclick=()=>$('rfsheet').classList.remove('open');
  $('rfsendlink').onclick=()=>rfShareLink(c);
  $('rfsend').onclick=()=>rfShare('انضم لدايرة '+c.name+' في مسبحتي\nالكود: '+c.id);
