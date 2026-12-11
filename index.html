@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-theme="light"><head><meta name="swb" content="tasbih-v763"><meta charset="utf-8">
+<html lang="ar" dir="rtl" data-theme="light"><head><meta name="swb" content="tasbih-v772"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5efe2"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-192.png"><script>try{var t=localStorage.getItem("tasbih-theme");if(t==="dark"){document.documentElement.dataset.theme="dark";document.querySelector("meta[name=theme-color]").content="#0b1a21"}}catch(e){}</script>
-<title>مسبحتي</title>
+<title>مسبحتي</title><meta property="og:type" content="website"><meta property="og:site_name" content="مسبحتي"><meta property="og:locale" content="ar_EG"><meta property="og:title" content="مسبحتي — مسبحتك معاك، والأجر في زيادة"><meta property="og:description" content="تسبيح وأذكار وقرآن، شغّال أوفلاين، ووردك محفوظ."><meta property="og:url" content="https://masbahati-offline.pages.dev/"><meta property="og:image" content="https://masbahati-offline.pages.dev/assets/og-image-2.png"><meta property="og:image:secure_url" content="https://masbahati-offline.pages.dev/assets/og-image-2.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="مسبحتي — مسبحتك معاك، والأجر في زيادة"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="مسبحتي — مسبحتك معاك، والأجر في زيادة"><meta name="twitter:description" content="تسبيح وأذكار وقرآن، شغّال أوفلاين، ووردك محفوظ."><meta name="twitter:image" content="https://masbahati-offline.pages.dev/assets/og-image-2.png"><meta name="twitter:image:alt" content="مسبحتي — مسبحتك معاك، والأجر في زيادة">
 <style>
 :root{--bg:#0b1a21;--bg2:#10252d;--card:#142c35;--card2:#1a3640;--line:#25454f;--ink:#f3eee1;--mut:#92aba8;--gold:#e3bd62;--teal:#47c2aa;--glow:#47c2aa40;--shadow:0 10px 30px #0006;--ringtrack:#1f3d46;--tapa:#2a5361}
 [data-theme=light]{--bg:#f5efe2;--bg2:#ece4d2;--card:#fffaf0;--card2:#f3ead7;--line:#dccfae;--ink:#1c2f2b;--mut:#5f7771;--gold:#a87b1f;--teal:#1d7a66;--glow:#1d7a6630;--shadow:0 10px 24px #6b552420;--ringtrack:#e4d9bf;--tapa:#fffdf6}
@@ -252,9 +252,10 @@ input[type=search],#dtext,#dn{background:var(--bg);color:var(--ink);border:1px s
   --hair:color-mix(in srgb,var(--line) 72%,transparent);
   --elev1:0 1px 2px #0000000a,0 10px 24px -18px #00000066;
   --elev2:0 2px 6px #00000010,0 18px 40px -22px #00000080;
-  --glass:color-mix(in srgb,var(--bg) 84%,transparent);
+  --glass:color-mix(in srgb,#0b1a21 84%,transparent);
 }
 [data-theme=light]{
+  --glass:color-mix(in srgb,#f5efe2 84%,transparent);
   --elev1:0 1px 2px #6b55240a,0 10px 24px -18px #6b552433;
   --elev2:0 2px 8px #6b55240f,0 18px 40px -22px #6b552440;
 }
@@ -873,9 +874,34 @@ nav button.on svg{background:transparent;transform:translateY(-1px)}
 .rem .rb{display:flex;gap:6px;flex:none}
 .rem .rb .btn{min-height:34px;padding:0 12px;font-size:12px;border-radius:var(--rf);border-color:color-mix(in srgb,var(--gold) 26%,var(--hair))}
 .rem .rrisk{font-size:11.5px;line-height:1.75;color:var(--mut);border-top:1px dashed color-mix(in srgb,var(--gold) 30%,var(--hair));padding-top:9px}
+/* ---------- v7.7.0: فانوس رمضان + تنبيهات المناسبات ---------- */
+#fn{position:fixed;top:env(safe-area-inset-top);left:50%;transform:translateX(-50%);z-index:13;pointer-events:none;display:none;--fnglass:#17313b;--fnink:#f2d992}
+[data-theme=light] #fn{--fnglass:#fff9ea;--fnink:#8a5f12}
+#fn.on{display:block}
+#fnb{pointer-events:auto;display:block;background:none;border:0;padding:0;margin:0;line-height:0;cursor:pointer;transform-origin:50% 0;animation:fsway 8s ease-in-out infinite;filter:drop-shadow(0 3px 7px #0002)}
+#fnb:active{transform:scale(.96)}
+.fnwrap{position:relative;display:block;width:50px;height:88px}
+.fnsvg{display:block;width:50px;height:88px;overflow:visible}
+.fnn{position:absolute;left:0;right:0;top:31px;text-align:center;font-size:19px;line-height:1.2;font-weight:800;color:var(--fnink);font-variant-numeric:tabular-nums;letter-spacing:-.3px;pointer-events:none}
+.fnn.s3{font-size:13px;top:34px}
+#fn.ram .fnn{font-size:13px}
+@keyframes fsway{0%,100%{transform:rotate(-2.6deg)}50%{transform:rotate(2.6deg)}}
+@media (prefers-reduced-motion:reduce){#fnb{animation:none}}
+body.focus #fn,#bm.open~#fn{display:none}
+.fncard{text-align:center}
+.fncard h3{margin:0 0 2px}
+.fnbig{font-size:24px;font-weight:800;color:var(--gold);line-height:1.5;margin:8px 0 2px}
+.fnsm{font-size:13px;color:var(--mut);line-height:1.95}
+.fnhr{height:1px;background:var(--line);margin:14px 0}
+.occ .rr{flex-wrap:wrap}
+.occ .rr .tt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.occ .rr .tt b{font-size:13.5px;white-space:normal}
+.occ .rr .tt span{font-size:11.5px;color:var(--mut)}
 </style>
 </head><body><div id="boot" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="d" style="animation-delay:0.00s,0.25s" cx="50.0" cy="21.5" r="5.1" fill="var(--gold)"/><circle class="d" style="animation-delay:0.04s,0.29s" cx="68.3" cy="28.2" r="5.1" fill="var(--gold)"/><circle class="d" style="animation-delay:0.08s,0.33s" cx="78.1" cy="45.1" r="5.1" fill="var(--gold)"/><circle class="d" style="animation-delay:0.12s,0.37s" cx="74.7" cy="64.2" r="5.1" fill="var(--gold)"/><circle class="d" style="animation-delay:0.16s,0.41s" cx="59.7" cy="76.8" r="5.1" fill="var(--gold)"/><circle class="d" style="animation-delay:0.20s,0.45s" cx="40.3" cy="76.8" r="5.1" fill="var(--gold)"/><circle class="d" style="animation-delay:0.24s,0.49s" cx="25.3" cy="64.3" r="5.1" fill="var(--gold)"/><circle class="d" style="animation-delay:0.28s,0.53s" cx="21.9" cy="45.1" r="5.1" fill="var(--gold)"/><circle class="d" style="animation-delay:0.32s,0.57s" cx="31.7" cy="28.2" r="5.1" fill="var(--gold)"/><circle class="r" cx="50" cy="50" r="11.7" fill="none" stroke="var(--teal)" stroke-width="2"/></svg><b>مسبحتي</b></div>
+<div id="fn"><button id="fnb" type="button" aria-label="فانوس رمضان"><span class="fnwrap"><svg class="fnsvg" viewBox="0 0 52 92" aria-hidden="true"><defs><linearGradient id="fng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--gold)" stop-opacity=".2"/><stop offset=".5" stop-color="var(--gold)" stop-opacity=".05"/><stop offset="1" stop-color="var(--gold)" stop-opacity=".18"/></linearGradient></defs><line x1="26" y1="0" x2="26" y2="12" stroke="var(--gold)" stroke-width="1.6" opacity=".8"/><circle cx="26" cy="15.5" r="3.2" fill="none" stroke="var(--gold)" stroke-width="1.9"/><path d="M17.5 23h17l-3.2-5.6H20.7z" fill="var(--gold)"/><path d="M19 23 Q7 46 19 68 L33 68 Q45 46 33 23 Z" fill="var(--fnglass)" stroke="var(--gold)" stroke-width="2" stroke-linejoin="round"/><path d="M19 23 Q7 46 19 68 L33 68 Q45 46 33 23 Z" fill="url(#fng)"/><path d="M16 68l2.4 6.6h15.2L36 68z" fill="var(--gold)"/><circle cx="26" cy="80" r="2.8" fill="var(--gold)"/><circle cx="26" cy="86" r="1.4" fill="var(--gold)" opacity=".7"/></svg><b class="fnn" id="fnn">٠</b></span></button></div>
 <header><div class="brand"><h1>مسبحتي</h1><span id="date"></span></div><div class="hr"><button id="menu" type="button" aria-label="الإعدادات" aria-expanded="false">☰</button><span id="net">متصل</span><button id="theme" type="button" aria-label="تغيير المظهر">☾</button></div></header>
+<div id="fns" class="sheet"><div class="sheetbox" id="fnsb"></div></div>
 <div class="sheet" id="sheet"><div class="sheetbox"><div class="mut" style="text-align:center">اختر الذكر</div><input type="search" id="q" placeholder="ابحث في الأذكار" autocomplete="off" style="margin-top:10px"><div class="chips" id="chips"></div></div></div>
 <div class="sheet" id="dform"><div class="sheetbox"><b id="dftitle">ذكر جديد</b><label class="mut lbl" for="dtext">نص الذكر</label><textarea id="dtext" maxlength="120" placeholder="اكتب الذكر"></textarea><label class="mut lbl" for="dn">العدد المستهدف (0 بدون هدف)</label><input type="number" id="dn" min="0" max="100000" inputmode="numeric"><div class="btns"><button class="btn gold" id="dsave" type="button">حفظ</button><button class="btn" id="dcancel" type="button">إلغاء</button><button class="btn danger" id="ddel" type="button" style="display:none">حذف</button></div><div class="mut" id="dmsg"></div></div></div>
 <div id="dscrim"></div><aside id="drawer" aria-label="الإعدادات" aria-hidden="true"><div class="dhead"><b>الإعدادات</b><button id="dclose" type="button" aria-label="إغلاق">✕</button></div><div class="dbody"><div class="dsec" style="margin-top:4px">العرض</div><div class="card" id="dsp"></div>
@@ -885,6 +911,23 @@ nav button.on svg{background:transparent;transform:translateY(-1px)}
  <input type="file" id="fimp" accept=".json,.txt,application/json,text/plain" style="display:none">
  <textarea id="box" placeholder="النسخة الاحتياطية تظهر هنا، أو الصق نسخة للاستيراد"></textarea>
  <p class="mut">الاستيراد آمن لو كررته: كل عملية لها رقم مميز ولا تُحسب مرتين. النسخة تُحفظ على جهازك فقط، احتفظ بها في مكان آمن.</p></div>
+ <div class="card" id="sycard"><b>المزامنة والاسترجاع</b>
+ <p class="mut">بياناتك تتزامن لوحدها بين الموبايل والمتصفح وأي جهاز تاني: التسبيح، الأذكار، الورد، وعلامات المصحف. الكود هو اللي بيربط الأجهزة ببعضها، ومفيش حساب ولا إيميل ولا رقم.</p>
+ <div id="syoff">
+  <div class="mut" style="margin:12px 0 0;padding:12px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--gold) 34%,var(--hair));background:color-mix(in srgb,var(--gold) 8%,var(--card))"><b style="color:var(--gold)">ضاعت بياناتك أو جبت جهاز جديد؟</b><br>الصق كود المزامنة اللي عملته قبل كده، وهيترجع كل حاجة زي ما كانت: العدّادات والأذكار والورد وعلامات المصحف.</div>
+  <label class="mut lbl" for="syin" style="margin-top:12px;display:block">كود المزامنة</label>
+  <input id="syin" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" style="width:100%;text-align:center;letter-spacing:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;padding:10px 6px">
+  <div class="btns"><button class="btn gold" id="sylink" type="button">استرجاع بياناتي بالكود</button></div>
+  <div class="mut" style="margin:16px 0 8px;border-top:1px solid var(--hair);padding-top:14px">مبتديش من الأول؟ اعمل كود مزامنة جديد، وحطه في الأجهزة التانية عشان يبقوا كلهم واحد.</div>
+  <button class="btn" id="synew" type="button" style="width:100%">إنشاء كود مزامنة جديد</button></div>
+ <div id="syon" style="display:none">
+  <div class="mut" style="margin-top:8px">كود المزامنة</div>
+  <input id="sycode" type="text" readonly dir="ltr" style="width:100%;text-align:center;letter-spacing:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;padding:10px 6px">
+  <div class="btns"><button class="btn gold" id="sycopy" type="button">نسخ الكود</button><button class="btn" id="synow" type="button">مزامنة الآن</button></div>
+  <div class="mut" id="systs" style="margin-top:8px"></div>
+  <div class="mut" id="sysrv" style="margin-top:4px"></div>
+  <button class="btn" id="syoffb" type="button" style="margin-top:10px;width:100%">إيقاف المزامنة على هذا الجهاز</button></div>
+ <p class="mut" style="font-size:11.5px;line-height:1.75">السيرفر بيحتفظ بكل عملية لوحدها، فمهما مسحت أو غيّرت جهاز، الكود بيرجّع كل حاجة من الأول. الكود ده هو المفتاح: أي حد معاه الكود يقدر يوصل لبيانات مزامنتك، فمتبعتوش لحد. السيرفر بيحفظ بصمة الكود مش الكود نفسه، فاحتفظ بيه. المزامنة شغالة أوفلاين عادي: كل حاجة بتتحفظ على جهازك الأول، وبعدين تترفع لوحدها أول ما يكون فيه نت.</p></div>
  <div class="card"><div class="mut">حالة الحفظ</div><div id="store" class="mut"></div><div class="mut" id="pend"></div></div>
  <div class="dsec">أذكاري</div><div class="card"><b>أذكاري</b><p class="mut">الأذكار التي أضفتها بنفسك. يمكنك تعديل النص والعدد أو الحذف. الحذف لا يمسح عدّاتك السابقة.</p><div id="mlist"></div><div class="btns"><button class="btn gold" id="madd" type="button">+ ذكر جديد</button></div></div>
 <div class="dsec">نشر التطبيق</div><div class="card" id="shcard"><b>انشر مسبحتي · صدقة جارية</b><p class="mut">«الدالّ على الخير كفاعله». كل من استفاد من التطبيق بسبب مشاركتك لك مثل أجره بإذن الله.</p>
@@ -893,7 +936,7 @@ nav button.on svg{background:transparent;transform:translateY(-1px)}
  <button class="btn" id="shtog" type="button" style="margin-top:10px">إيقاف العدّاد</button>
  <p class="mut" style="font-size:11.5px;line-height:1.7">الخصوصية: العدّاد يرسل رمزًا عشوائيًا مجهولًا فقط عندما يفتح شخص جديد التطبيق من رابطك. لا اسم ولا رقم ولا موقع. يُستخدم تجزئة يومية لعنوان الشبكة لمنع التلاعب ولا يُحفظ العنوان نفسه. الرقم تقريبي ويعدّ الأجهزة لا الأشخاص. باقي التطبيق يعمل أوفلاين كما هو. لو أوقفت العدّاد يصبح رابطك رابطًا عاديًا بلا رمز.</p></div>
 <div class="dsec">عن التطبيق</div><div class="card"><b>تثبيت التطبيق</b><p class="mut">ثبّت مسبحتي على الشاشة الرئيسية لتفتحها كأي تطبيق وتعمل بدون إنترنت.</p><button class="btn gold" id="igopen" type="button" style="width:100%">طريقة التثبيت بالصور</button></div>
-<div class="card"><b>عن التطبيق · المصادر</b><details style="margin-top:8px"><summary class="mut" style="cursor:pointer">عرض المصادر والتراخيص</summary><div class="mut" style="font-size:12.5px;line-height:1.9;margin-top:6px"><p style="margin:4px 0">خط الواجهة: IBM Plex Sans Arabic، رخصة SIL Open Font License 1.1، مستضاف داخل التطبيق ليعمل أوفلاين.</p><p style="margin:4px 0">نص القرآن: مشروع تنزيل (tanzil.net)، النص العثماني، الإصدار 1.1، رخصة CC BY 3.0، بدون تعديل. الخط: Amiri Quran (رخصة OFL).</p><p style="margin:4px 0">التلاوة وتوقيت الآيات: mp3quran.net.</p><p style="margin:4px 0">أذكار الصباح والمساء: حصن المسلم للشيخ سعيد بن علي بن وهف القحطاني، عبر مجموعة OpenDua (الإصدار 0.0.4، رخصة CC BY 4.0، إعداد Ihsan Labs التابعة لـ Human Development Fund، opendua.org).</p><p style="margin:4px 0">التخريج والفضل ونص الحديث وشرح المفردات: مشروع Morning-And-Evening-Adhkar-DB (رخصة MIT، حقوق Seen Arabic)، المبني على حصن المسلم للقحطاني وشرحه وكتابين للشيخ وليد المقدّم.</p><p style="margin:4px 0">يحتاج النص إلى مراجعة بشرية، فراجعه مع نسخة مطبوعة موثوقة قبل الاعتماد عليه.</p></div></details></div>
+<div class="card"><b>عن التطبيق · المصادر</b><details style="margin-top:8px"><summary class="mut" style="cursor:pointer">عرض المصادر والتراخيص</summary><div class="mut" style="font-size:12.5px;line-height:1.9;margin-top:6px"><p style="margin:4px 0">خط الواجهة: IBM Plex Sans Arabic، رخصة SIL Open Font License 1.1، مستضاف داخل التطبيق ليعمل أوفلاين.</p><p style="margin:4px 0">نص القرآن: مشروع تنزيل (tanzil.net)، النص العثماني، الإصدار 1.1، رخصة CC BY 3.0، بدون تعديل. الخط: Amiri Quran (رخصة OFL).</p><p style="margin:4px 0">التلاوة وتوقيت الآيات: mp3quran.net.</p><p style="margin:4px 0">أذكار الصباح والمساء: حصن المسلم للشيخ سعيد بن علي بن وهف القحطاني، عبر مجموعة OpenDua (الإصدار 0.0.4، رخصة CC BY 4.0، إعداد Ihsan Labs التابعة لـ Human Development Fund، opendua.org).</p><p style="margin:4px 0">التخريج والفضل ونص الحديث وشرح المفردات: مشروع Morning-And-Evening-Adhkar-DB (رخصة MIT، حقوق Seen Arabic)، المبني على حصن المسلم للقحطاني وشرحه وكتابين للشيخ وليد المقدّم.</p><p style="margin:4px 0">التقويم الهجري: تقويم أم القرى محسوب على جهازك، وبداية الشهر قد تختلف بيوم عن إعلان دار الإفتاء حسب رؤية الهلال.</p></div></details></div>
 <div class="dsec">تواصل معنا</div><div class="card"><b>رأيك يهمني</b><p class="mut">عندك اقتراح أو مشكلة أو فكرة لتحسين مسبحتي؟ راسلني مباشرة على واتساب، أو اكتب رأيك في صفحة GitHub (يلزم حساب مجاني).</p><div class="btns"><a class="btn gold" id="fb" href="https://github.com/abdelrahman-ibrahim-eg/masbahati/issues/new?title=%D8%B1%D8%A3%D9%8A%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%B3%D8%A8%D8%AD%D8%AA%D9%8A" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">اكتب رأيك على GitHub</a><a class="btn gold" id="fbw" href="https://wa.me/201092904828" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">راسلني على واتساب</a></div></div></div></aside>
 <main>
 <div class="wn" id="wn" role="dialog" aria-modal="true" aria-labelledby="wnt"><div class="wnbox"><h2 id="wnt">ما الجديد</h2><div class="wv" id="wnv"></div><div id="wnl"></div><button class="btn gold" id="wnok" type="button">تمام، فهمت</button></div></div>
@@ -903,7 +946,7 @@ nav button.on svg{background:transparent;transform:translateY(-1px)}
 <div class="bmd"><button class="arrow" id="bmprev" type="button" aria-label="السابق">›</button><div id="bmph"></div><button class="arrow" id="bmnext" type="button" aria-label="التالي">‹</button></div>
 <div id="bmbox">0</div><div id="bmmeta"></div><div id="bmbar"><i id="bmbi"></i></div><div id="bmhint">اسحب إصبعك على الخيط من فوق لتحت. أو المس الشاشة لعدّ واحدة.</div>
 <div id="bmst"><svg id="bmsvg" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bgU" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fd6bd"/><stop offset="1" stop-color="#1d7a66"/></linearGradient><linearGradient id="bgL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset="1" stop-color="#d9a92f"/></linearGradient></defs><path id="bmstr" fill="none" stroke="var(--mut)" stroke-width="2" stroke-linecap="round" opacity=".7"/><g id="bmend"><ellipse rx="13" ry="8" fill="var(--card2)" stroke="var(--gold)" stroke-width="1.5"/></g><g id="bmbeads"></g></svg></div></div>
-<div id="banners"></div><div id="updbox"></div>
+<div id="occs"></div><div id="banners"></div><div id="updbox"></div>
 <section id="s-tasbih" class="on">
  <div class="dcard"><button class="arrow" id="prev" type="button" aria-label="السابق">›</button><div class="dmid"><div class="phrase" id="phrase"></div><button class="link" id="pick" type="button">كل الأذكار ▾</button></div><button class="arrow" id="next" type="button" aria-label="التالي">‹</button></div>
  <div class="ringwrap"><svg class="ring" viewBox="0 0 100 100"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#47c2aa"/><stop offset="1" stop-color="#e3bd62"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="none" stroke="var(--ringtrack)" stroke-width="3.2"/><circle id="arc" cx="50" cy="50" r="46" fill="none" stroke="url(#gr)" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289" style="transition:stroke-dashoffset .25s"/></svg><button id="tap" type="button">0</button></div>
@@ -967,6 +1010,10 @@ nav button.on svg{background:transparent;transform:translateY(-1px)}
  <div class="card sched"><div class="schedh"><b>التذكيرات</b><button class="btn" id="remtog" type="button">مفعّلة</button></div>
  <p class="mut">التذكيرات شغالة أوفلاين: شريط تذكير فوق أول ما تفتح التطبيق، وتنبيه في وقته لو التطبيق مفتوح أو في الخلفية. إشعار والتطبيق مقفول خالص: أندرويد مش بيضمنه لموقع ويب، والتطبيق بيحاول من غير سيرفر ولا خدمة مدفوعة، لكنه مش مضمون. نسخة الـ APK هي اللي فيها تذكير نظام حقيقي والتطبيق مقفول.</p>
  <div class="schedrow" style="margin-top:10px"><button class="btn gold" id="notif" type="button">اسمح بالإشعارات</button></div></div>
+ <div class="card sched"><div class="schedh"><b>الجمعة والصيام</b><span class="mut">تنبيهات المناسبات</span></div>
+ <div class="schedrow" style="margin-top:8px;flex-wrap:wrap;gap:6px"><button class="btn" id="occFri" type="button">الجمعة</button><button class="btn" id="occFast" type="button">الاثنين والخميس</button><button class="btn" id="occWd" type="button">الأيام البيض</button><button class="btn" id="fnTog" type="button">الفانوس</button></div>
+ <div class="schedrow" style="margin-top:10px"><input type="time" id="occT"><span class="mut" style="font-size:12px">وقت تنبيه الليلة اللي قبل الصيام</span></div>
+ <p class="mut">تنبيه بيوم الجمعة، وبالليلة اللي قبل صيام الاثنين والخميس، وبالأيام البيض (١٣ و١٤ و١٥ من الشهر الهجري). يظهر في شريط فوق وكتنبيه إشعار لو الإشعارات مسموحة، ويشتغل أوفلاين. التواريخ الهجرية تتحسب على جهازك، ولو التذكيرات مقفولة مفيش أي تنبيه.</p></div>
 </section>
 <section id="s-quran">
  <div class="phead"><h2>التلاوة</h2><p>استمع، كرّر للحفظ، ونزّل السور للاستماع بدون إنترنت.</p></div>
@@ -1055,10 +1102,10 @@ const DHIKR=[
  {id:'tahlil',t:'لا إله إلا الله',n:100},{id:'istighfar',t:'أستغفر الله',n:100},{id:'salat',t:'اللهم صلِّ وسلم على نبينا محمد',short:'الصلاة على النبي',n:100},{id:'free',t:'تسبيح حر',n:0}];
 const $=id=>document.getElementById(id);
 const dayKey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const VER='7.6.0';
+const VER='7.8.0';
 const SEQ=['sub','hamd','akbar'];
 let db,device,seq=0,events=new Map(),meta={},cur='sub',pending=0,vibOn=true,autoOn=true,wl=null;
-const RELEASES=[{v:'7.6.0',items:['بقى ينفع تكون في أكتر من دايرة في نفس الوقت: كل دايرة ليها وردها ومهامها وأعضاؤها وسلسلتها لوحدها، وسلسلتك الشخصية زي ما هي.','تبويب رفقة بقى فيه قايمة دوايرك، ومنها تعمل دايرة جديدة أو تنضم لدايرة بكود أو لينك. وكل دايرة لسه بتتشارك بلينك وبكود زي ما هي.','مفيش أي تغيير في دوايرك القديمة: الدايرة اللي كانت عندك موجودة بمهامها وأعضائها زي ما هي بالظبط.']},{v:'7.5.0',items:['رفقة بقت تتشارك بلينك كمان، مش بالكود بس: تفتح اللينك على أي موبايل فيه مسبحتي، تلاقي اسم الدايرة وزرار «انضم» واحد. مش بتنضم لوحدك، لازم تدوس بنفسك.','لو التطبيق مش متسطّب، نفس اللينك بيفتح الدايرة في المتصفح. والكود زي ما هو شغال، ومفيش أي تغيير في دوايرك المحفوظة.']},{v:'7.4.2',items:['أسماء الدواير وأسماء الأعضاء والمهام بقت بتظهر كنص عادي زي أي كلام، مش كأوامر للمتصفح. اللي انت كاتبه زي ما هو، وأي اسم غريب بيتعرض من غير ما يعمل أي حاجة.','مفيش أي تغيير في بياناتك المحفوظة: سلسلتك ودايرتك ومهامك على جهازك زي ما هي بالظبط.']},{v:'7.4.1',items:['زر «ابعت الكود» بقى يبعت رسالة قصيرة: اسم الدايرة والكود وبس، بدل نص طويل محدش يقدر يقراه.','اللي بينضم بالكود بيستلم مهام الدايرة والورد من السيرفر أول ما يدخّل الكود، مش لازم حد يبعتله حاجة تانية.']},{v:'7.4.0',items:['تبويب إنجازي فيه كارت جديد «رفقة»: دايرة صغيرة مع أصحابك، كل واحد يشوف التاني عمل ولا لأ.','اللي بيعمل الدايرة هو اللي بيحدد ورد المجموعة والمهام: أذكار الصباح والمساء والورد، وأي مهمة تانية تضيفها. أي حد بينضم بالكود بيستلمها زي ما هي.','اللي بتعمله جوّه التطبيق بيتعلّم لوحده، والورد تقدر تعلّمه بعلامة صح لو قريته بره التطبيق.','سلسلة الدايرة لوحدها، مش بتأثر على سلسلتك الشخصية. ولو عضو واحد قصّر يوم، سلسلة الدايرة كلها تبدأ من الأول.','بتتزامن لوحدها أول ما يكون فيه نت، وشغالة أوفلاين عادي. اللي بيطلع من الموبايل بس: مين خلّص إيه، من غير أي بيانات تانية.'],v:'7.3.0',items:['«إنجازي» بقى على السلسلة: اليوم يتحسب في سلسلتك بس لو أتممت وردك وأذكار الصباح وأذكار المساء في نفس اليوم. أي يوم ناقص يقطع السلسلة والعدّ يبدأ من جديد من أول يوم كامل.','لو السلسلة اتكسرت هتشوفها مكسورة بوضوح: كانت كام يوم، ووقفت يوم إيه، وإيه اللي كان ناقصك يومها. مفيش تصفير ساكت.','شبكة «آخر ٧ أيام» بتوريك التلاتة (ورد · صباح · مساء) يوم بيوم، وشريط تذكير فوق بيقولك الناقص النهاردة.','تذكير الورد بوقت تختاره انت، مع تذكير الصباح والمساء، وتنبيه «سلسلتك في خطر» قبل ما اليوم يخلص.','التذكيرات شغالة أوفلاين جوّه التطبيق. إشعار والتطبيق مقفول خالص أندرويد مش بيضمنه لموقع ويب، والتطبيق بيحاول من غير أي سيرفر أو خدمة مدفوعة، لكنه مش مضمون.']},{v:'7.2.0',items:['تبويب جديد «ترتيل»: تختار سورة وآيات، والتطبيق يقرأ آية آية ويعلّم على الآية اللي بتتقرأ، ويكرّر كل آية 2 أو 3 أو 5 مرات لحد ما تثبت.','«رتّل بنفسك»: بعد كل آية يسكت نفس مدة الآية عشان ترتّلها بنفسك، و«أخفِ النص» يخفي الآيات لحد ما تحاول تقراها من حفظك.','«اختبر حفظك»: خمس أسئلة من السورة اللي تختارها: كمّل الآية، الآية اللي بعدها، الكلمة الناقصة، رتّب الآيات، في أي سورة. وأخطاؤك محفوظة ترجع تراجعها.','الترتيل شغال على نفس التلاوة اللي عندك، من غير أي ملفات صوت جديدة على جهازك.','لينك لتطبيق «مسبار القرآن» لو عايز تسمّع بصوتك ويتصحح لك الحفظ والتجويد.']},{v:'7.1.1',items:['العدّاد بقى كله بيومه: الرقم الكبير جوه الحلقة بقى عدد تسبيحات النهاردة للذكر الحالي، وبيبدأ من صفر مع بداية كل يوم جديد، زي بطاقة «اليوم» بالظبط.','سطر «لهذا الذكر» بقى يعرض عدد النهاردة بس، من غير إجمالي.','الإجمالي الكلي لسه محفوظ زي ما هو في تبويب «إنجازي».']},{v:'7.1.0',items:['بطاقة «اليوم» بقت يومية بالكامل: الرقم اللي فيها هو عدد تسبيحات النهاردة بس، وبيبدأ من صفر مع بداية كل يوم جديد. الإجمالي الكلي مش موجود على البطاقة خلاص.','لو التطبيق كان مفتوح عند نص الليل، الأرقام بتتحدّث لوحدها أول ما ترجع للتطبيق، من غير ما تحتاج تقفله وتفتحه.','إجماليك الكلي القديم زي ما هو ومش هيتمسح، موجود في تبويب «إنجازي»: إجمالي التسبيحات وكارت كل ذكر.']},{v:'7.0.0',items:['تصميم جديد للتطبيق كله: نفس الهوية والألوان، لكن بشبكة ومسافات وأحجام أوضح، وبطاقات أنضف، وعنوان لكل صفحة.','العدّاد بقى أهدى: زرار كبير أوضح، حلقة تقدّم أنعم، نبضة ورقم بيتحرك مع كل لمسة، واحتفال صغير لما الذكر يخلص.','حركة وانتقالات ناعمة بين الصفحات والألواح، وحسّ في كل زرار، مع احترام إعداد تقليل الحركة في الجهاز.','كل أهداف اللمس ٤٤ بكسل أو أكتر، وتبويب المسبحة بقى له مؤشر واضح.','أذكار الصباح والمساء أعيد ترتيبها: وقت التذكير وزر «تمّت» في صف واحد، وقراءة الأذكار في زرارين واضحين.','صفحات إنجازي والورد والتلاوة أعيد ترتيبها: عناوين، وأرقام أوضح، وصفوف أنضف.','كل الأرقام والسجل والنسخ الاحتياطي زي ما هي بالظبط، ومفيش أي تصفير.']},{v:'6.2.1',items:['إصلاح الانتقال التلقائي في أذكار الصباح والمساء: تفعيل «تتابع» مرة واحدة بعد التحديث لتجاوز الإعداد القديم، وبعدها يُحفظ اختيارك.','زر «تتابع» داخل إعدادات الأذكار لتشغيل الانتقال التلقائي أو إيقافه. يتوقف القارئ عند آخر ذكر.']},{v:'6.2.0',items:['الانتقال التلقائي: أول ما تخلص عدّ الذكر ينتقل لوحده للذكر اللي بعده بدون ما تدوس «التالي»، وفي أذكار الصباح والمساء كذلك. بعد آخر ذكر يرجع العدّاد الرئيسي للأول، ويتوقف قارئ الأذكار عند الأخير. تقدر توقفه من الإعدادات (تتابع).','أذكار الصباح: «لا إله إلا الله وحده لا شريك له» بقت ذكر واحد بدائرتين: عشر مرات أو مائة مرة، تختار منهما. في المساء تبقى عشر مرات.']},{v:'6.1.5',items:['إصلاح: علامة نهاية الآية كانت أخفض من سطر الآية في بعض الهواتف، وهي الآن على خط السطر.']},{v:'6.1.4',items:['تقليب صفحات المصحف بالسحب: اسحب بإصبعك يمينًا للصفحة التالية ويسارًا للسابقة بحركة انزلاق ناعمة، والأزرار وأسهم الكيبورد بنفس الحركة، ومكان وقوفك محفوظ.']},{v:'6.1.3',items:['القارئ رجع للنص المتدفق بدون إطار الصفحة، مع علامة نهاية الآية بالرقم داخل الزخرفة.']},{v:'6.1.1',items:['المصحف بشكل المصحف المطبوع: ١٥ سطرًا في كل صفحة بتقسيم مصحف المدينة (٦٠٤ صفحة)، مع إطار الصفحة وبانر اسم السورة وعلامات نهاية الآية.','تقليب الصفحات بالسحب بإصبعك (من اليمين لليسار) بحركة قلب ورقة، أو بالأزرار. تقدر ترجع للنص المتدفق بزر التبديل أعلى القارئ.','يعمل أوفلاين، ومكان وقوفك وعدّاداتك كما هي. التخطيط: بيانات فواصل الأسطر من Quran.com، والخط وشكل الحروف يختلفان قليلًا عن المصحف المطبوع.']},{v:'6.1',items:['وضع الخرزات: مسبحة بخرزات تسحبها بإصبعك، وكل سحبة كاملة تُحسب عدّة واحدة بنفس عدّاد التطبيق، مع تراجع وصوت اختياري.','التلاوة: تكرار نطاق آيات للحفظ (من آية إلى آية، عدد المرات أو بلا توقف) بتوقيتات حقيقية من mp3quran.net. متاح لـ8 قرّاء، والتوقيت تقريبي.','قارئ جديد: بندر بليلة (القرآن كاملًا) بدل سعود الشريم.','الإعدادات: بطاقة «العرض» (حجم الخط ونوعه ولونه والتشكيل والقراءة الليلية) تنطبق على الأذكار والمصحف، وقسم «عن التطبيق · المصادر» بدل الفقرة الطويلة أسفل الأذكار.','تصميم جديد لقائمة القرّاء والسور: بطاقات، ورقم ونوع السورة وعدد آياتها، ومشغّل ثابت.','الأذكار: شاشة قراءة جديدة بقائمة وبحث، وبطاقة لكل ذكر بالتخريج، وزر «شرح الذكر» (الفضل ونص الحديث وشرح المفردات)، وإعدادات حجم الخط ونوعه ولونه والتشكيل والقراءة الليلية.','إصلاح: حلقة العدّاد الرئيسي كانت تنزاح في بعض الشاشات، وزر الرجوع في الجوال يرجع الآن خطوة بدل الخروج من التطبيق.']},{v:'6.0',items:['المصحف الشريف كامل داخل تبويب الورد، يعمل أوفلاين: قراءة صفحة بصفحة، فهرس السور والأجزاء، علامة «وقفت هنا» وعلامات مرجعية، وتكبير الخط.','زر «أتممت الصفحة» يحتسب الصفحة في وردك اليومي ويفتح التالية.','تبويب إنجازي أعيد ترتيبه حسب النشاط: التسبيح، الأذكار، قراءة القرآن، الاستماع.','تحدي «الملتزم»: عدد أيامك المتتالية مع أوسمة عند 3 و7 و14 و30 يومًا وأكثر.','في الإعدادات: رابط مشاركة خاص بك (صدقة جارية) وعدّاد تقريبي لمن فتح التطبيق عبر رابطك، ويمكن إيقافه.']},{v:'5.9',items:['صندوق «ما الجديد» يظهر لك مرة واحدة بعد كل تحديث ليعرّفك بما تغيّر.']},{v:'5.8',items:['التلاوة: اختيار جودة الصوت (عالية أو موفّرة للنت). الجودة الموفّرة للحصري فقط.','تنزيل أي سورة على جهازك لتسمعها أوفلاين، مع نسبة التقدم وحذف التنزيل متى شئت.','قراءة أذكار الصباح والمساء من حصن المسلم بعدّاد لكل ذكر، وتقدّمك محفوظ كل يوم وتعمل بدون إنترنت.','زرّا GitHub وواتساب لإرسال رأيك أو مشكلتك.']}];
+const RELEASES=[{v:'7.8.0',items:['المزامنة: بياناتك بقت تتنقل لوحدها بين الموبايل والمتصفح وأي جهاز تاني. من الإعدادات → بياناتي → «المزامنة» تعمل كود مرة واحدة، وتدخّله في الجهاز التاني، وبعدها التسبيح والأذكار والورد وعلامات المصحف كلهم واحد على كل الأجهزة.','مفيش حساب ولا إيميل ولا رقم: الكود الطويل العشوائي هو الهوية الوحيدة، ومحدش يقدر يخمّنه.','المزامنة شغالة أوفلاين: كل حاجة بتتحفظ على جهازك الأول، ولو النت قطع تكمل عادي وتترفع لوحدها أول ما يرجع.','مفيش أي حاجة بتتمسح: الدمج بيضيف بس، وكل عملية لها رقم مميز فمستحيل تتكرر أو تتحسب مرتين.'],},{v:'7.7.1',items:['فانوس رمضان فوق الشاشة بينزّل عدد الأيام الباقية، وتنبيهات المناسبات (رمضان والعيدين ويوم عرفة) بتظهر في وقتها.']},{v:'7.7.0',items:['فانوس صغير نازل من فوق وقدّامه عدد الأيام الباقية على رمضان، ظاهر على أي صفحة، ودوس عليه تشوف التاريخ التفصيلي.','تنبيهات المناسبات: يوم الجمعة، والليلة اللي قبل صيام الاثنين والخميس، والأيام البيض (١٣ و١٤ و١٥ من كل شهر هجري).','التنبيهات بتحترم إعداد التذكيرات: لو مقفولة مفيش أي إشعار، وتقدر تقفل كل نوع لوحده وتحدد وقت تنبيه الليلة اللي قبل الصيام.','كل حاجة أوفلاين، والتواريخ الهجرية بتتحسب على جهازك من غير سيرفر.']},{v:'7.6.0',items:['بقى ينفع تكون في أكتر من دايرة في نفس الوقت: كل دايرة ليها وردها ومهامها وأعضاؤها وسلسلتها لوحدها، وسلسلتك الشخصية زي ما هي.','تبويب رفقة بقى فيه قايمة دوايرك، ومنها تعمل دايرة جديدة أو تنضم لدايرة بكود أو لينك. وكل دايرة لسه بتتشارك بلينك وبكود زي ما هي.','مفيش أي تغيير في دوايرك القديمة: الدايرة اللي كانت عندك موجودة بمهامها وأعضائها زي ما هي بالظبط.']},{v:'7.5.0',items:['رفقة بقت تتشارك بلينك كمان، مش بالكود بس: تفتح اللينك على أي موبايل فيه مسبحتي، تلاقي اسم الدايرة وزرار «انضم» واحد. مش بتنضم لوحدك، لازم تدوس بنفسك.','لو التطبيق مش متسطّب، نفس اللينك بيفتح الدايرة في المتصفح. والكود زي ما هو شغال، ومفيش أي تغيير في دوايرك المحفوظة.']},{v:'7.4.2',items:['أسماء الدواير وأسماء الأعضاء والمهام بقت بتظهر كنص عادي زي أي كلام، مش كأوامر للمتصفح. اللي انت كاتبه زي ما هو، وأي اسم غريب بيتعرض من غير ما يعمل أي حاجة.','مفيش أي تغيير في بياناتك المحفوظة: سلسلتك ودايرتك ومهامك على جهازك زي ما هي بالظبط.']},{v:'7.4.1',items:['زر «ابعت الكود» بقى يبعت رسالة قصيرة: اسم الدايرة والكود وبس، بدل نص طويل محدش يقدر يقراه.','اللي بينضم بالكود بيستلم مهام الدايرة والورد من السيرفر أول ما يدخّل الكود، مش لازم حد يبعتله حاجة تانية.']},{v:'7.4.0',items:['تبويب إنجازي فيه كارت جديد «رفقة»: دايرة صغيرة مع أصحابك، كل واحد يشوف التاني عمل ولا لأ.','اللي بيعمل الدايرة هو اللي بيحدد ورد المجموعة والمهام: أذكار الصباح والمساء والورد، وأي مهمة تانية تضيفها. أي حد بينضم بالكود بيستلمها زي ما هي.','اللي بتعمله جوّه التطبيق بيتعلّم لوحده، والورد تقدر تعلّمه بعلامة صح لو قريته بره التطبيق.','سلسلة الدايرة لوحدها، مش بتأثر على سلسلتك الشخصية. ولو عضو واحد قصّر يوم، سلسلة الدايرة كلها تبدأ من الأول.','بتتزامن لوحدها أول ما يكون فيه نت، وشغالة أوفلاين عادي. اللي بيطلع من الموبايل بس: مين خلّص إيه، من غير أي بيانات تانية.'],v:'7.3.0',items:['«إنجازي» بقى على السلسلة: اليوم يتحسب في سلسلتك بس لو أتممت وردك وأذكار الصباح وأذكار المساء في نفس اليوم. أي يوم ناقص يقطع السلسلة والعدّ يبدأ من جديد من أول يوم كامل.','لو السلسلة اتكسرت هتشوفها مكسورة بوضوح: كانت كام يوم، ووقفت يوم إيه، وإيه اللي كان ناقصك يومها. مفيش تصفير ساكت.','شبكة «آخر ٧ أيام» بتوريك التلاتة (ورد · صباح · مساء) يوم بيوم، وشريط تذكير فوق بيقولك الناقص النهاردة.','تذكير الورد بوقت تختاره انت، مع تذكير الصباح والمساء، وتنبيه «سلسلتك في خطر» قبل ما اليوم يخلص.','التذكيرات شغالة أوفلاين جوّه التطبيق. إشعار والتطبيق مقفول خالص أندرويد مش بيضمنه لموقع ويب، والتطبيق بيحاول من غير أي سيرفر أو خدمة مدفوعة، لكنه مش مضمون.']},{v:'7.2.0',items:['تبويب جديد «ترتيل»: تختار سورة وآيات، والتطبيق يقرأ آية آية ويعلّم على الآية اللي بتتقرأ، ويكرّر كل آية 2 أو 3 أو 5 مرات لحد ما تثبت.','«رتّل بنفسك»: بعد كل آية يسكت نفس مدة الآية عشان ترتّلها بنفسك، و«أخفِ النص» يخفي الآيات لحد ما تحاول تقراها من حفظك.','«اختبر حفظك»: خمس أسئلة من السورة اللي تختارها: كمّل الآية، الآية اللي بعدها، الكلمة الناقصة، رتّب الآيات، في أي سورة. وأخطاؤك محفوظة ترجع تراجعها.','الترتيل شغال على نفس التلاوة اللي عندك، من غير أي ملفات صوت جديدة على جهازك.','لينك لتطبيق «مسبار القرآن» لو عايز تسمّع بصوتك ويتصحح لك الحفظ والتجويد.']},{v:'7.1.1',items:['العدّاد بقى كله بيومه: الرقم الكبير جوه الحلقة بقى عدد تسبيحات النهاردة للذكر الحالي، وبيبدأ من صفر مع بداية كل يوم جديد، زي بطاقة «اليوم» بالظبط.','سطر «لهذا الذكر» بقى يعرض عدد النهاردة بس، من غير إجمالي.','الإجمالي الكلي لسه محفوظ زي ما هو في تبويب «إنجازي».']},{v:'7.1.0',items:['بطاقة «اليوم» بقت يومية بالكامل: الرقم اللي فيها هو عدد تسبيحات النهاردة بس، وبيبدأ من صفر مع بداية كل يوم جديد. الإجمالي الكلي مش موجود على البطاقة خلاص.','لو التطبيق كان مفتوح عند نص الليل، الأرقام بتتحدّث لوحدها أول ما ترجع للتطبيق، من غير ما تحتاج تقفله وتفتحه.','إجماليك الكلي القديم زي ما هو ومش هيتمسح، موجود في تبويب «إنجازي»: إجمالي التسبيحات وكارت كل ذكر.']},{v:'7.0.0',items:['تصميم جديد للتطبيق كله: نفس الهوية والألوان، لكن بشبكة ومسافات وأحجام أوضح، وبطاقات أنضف، وعنوان لكل صفحة.','العدّاد بقى أهدى: زرار كبير أوضح، حلقة تقدّم أنعم، نبضة ورقم بيتحرك مع كل لمسة، واحتفال صغير لما الذكر يخلص.','حركة وانتقالات ناعمة بين الصفحات والألواح، وحسّ في كل زرار، مع احترام إعداد تقليل الحركة في الجهاز.','كل أهداف اللمس ٤٤ بكسل أو أكتر، وتبويب المسبحة بقى له مؤشر واضح.','أذكار الصباح والمساء أعيد ترتيبها: وقت التذكير وزر «تمّت» في صف واحد، وقراءة الأذكار في زرارين واضحين.','صفحات إنجازي والورد والتلاوة أعيد ترتيبها: عناوين، وأرقام أوضح، وصفوف أنضف.','كل الأرقام والسجل والنسخ الاحتياطي زي ما هي بالظبط، ومفيش أي تصفير.']},{v:'6.2.1',items:['إصلاح الانتقال التلقائي في أذكار الصباح والمساء: تفعيل «تتابع» مرة واحدة بعد التحديث لتجاوز الإعداد القديم، وبعدها يُحفظ اختيارك.','زر «تتابع» داخل إعدادات الأذكار لتشغيل الانتقال التلقائي أو إيقافه. يتوقف القارئ عند آخر ذكر.']},{v:'6.2.0',items:['الانتقال التلقائي: أول ما تخلص عدّ الذكر ينتقل لوحده للذكر اللي بعده بدون ما تدوس «التالي»، وفي أذكار الصباح والمساء كذلك. بعد آخر ذكر يرجع العدّاد الرئيسي للأول، ويتوقف قارئ الأذكار عند الأخير. تقدر توقفه من الإعدادات (تتابع).','أذكار الصباح: «لا إله إلا الله وحده لا شريك له» بقت ذكر واحد بدائرتين: عشر مرات أو مائة مرة، تختار منهما. في المساء تبقى عشر مرات.']},{v:'6.1.5',items:['إصلاح: علامة نهاية الآية كانت أخفض من سطر الآية في بعض الهواتف، وهي الآن على خط السطر.']},{v:'6.1.4',items:['تقليب صفحات المصحف بالسحب: اسحب بإصبعك يمينًا للصفحة التالية ويسارًا للسابقة بحركة انزلاق ناعمة، والأزرار وأسهم الكيبورد بنفس الحركة، ومكان وقوفك محفوظ.']},{v:'6.1.3',items:['القارئ رجع للنص المتدفق بدون إطار الصفحة، مع علامة نهاية الآية بالرقم داخل الزخرفة.']},{v:'6.1.1',items:['المصحف بشكل المصحف المطبوع: ١٥ سطرًا في كل صفحة بتقسيم مصحف المدينة (٦٠٤ صفحة)، مع إطار الصفحة وبانر اسم السورة وعلامات نهاية الآية.','تقليب الصفحات بالسحب بإصبعك (من اليمين لليسار) بحركة قلب ورقة، أو بالأزرار. تقدر ترجع للنص المتدفق بزر التبديل أعلى القارئ.','يعمل أوفلاين، ومكان وقوفك وعدّاداتك كما هي. التخطيط: بيانات فواصل الأسطر من Quran.com، والخط وشكل الحروف يختلفان قليلًا عن المصحف المطبوع.']},{v:'6.1',items:['وضع الخرزات: مسبحة بخرزات تسحبها بإصبعك، وكل سحبة كاملة تُحسب عدّة واحدة بنفس عدّاد التطبيق، مع تراجع وصوت اختياري.','التلاوة: تكرار نطاق آيات للحفظ (من آية إلى آية، عدد المرات أو بلا توقف) بتوقيتات حقيقية من mp3quran.net. متاح لـ8 قرّاء، والتوقيت تقريبي.','قارئ جديد: بندر بليلة (القرآن كاملًا) بدل سعود الشريم.','الإعدادات: بطاقة «العرض» (حجم الخط ونوعه ولونه والتشكيل والقراءة الليلية) تنطبق على الأذكار والمصحف، وقسم «عن التطبيق · المصادر» بدل الفقرة الطويلة أسفل الأذكار.','تصميم جديد لقائمة القرّاء والسور: بطاقات، ورقم ونوع السورة وعدد آياتها، ومشغّل ثابت.','الأذكار: شاشة قراءة جديدة بقائمة وبحث، وبطاقة لكل ذكر بالتخريج، وزر «شرح الذكر» (الفضل ونص الحديث وشرح المفردات)، وإعدادات حجم الخط ونوعه ولونه والتشكيل والقراءة الليلية.','إصلاح: حلقة العدّاد الرئيسي كانت تنزاح في بعض الشاشات، وزر الرجوع في الجوال يرجع الآن خطوة بدل الخروج من التطبيق.']},{v:'6.0',items:['المصحف الشريف كامل داخل تبويب الورد، يعمل أوفلاين: قراءة صفحة بصفحة، فهرس السور والأجزاء، علامة «وقفت هنا» وعلامات مرجعية، وتكبير الخط.','زر «أتممت الصفحة» يحتسب الصفحة في وردك اليومي ويفتح التالية.','تبويب إنجازي أعيد ترتيبه حسب النشاط: التسبيح، الأذكار، قراءة القرآن، الاستماع.','تحدي «الملتزم»: عدد أيامك المتتالية مع أوسمة عند 3 و7 و14 و30 يومًا وأكثر.','في الإعدادات: رابط مشاركة خاص بك (صدقة جارية) وعدّاد تقريبي لمن فتح التطبيق عبر رابطك، ويمكن إيقافه.']},{v:'5.9',items:['صندوق «ما الجديد» يظهر لك مرة واحدة بعد كل تحديث ليعرّفك بما تغيّر.']},{v:'5.8',items:['التلاوة: اختيار جودة الصوت (عالية أو موفّرة للنت). الجودة الموفّرة للحصري فقط.','تنزيل أي سورة على جهازك لتسمعها أوفلاين، مع نسبة التقدم وحذف التنزيل متى شئت.','قراءة أذكار الصباح والمساء من حصن المسلم بعدّاد لكل ذكر، وتقدّمك محفوظ كل يوم وتعمل بدون إنترنت.','زرّا GitHub وواتساب لإرسال رأيك أو مشكلتك.']}];
 function vcmp(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function whatsNew(firstRun){const seen=lsGet('tasbih-seen');
@@ -1111,8 +1158,8 @@ function put(store,v){pending++;showPend();return new Promise(res=>{const tx=db.
  tx.oncomplete=()=>{pending--;showPend();res(true)};tx.onerror=tx.onabort=()=>{pending--;showPend();res(false)}})}
 function showPend(){$('pend').textContent=pending?'جاري الحفظ…':'كل التغييرات محفوظة على الجهاز'}
 function addEvent(type,key,delta){const e={id:device+'-'+Date.now().toString(36)+'-'+(seq++),dev:device,ts:Date.now(),day:dayKey(),type,key,delta};
- events.set(e.id,e);put('events',e);touchV();return e}
-function setMeta(k,v){meta[k]={k,v,ts:Date.now()};put('meta',meta[k]);touchV()}
+ events.set(e.id,e);put('events',e);touchV();syPoke();return e}
+function setMeta(k,v){meta[k]={k,v,ts:Date.now()};put('meta',meta[k]);touchV();if(!syLocal(k))syPoke()}
 const mv=(k,d)=>meta[k]?meta[k].v:d;
 function migrateAutoAdvance(){if(!mv('autoAdvanceV621',false)){setMeta('auto',true);setMeta('autoAdvanceV621',true)}}
 function toggleAutoAdvance(){autoOn=!autoOn;setMeta('auto',autoOn);render();if($('akss').classList.contains('open'))akSet()}
@@ -1236,6 +1283,7 @@ function remPending(){
  return out
 }
 function banners(){
+ occTick();
  const B=$('banners');if(!B)return;
  if(!mv('remOn',1)){B.innerHTML='';return}
  const P=remPending(),ST=streakState(),td=dayKey(),hr=new Date().getHours();
@@ -1250,15 +1298,99 @@ function banners(){
 function fireNotes(){
  if(!mv('remOn',1))return;
  if(!('Notification' in window)||Notification.permission!=='granted')return;
- const P=remPending();if(!P.length)return;
- const td=dayKey(),sk='notified:'+P.map(p=>p.k).join('')+':'+td;
+ const P=remPending(),OC=occPending();if(!P.length&&!OC.length)return;
+ const td=dayKey(),sk='notified:'+P.map(p=>p.k).join('')+':'+td+':'+OC.map(o=>o.k).join(',');
  if(mv(sk,0))return;setMeta(sk,1);
+ for(const o of OC)setMeta('occn:'+o.k+':'+td,1);
  const ST=streakState();
  let body=P.map(p=>p.t+(p.k==='w'?' ('+p.s+')':'')).join(' و ');
+ if(OC.length)body+=(body?' · ':'')+OC.map(o=>o.t).join(' · ');
  if(!ST.today.ok&&ST.cur>0)body+=' · سلسلتك '+ST.cur+' '+dwFull(ST.cur)+' هتتكسر لو ماكمّلتش النهاردة';
  const o={body:body,tag:'masb-rem',renotify:true,lang:'ar',dir:'rtl',icon:'./icon-192.png',badge:'./icon-192.png',vibrate:[90,50,90],data:{url:'./'},actions:[{action:'open',title:'افتح مسبحتي'}]};
  try{if(navigator.serviceWorker&&navigator.serviceWorker.controller){navigator.serviceWorker.ready.then(r=>r.showNotification('مسبحتي · تذكير',o)).catch(()=>{try{new Notification('مسبحتي',{body:body,icon:'./icon-192.png'})}catch(e){}})}else new Notification('مسبحتي',{body:body,icon:'./icon-192.png'})}catch(e){}
 }
+/* ===== v7.7.0: التقويم الهجري + فانوس رمضان + تنبيهات المناسبات ===== */
+const HM=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+/* احتياطي لو الجهاز ما بيدعمش تقويم أم القرى: بداية كل شهر هجري من ١٤٤٨ إلى ١٤٥٢ */
+const HMO='1448-4-2026-09-12|1448-5-2026-10-12|1448-6-2026-11-11|1448-7-2026-12-10|1448-8-2027-01-09|1448-9-2027-02-08|1448-10-2027-03-09|1448-11-2027-04-08|1448-12-2027-05-07|1449-1-2027-06-06|1449-2-2027-07-05|1449-3-2027-08-03|1449-4-2027-09-02|1449-5-2027-10-01|1449-6-2027-10-31|1449-7-2027-11-29|1449-8-2027-12-29|1449-9-2028-01-28|1449-10-2028-02-26|1449-11-2028-03-27|1449-12-2028-04-26|1450-1-2028-05-25|1450-2-2028-06-24|1450-3-2028-07-23|1450-4-2028-08-22|1450-5-2028-09-20|1450-6-2028-10-19|1450-7-2028-11-18|1450-8-2028-12-17|1450-9-2029-01-16|1450-10-2029-02-14|1450-11-2029-03-16|1450-12-2029-04-15|1451-1-2029-05-14|1451-2-2029-06-13|1451-3-2029-07-13|1451-4-2029-08-12|1451-5-2029-09-10|1451-6-2029-10-09|1451-7-2029-11-08|1451-8-2029-12-07|1451-9-2030-01-05|1451-10-2030-02-04|1451-11-2030-03-06|1451-12-2030-04-04|1452-1-2030-05-04|1452-2-2030-06-03|1452-3-2030-07-02|1452-4-2030-08-01|1452-5-2030-08-31|1452-6-2030-09-29|1452-7-2030-10-28|1452-8-2030-11-27|1452-9-2030-12-26|1452-10-2031-01-24|1452-11-2031-02-23|1452-12-2031-03-24';
+const HMT=HMO.split('|').map(s=>{const p=s.split('-');return{y:+p[0],m:+p[1],t:Date.UTC(+p[2],+p[3]-1,+p[4])}});
+let HF=null;try{HF=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'})}catch(e){HF=null}
+function hOf(d){
+ if(HF){try{const p={};for(const x of HF.formatToParts(d))p[x.type]=x.value;const y=+p.year,m=+p.month,dd=+p.day;if(y&&m&&dd)return{y,m,d:dd}}catch(e){}}
+ const t=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate());let b=null;for(const r of HMT)if(r.t<=t)b=r;
+ if(!b)return{y:1448,m:9,d:1};return{y:b.y,m:b.m,d:Math.round((t-b.t)/864e5)+1}
+}
+const ar9=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const dDiff=(a,b)=>Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/864e5);
+function hLabel(d){const h=hOf(d);return ar9(h.d)+' '+HM[h.m-1]+' '+ar9(h.y)+' هـ'}
+function ramadanInfo(now){now=now||new Date();const h=hOf(now);
+ if(h.m===9)return{mode:'in',day:h.d,y:h.y,date:now};
+ for(let i=1;i<=400;i++){const d=addD(now,i),x=hOf(d);if(x.m===9&&x.d===1)return{mode:'before',days:i,y:x.y,date:d}}
+ return{mode:'before',days:0,y:h.y,date:now}}
+function occToday(now){now=now||new Date();const h=hOf(now),w=now.getDay(),o=[];
+ if(w===5)o.push({k:'fri',t:'النهاردة الجمعة',s:'كتر الصلاة على النبي واقرأ سورة الكهف'});
+ if(h.d>=13&&h.d<=15)o.push({k:'wd',t:'النهاردة يوم من الأيام البيض ('+h.d+' '+HM[h.m-1]+')',s:'الصيام مستحب النهاردة'});
+ if(w===1)o.push({k:'fast',t:'النهاردة الاثنين',s:'يوم صيام مستحب'});
+ if(w===4)o.push({k:'fast',t:'النهاردة الخميس',s:'يوم صيام مستحب'});
+ return o}
+function occNight(now){now=now||new Date();const t=addD(now,1),h=hOf(t),w=t.getDay(),o=[];
+ if(w===1)o.push({k:'fastn',t:'بكرة الاثنين صيام',s:'الليلة اللي قبل الصيام — النية'});
+ if(w===4)o.push({k:'fastn',t:'بكرة الخميس صيام',s:'الليلة اللي قبل الصيام — النية'});
+ if(h.d===13)o.push({k:'wdn',t:'بكرة أول الأيام البيض (١٣ '+HM[h.m-1]+')',s:'الصيام مستحب بكرة'});
+ if(h.d===14||h.d===15)o.push({k:'wdn',t:'بكرة يوم أبيض ('+h.d+' '+HM[h.m-1]+')',s:'الصيام مستحب بكرة'});
+ return o}
+function occOn(k){const g={fri:'occfri',fast:'occfast',wd:'occwd',fastn:'occfast',wdn:'occwd'}[k];return !!mv(g,1)}
+function occList(){if(!mv('remOn',1))return [];
+ const now=new Date(),hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+ let o=occToday(now).filter(x=>occOn(x.k));
+ if(hm>=mv('occT','21:00'))o=o.concat(occNight(now).filter(x=>occOn(x.k)));
+ return o}
+function occPending(){const td=dayKey();return occList().filter(o=>!mv('occn:'+o.k+':'+td,0))}
+function fnPlace(){const el=$('fn');if(!el||!el.classList.contains('on'))return;
+ const hr=document.querySelector('header .hr'),br=document.querySelector('header .brand');if(!hr||!br)return;
+ const w=el.offsetWidth||50,a=hr.getBoundingClientRect().right,b=br.getBoundingClientRect().left;
+ const lo=a+w/2+3,hi=b-w/2-3,vw=document.documentElement.clientWidth;
+ let c=vw/2;if(hi>lo)c=Math.min(hi,Math.max(lo,c));
+ el.style.left=c+'px'}
+function fanous(){const el=$('fn');if(!el)return;
+ if(!mv('fnOn',1)){el.classList.remove('on');return}
+ const r=ramadanInfo();el.dataset.mode=r.mode;el.dataset.days=r.days||0;
+ el.classList.toggle('ram',r.mode==='in');
+ const n=r.mode==='in'?r.day:r.days;
+ $('fnn').textContent=ar9(n);
+ $('fnn').classList.toggle('s3',String(n).length>2);
+ el.classList.add('on');el.setAttribute('aria-label',r.mode==='in'?'رمضان · اليوم '+n:'فانوس رمضان · فاضل '+n+' يوم');
+ fnPlace()}
+function occTick(){fanous();occUI();
+ const B=$('occs');if(!B)return;
+ const L=occList();
+ if(!L.length){B.innerHTML='';return}
+ B.innerHTML='<div class="rem occ"><div class="rh">مناسبات اليوم</div>'+L.map(o=>'<div class="rr"><div class="tt"><b>'+esc(o.t)+'</b><span>'+esc(o.s)+'</span></div></div>').join('')+'</div>'}
+function occUI(){const set=(id,txt)=>{const b=$(id);if(b)b.textContent=txt};
+ if(!$('occFri'))return;
+ set('occFri','الجمعة: '+(mv('occfri',1)?'مفعّل':'مقفول'));
+ set('occFast','الاثنين والخميس: '+(mv('occfast',1)?'مفعّل':'مقفول'));
+ set('occWd','الأيام البيض: '+(mv('occwd',1)?'مفعّل':'مقفول'));
+ set('fnTog','الفانوس: '+(mv('fnOn',1)?'ظاهر':'مخفي'));
+ if(document.activeElement!==$('occT'))$('occT').value=mv('occT','21:00')}
+function fnOpen(){const r=ramadanInfo(),now=new Date();let h='<div class="fncard"><h3>فانوس رمضان</h3>';
+ if(r.mode==='in'){h+='<div class="fnbig">رمضان مبارك · اليوم '+ar9(r.day)+'</div><div class="fnsm">'+HM[8]+' '+ar9(r.y)+' هـ</div>'}
+ else{h+='<div class="fnbig">فاضل '+ar9(r.days)+' يوم على رمضان</div><div class="fnsm">١ رمضان '+ar9(r.y)+' هـ · '+r.date.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'</div>'}
+ h+='<div class="fnhr"></div><div class="fnsm">تاريخ النهاردة: '+hLabel(now)+'</div><div class="fnsm">التقويم: أم القرى، وبداية رمضان قد تختلف بيوم حسب رؤية الهلال وإعلان دار الإفتاء.</div>';
+ if(r.mode!=='in')h+='<div class="fnsm" style="margin-top:8px">اللهم بلّغنا رمضان وأعنا على صيامه وقيامه.</div>';
+ h+='<div class="row" style="margin-top:14px"><button class="btn gold" id="fnx" type="button">تمام</button><button class="btn" id="fnh" type="button">'+(mv('fnOn',1)?'إخفاء الفانوس':'إظهار الفانوس')+'</button></div></div>';
+ $('fnsb').innerHTML=h;$('fns').classList.add('open');
+ $('fnx').onclick=()=>$('fns').classList.remove('open');
+ $('fnh').onclick=()=>{setMeta('fnOn',mv('fnOn',1)?0:1);fanous();occUI();$('fns').classList.remove('open')}}
+$('fnb').onclick=fnOpen;
+addEventListener('resize',fnPlace);
+$('fns').onclick=e=>{if(e.target.id==='fns')$('fns').classList.remove('open')};
+$('occFri').onclick=()=>{setMeta('occfri',mv('occfri',1)?0:1);render()};
+$('occFast').onclick=()=>{setMeta('occfast',mv('occfast',1)?0:1);render()};
+$('occWd').onclick=()=>{setMeta('occwd',mv('occwd',1)?0:1);render()};
+$('occT').onchange=()=>{setMeta('occT',$('occT').value||'21:00');render()};
+$('fnTog').onclick=()=>{setMeta('fnOn',mv('fnOn',1)?0:1);fanous();occUI()};
 function goTab(s){document.querySelectorAll('section').forEach(x=>x.classList.toggle('on',x.id==='s-'+s));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.s===s));scrollTo(0,0)}
 function initReminders(){
  try{if(!('serviceWorker' in navigator))return;navigator.serviceWorker.ready.then(reg=>{
@@ -1357,6 +1489,170 @@ async function doImport(text){try{const o=JSON.parse(text);if(!o||typeof o!=='ob
 $('imp').onclick=()=>doImport($('box').value);
 $('impf').onclick=()=>$('fimp').click();
 $('fimp').onchange=async()=>{const f=$('fimp').files[0];if(!f)return;if(f.size>20e6){$('box').value='الملف كبير جدًا';return}doImport(await f.text());$('fimp').value=''};
+/* ================= v7.8.0: المزامنة والاسترجاع =================
+   الفكرة: كود طويل عشوائي هو الهوية الوحيدة. مفيش حساب ولا إيميل ولا رقم.
+   كل جهاز بيدخّل نفس الكود، وبعدها العمليات اللي بتتعمل على أي جهاز بتوصل للباقي.
+   السيرفر بيحتفظ بكل عملية لوحدها (مش آخر حالة)، فالاسترجاع بيرجّع كل حاجة من الأول.
+   البيانات محفوظة على الجهاز الأول (IndexedDB) والمزامنة بتحاول لوحدها؛
+   لو النت قطع، كل حاجة تكمل محليًا وتترفع أول ما يرجع.
+   مفيش أي حذف أو استبدال: الدمج بيضيف بس، وكل عملية لها رقم مميز فالتكرار مستحيل.
+   جهاز فاضي ما بيقدرش يغطي على السيرفر: مش بيرفع حاجة، وبينزّل كل حاجة. */
+const SYAPI=(typeof window!=='undefined'&&window.__rfApi)||'';
+const SY_AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',SY_RE=/^[A-Z2-9]{32}$/;
+const SY_LOCAL=/^(sh|rf|sy)/;
+let syBusy=false,syQueued=false,syTimer=null,syStopAt=0;
+function syNorm(s){return String(s==null?'':s).toUpperCase().replace(/[^A-Z2-9]/g,'')}
+function syCode(){const c=mv('sycode','');return SY_RE.test(String(c||''))?c:''}
+function syOff(){return !!mv('syoff',0)}
+function syOn(){return !!syCode()&&!syOff()}
+function syLocal(k){return k==='device'||k==='lastbackup'||SY_LOCAL.test(k)}
+function syFmt(c){return String(c||'').replace(/(.{8})(?=.)/g,'$1-')}
+function syNew(){const b=new Uint8Array(32);try{crypto.getRandomValues(b)}catch(e){for(let i=0;i<32;i++)b[i]=Math.floor(Math.random()*256)}
+ let s='';for(let i=0;i<32;i++)s+=SY_AL[b[i]&31];return s}
+function syAgo(t){if(!t)return '';const m=Math.floor((Date.now()-t)/60000);
+ return m<1?'دلوقتي':m<60?('قبل '+m+' دقيقة'):m<1440?('قبل '+Math.floor(m/60)+' ساعة'):('قبل '+Math.floor(m/1440)+' يوم')}
+let syBootKeys=null;
+/* فاضي = مفيش أي عملية، ومفيش أي إعداد أو سجل انت عملته بعد فتح التطبيق (مفاتيح الإقلاع مش بتتحسب) */
+function syEmpty(){if(events.size)return false;if(!syBootKeys)return true;
+ for(const k in meta){if(!syLocal(k)&&!syBootKeys.has(k))return false}
+ return true}
+function sySet(t){setMeta('syst',String(t||''));syRender()}
+function syRender(){
+ const card=$('sycard');if(!card)return;
+ const code=syCode(),has=!!code,off=syOff();
+ $('syoff').style.display=has?'none':'block';
+ $('syon').style.display=has?'block':'none';
+ if(has){$('sycode').value=syFmt(code);$('synow').disabled=off}
+ $('syoffb').textContent=off?'إعادة تشغيل المزامنة على هذا الجهاز':'إيقاف المزامنة على هذا الجهاز';
+ const t=String(mv('syst','')||'');
+ let st=t;
+ if(!st&&has){st=off?'المزامنة متوقفة على هذا الجهاز.':((+mv('sylast',0)||0)?'كل حاجة متزامنة.':'لسه ما اتزامنتش.')}
+ $('systs').textContent=st;
+ const n=+mv('syn',0)||0,last=+mv('sylast',0)||0;
+ $('sysrv').textContent=has?((n?('على السيرفر: '+n+' عملية محفوظة'):'لسه مفيش حاجة على السيرفر')+(last?(' · آخر مزامنة: '+syAgo(last)):'')):'';
+ syHint();
+}
+/* لو الجهاز فاضي ومفيش كود: تنبيه واضح إن البيانات ممكن تترجع */
+function syHint(){
+ const B=$('updbox');if(!B)return;
+ const show=!syCode()&&syEmpty()&&!!mv('syhint',1);
+ if(!show){if(B.getAttribute('data-sy')==='1'){B.innerHTML='';B.removeAttribute('data-sy')}return}
+ if(B.getAttribute('data-sy')==='1')return;
+ B.setAttribute('data-sy','1');
+ B.innerHTML='<div class="card"><b>بياناتك مش على الجهاز ده؟</b><p class="mut">لو كنت بتستخدم مسبحتي على جهاز تاني، أو المتصفح مسح بيانات الموقع، تقدر ترجّع كل حاجة — العدّادات والأذكار والورد وعلامات المصحف — بكود المزامنة.</p><button class="btn gold" type="button" id="syhintgo" style="width:100%">استرجاع بياناتي</button><button class="btn" type="button" id="syhintno" style="width:100%;margin-top:8px">مش محتاج</button></div>';
+ $('syhintgo').onclick=()=>{dr(true);setTimeout(()=>{const c=$('sycard');if(c)c.scrollIntoView({block:'start'});const i=$('syin');if(i)try{i.focus()}catch(e){}},350)};
+ $('syhintno').onclick=()=>{setMeta('syhint',0);syHint()};
+}
+function syLater(ms){if(syTimer)clearTimeout(syTimer);syTimer=setTimeout(()=>{syTimer=null;sySync()},ms)}
+/* نداء مباشر: أول مزامنة بعد إدخال الكود ما تتأجلش لو المستخدم لمس العدّاد في نفس اللحظة */
+function syGo(ms){setTimeout(()=>{sySync()},ms)}
+function syPoke(){if(!syOn()||syBusy)return;syLater(4000)}
+async function syReq(body){
+ let ctl=null,to=null;
+ try{ctl=new AbortController();to=setTimeout(()=>{try{ctl.abort()}catch(e){}},20000)}catch(e){ctl=null}
+ try{
+  const o={method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),cache:'no-store'};
+  if(ctl)o.signal=ctl.signal;
+  const r=await fetch(SYAPI+'/api/sync',o);
+  if(!r.ok)throw new Error('http '+r.status);
+  const d=await r.json();
+  if(!d||d.ok!==true)throw new Error('bad');
+  return d;
+ }finally{if(to)clearTimeout(to)}
+}
+function syVEv(e){return !!e&&typeof e.id==='string'&&e.id.length>=3&&e.id.length<=64&&typeof e.type==='string'&&e.type.length<=24&&typeof e.key==='string'&&e.key.length<=120&&typeof e.day==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(e.day)&&typeof e.delta==='number'&&isFinite(e.delta)}
+function syVMe(m){return !!m&&typeof m.k==='string'&&m.k.length>=1&&m.k.length<=120&&typeof m.ts==='number'&&isFinite(m.ts)}
+async function sySync(){
+ const code=syCode();
+ if(!code||syOff())return false;
+ if(navigator.onLine===false){sySet('مفيش نت. بياناتك محفوظة على الجهاز وهتتزامن أول ما النت يرجع.');return false}
+ if(syBusy){syQueued=true;return false}
+ syBusy=true;
+ const K='syw:'+code,Kc='syc:'+code;
+ try{
+  const fresh=syEmpty();
+  const w=mv(K,{e:0,m:0})||{};let pe=+w.e||0,pm=+w.m||0;
+  const c=mv(Kc,{})||{};
+  let ce=(c.e&&typeof c.e==='object')?c.e:{st:0,id:''},cm=(c.m&&typeof c.m==='object')?c.m:{st:0,k:''};
+  const mine=[...events.values()].filter(e=>e&&e.dev===device&&(+e.ts||0)>pe).sort((a,b)=>(+a.ts||0)-(+b.ts||0));
+  const mm=Object.values(meta).filter(m=>m&&m.k&&!syLocal(m.k)&&(+m.ts||0)>pm).sort((a,b)=>(+a.ts||0)-(+b.ts||0));
+  let ei=0,mi=0,up=0,down=0,rounds=0,more=true,hard=false,srv=0;
+  while(more&&rounds<8){
+   rounds++;
+   const be=mine.slice(ei,ei+200),bm=mm.slice(mi,mi+200);
+   const d=await syReq({code,push:{events:be,meta:bm},pull:{e:ce,m:cm},limit:200});
+   ei+=be.length;mi+=bm.length;
+   if(d.added&&d.added.e)up+=+d.added.e||0;
+   if(typeof d.n==='number')srv=d.n;
+   if(be.length)pe=+be[be.length-1].ts||pe;
+   if(bm.length)pm=+bm[bm.length-1].ts||pm;
+   let badPut=false;
+   const ev=Array.isArray(d.events)?d.events:[];
+   for(const e of ev){
+    if(!syVEv(e)||events.has(e.id))continue;
+    const rec={id:e.id,dev:String(e.dev||'').slice(0,24),ts:+e.ts||0,day:e.day,type:e.type,key:e.key,delta:+e.delta};
+    events.set(rec.id,rec);
+    if(await put('events',rec))down++;else{events.delete(rec.id);badPut=true}
+   }
+   /* لو الجهاز ما قدرش يحفظ (مساحة/وضع خاص) منقدّمش المؤشر، فالعمليات دي تتحاول تاني بعدين */
+   if(badPut){hard=true;sySet('الجهاز مش قادر يحفظ البيانات الجديدة دلوقتي. جرّب تفضّي مساحة وتاني.');break}
+   if(ev.length){const l=ev[ev.length-1];ce={st:+l.st||0,id:String(l.id||'')}}
+   const me=Array.isArray(d.meta)?d.meta:[];
+   for(const m of me){
+    if(!syVMe(m)||syLocal(m.k))continue;
+    if(!meta[m.k]||(+meta[m.k].ts||0)<(+m.ts)){const rec={k:m.k,v:m.v,ts:+m.ts};const old=meta[rec.k];meta[rec.k]=rec;if(!await put('meta',rec)){if(old)meta[rec.k]=old;else delete meta[rec.k];badPut=true}}
+   }
+   if(badPut){hard=true;sySet('الجهاز مش قادر يحفظ البيانات الجديدة دلوقتي. جرّب تفضّي مساحة وتاني.');break}
+   if(me.length){const l=me[me.length-1];cm={st:+l.st||0,k:String(l.k||'')}}
+   setMeta(K,{e:pe,m:pm});setMeta(Kc,{e:ce,m:cm});
+   more=ei<mine.length||mi<mm.length||!!(d.more&&(d.more.e||d.more.m));
+  }
+  if(!hard){
+   setMeta('sylast',Date.now());
+   if(srv)setMeta('syn',srv);
+   cur=mv('cur',cur);render();lastBk();
+   if(down&&fresh)sySet('تم الاسترجاع: نزلت '+down+' عملية من السيرفر على الجهاز ده.');
+   else if(down)sySet('نزلت '+down+' عملية جديدة من السيرفر.');
+   else if(up)sySet('اترفع '+up+' عملية للسيرفر.');
+   else sySet('كل حاجة متزامنة.');
+  }
+  if(more&&!hard)syLater(1500);
+ }catch(e){
+  sySet('المزامنة ما اشتغلتش دلوقتي. بياناتك محفوظة على الجهاز وهنحاول تاني لوحدنا.');
+ }finally{
+  syBusy=false;syRender();
+  if(syQueued){syQueued=false;syLater(1500)}
+ }
+}
+function syBoot(){
+ syBootKeys=new Set(Object.keys(meta));
+ syRender();
+ addEventListener('online',()=>{if(syOn())syLater(800)});
+ addEventListener('offline',()=>{if(syOn())sySet('مفيش نت. بياناتك محفوظة على الجهاز.')});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&syOn()&&Date.now()-(+mv('sylast',0)||0)>60000)syLater(1200)});
+ setInterval(()=>{if(!document.hidden&&syOn())sySync()},120000);
+ if(syOn())syLater(2000);
+}
+$('synew').onclick=()=>{
+ if(syCode())return;
+ const c=syNew();setMeta('sycode',c);setMeta('syoff',0);setMeta('syst','');syRender();syGo(250);
+ toast('اتعمل كود المزامنة. انسخه وحطه في الأجهزة التانية.');
+};
+$('sylink').onclick=()=>{
+ const c=syNorm($('syin').value);
+ if(!SY_RE.test(c)){toast('الكود لازم يكون ٣٢ حرف. راجعه وجرب تاني.');return}
+ $('syin').value='';
+ const fresh=syEmpty();
+ setMeta('sycode',c);setMeta('syoff',0);setMeta('syst',fresh?'جاري الاسترجاع من السيرفر…':'جاري المزامنة…');syRender();syGo(150);
+};
+$('sycopy').onclick=async()=>{try{await navigator.clipboard.writeText(syCode());toast('اتنسخ الكود')}catch(e){try{$('sycode').select()}catch(x){}toast('انسخه يدويًا')}};
+$('synow').onclick=()=>{if(syOff())return;setMeta('syst','جاري المزامنة…');syRender();syGo(30)};
+$('syoffb').onclick=()=>{
+ if(syOff()){setMeta('syoff',0);sySet('المزامنة رجعت شغالة على الجهاز ده.');syLater(300);return}
+ if(!syStopAt){syStopAt=Date.now();$('syoffb').textContent='متأكد؟ اضغط تاني للإيقاف';setTimeout(()=>{syStopAt=0;syRender()},5000);return}
+ syStopAt=0;setMeta('syoff',1);sySet('المزامنة متوقفة على هذا الجهاز. بياناتك زي ما هي.');
+};
+/* ================= نهاية المزامنة ================= */
 function dr(o){$('drawer').classList.toggle('open',o);$('dscrim').classList.toggle('open',o);$('drawer').setAttribute('aria-hidden',o?'false':'true');$('menu').setAttribute('aria-expanded',o?'true':'false');if(o)scrollTo(0,0)}
 $('menu').onclick=()=>dr(!$('drawer').classList.contains('open'));$('dclose').onclick=()=>dr(false);$('dscrim').onclick=()=>dr(false);document.addEventListener('keydown',e=>{if(e.key==='Escape')dr(false)});
 $('nav').onclick=e=>{const b=e.target.closest('button');if(b)goTab(b.dataset.s)};
@@ -1587,7 +1883,7 @@ function stats(){
  const mx=Math.max(1,...w);$('cols').innerHTML=w.map(v=>'<div style="height:'+Math.round(100*v/mx)+'%"></div>').join('');$('colt').textContent='من الأقدم إلى الأحدث: '+w.join(' · ')}
 
 /* ===== share counter (optional, never required) ===== */
-const SHURL='https://masbahati-offline.pages.dev/';
+const SHURL='https://masbahati-download.pages.dev/';
 const rnd=n=>{const a=new Uint8Array(n);(crypto.getRandomValues?crypto.getRandomValues(a):a.forEach((_,i)=>a[i]=Math.random()*256));return [...a].map(x=>'abcdefghijklmnopqrstuvwxyz0123456789'[x%36]).join('')};
 function shCode(){let c=mv('shcode','');if(!/^[a-z0-9]{8}$/.test(c)){c=rnd(8);setMeta('shcode',c)}return c}
 const shOn=()=>mv('shoff',0)!==1;
@@ -1602,7 +1898,7 @@ function shBoot(firstRun){try{const u=new URL(location.href),r=u.searchParams.ge
   if(r&&/^[a-z0-9]{8}$/.test(r)){if(firstRun&&!mv('shjoined',0)&&r!==mv('shcode','')){setMeta('shpend',r);setTimeout(()=>toast('فتحت التطبيق عبر رابط مشاركة. يُرسل رمز عشوائي مجهول فقط ليُحسب لصاحب الرابط، ويمكنك إيقاف العدّاد من الإعدادات.'),4500)}
    u.searchParams.delete('r');history.replaceState(null,'',u.pathname+u.search+u.hash)}}catch(e){}
  shJoin();shRender()}
-$('shshare').onclick=async()=>{try{if(navigator.share){await navigator.share({title:'مسبحتي',text:shText().replace(shLink(),'').trim(),url:shLink()});return}}catch(e){if(e&&e.name==='AbortError')return}
+$('shshare').onclick=async()=>{try{if(navigator.share){await navigator.share({title:'مسبحتي — مسبحتك معاك، والأجر في زيادة',text:shText().replace(shLink(),'').trim(),url:shLink()});return}}catch(e){if(e&&e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(shText());toast('تم نسخ رسالة المشاركة')}catch(e){$('shlink').select();toast('انسخ الرابط يدويًا')}};
 $('shcopy').onclick=async()=>{try{await navigator.clipboard.writeText(shLink());toast('تم نسخ الرابط')}catch(e){$('shlink').select();toast('انسخ الرابط يدويًا')}};
 $('shwa').onclick=()=>{window.open('https://wa.me/?text='+encodeURIComponent(shText()),'_blank','noopener')};
@@ -1611,7 +1907,7 @@ $('menu').addEventListener('click',()=>{shRender();shFetch()});
 (async()=>{net();
  db=await open();for(const e of await all('events'))events.set(e.id,e);for(const m of await all('meta'))meta[m.k]=m;
  device=mv('device',null);const firstRun=!device;if(!device){device='d'+Math.random().toString(36).slice(2,10);setMeta('device',device)}
- whatsNew(firstRun);shBoot(firstRun);igBoot(firstRun);cur=mv('cur','sub');vibOn=mv('vib',true);migrateAutoAdvance();autoOn=mv('auto',true);applyTheme();render();showPend();
+ whatsNew(firstRun);shBoot(firstRun);igBoot(firstRun);cur=mv('cur','sub');vibOn=mv('vib',true);migrateAutoAdvance();autoOn=mv('auto',true);applyTheme();render();showPend();syBoot();
  let st='';try{if(navigator.storage&&navigator.storage.persist){const ok=await navigator.storage.persist();st=ok?'التخزين محمي من المسح التلقائي':'التخزين غير محمي: المتصفح قد يمسحه عند امتلاء المساحة. خذ نسخة احتياطية.'}else st='حالة الحماية غير معروفة'}catch(x){st='حالة الحماية غير معروفة'}
  $('store').textContent=st;
  if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
